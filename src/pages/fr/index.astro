@@ -17,43 +17,43 @@ const lang: Lang = 'fr';
 const tr = ui(lang);
 
 const faq = [
-  { q: 'How is Lagsmith different from Apple’s Network Link Conditioner?', a: 'Network Link Conditioner slows down the whole Mac. Lagsmith slows down only the apps you pick, including individual apps in the iOS Simulator, and adds failure modes, request monitoring and automation. <a href="/fr/network-link-conditioner-alternative">See the full comparison</a>.' },
-  { q: 'Does it work with the iOS Simulator?', a: 'Yes. Pick an app in a booted simulator and Lagsmith slows down or breaks only that app, even on one simulator device while another runs normally.' },
-  { q: 'Do I need to install a certificate or change proxy settings?', a: 'No. Lagsmith sees the requests of simulator apps without certificates or proxy settings, and everything stays on your Mac.' },
-  { q: 'What does Lagsmith install?', a: 'A network extension. macOS asks you to allow it once in System Settings. <a href="/fr/docs/getting-started">See getting started</a>.' },
-  { q: 'Which Macs does it run on?', a: `${tr.site.minMacOS}, on Apple silicon and Intel.` },
+  { q: 'En quoi Lagsmith diffère-t-il du Network Link Conditioner d’Apple ?', a: 'Network Link Conditioner ralentit tout le Mac. Lagsmith ne ralentit que les apps que vous choisissez, y compris des apps précises du Simulateur iOS, et ajoute des modes de défaillance, le suivi des requêtes et l’automatisation. <a href="/fr/network-link-conditioner-alternative">Voir la comparaison complète</a>.' },
+  { q: 'Fonctionne-t-il avec le Simulateur iOS ?', a: 'Oui. Choisissez une app dans un simulateur démarré : Lagsmith ralentit ou perturbe uniquement cette app, même sur un seul appareil simulé pendant qu’un autre fonctionne normalement.' },
+  { q: 'Faut-il installer un certificat ou modifier les réglages de proxy ?', a: 'Non. Lagsmith voit les requêtes des apps du simulateur sans certificat ni réglage de proxy, et tout reste sur votre Mac.' },
+  { q: 'Qu’installe Lagsmith ?', a: 'Une extension réseau. macOS vous demande de l’autoriser une fois dans Réglages Système. <a href="/fr/docs/getting-started">Voir la prise en main</a>.' },
+  { q: 'Sur quels Mac fonctionne-t-il ?', a: `${tr.site.minMacOS}, sur Apple silicon et Intel.` },
   SITE.beta
-    ? { q: 'Is Lagsmith free?', a: `Yes, during the beta, with everything unlocked and no account or card. ${tr.site.betaPromise} <a href="/fr/pricing">About the beta</a>.` }
-    : { q: 'Is there a free version?', a: 'Yes. Every install starts with a 14-day Pro trial with no account or card. After that, the free version keeps working: watch any app, see its last 50 requests and its connections, and slow it down with the Edge preset.' },
-  { q: 'Does Lagsmith collect any data?', a: 'Your traffic never leaves your Mac: throttling, request monitoring and automation all run locally, with no account. The app sends anonymous usage statistics, such as which features are used, and never hosts, URLs or request contents. <a href="/fr/privacy">Privacy</a>.' },
+    ? { q: 'Lagsmith est-il gratuit ?', a: `Oui, pendant la bêta, avec tout débloqué, sans compte ni carte bancaire. ${tr.site.betaPromise} <a href="/fr/pricing">À propos de la bêta</a>.` }
+    : { q: 'Existe-t-il une version gratuite ?', a: 'Oui. Chaque installation commence par un essai de Pro de 14 jours, sans compte ni carte bancaire. Ensuite, la version gratuite continue de fonctionner : surveillez n’importe quelle app, consultez ses 50 dernières requêtes et ses connexions, et ralentissez-la avec le préréglage Edge.' },
+  { q: 'Lagsmith collecte-t-il des données ?', a: 'Votre trafic ne quitte jamais votre Mac : la limitation, le suivi des requêtes et l’automatisation s’exécutent localement, sans compte. L’app envoie des statistiques d’utilisation anonymes, comme les fonctionnalités utilisées, mais jamais d’hôtes, d’URL ni de contenu de requêtes. <a href="/fr/privacy">Confidentialité</a>.' },
 ];
 
 // The rest of what it does, one line each, linking to the detail.
 const features = [
-  { title: 'Throttle one app', text: '3G, Edge, LTE, or your own bandwidth, latency and packet loss.', href: '/fr/throttle-ios-simulator' },
-  { title: 'Airplane Mode for one app', text: 'Plus time-outs, refused and dropped connections.', href: '/fr/simulate-airplane-mode-ios-simulator' },
-  { title: 'Fail or mock one endpoint', text: 'Make /v1/payments return a 503 and leave the rest of the API alone.', href: '/fr/mock-api-ios-simulator' },
-  { title: 'Automation', text: 'Set the network from XCUITest, the command line or a lagsmith:// link.', href: '/fr/docs/automation' },
-  { title: 'MCP server', text: 'For Claude Code, Cursor, Codex and anything else that speaks MCP.', href: '/fr/ai-agents-network-testing' },
-  { title: 'HAR export', text: 'Hand a recording of the bad session to whoever owns the backend.', href: '/fr/docs/monitoring' },
+  { title: 'Limiter une seule app', text: '3G, Edge, LTE, ou vos propres valeurs de bande passante, latence et perte de paquets.', href: '/fr/throttle-ios-simulator' },
+  { title: 'Mode Avion pour une seule app', text: 'Ainsi que les expirations, les connexions refusées et coupées.', href: '/fr/simulate-airplane-mode-ios-simulator' },
+  { title: 'Faire échouer ou simuler un endpoint', text: 'Faites renvoyer un 503 à /v1/payments sans toucher au reste de l’API.', href: '/fr/mock-api-ios-simulator' },
+  { title: 'Automatisation', text: 'Réglez le réseau depuis XCUITest, la ligne de commande ou un lien lagsmith://.', href: '/fr/docs/automation' },
+  { title: 'Serveur MCP', text: 'Pour Claude Code, Cursor, Codex et tout outil compatible MCP.', href: '/fr/ai-agents-network-testing' },
+  { title: 'Export HAR', text: 'Transmettez un enregistrement de la session problématique à l’équipe responsable du backend.', href: '/fr/docs/monitoring' },
 ];
 ---
 <Base
-  title="Lagsmith: slow down one app, not your whole Mac"
-  description="Lagsmith throttles and breaks the network for one app at a time on your Mac, including iOS Simulator apps. A per-app alternative to Network Link Conditioner."
+  title="Lagsmith : ralentissez une app, pas tout votre Mac"
+  description="Limitez la bande passante et simulez un réseau lent pour une seule app sur Mac, y compris dans le Simulateur iOS. L’alternative app par app à Network Link Conditioner."
   jsonLd={[...siteSchemas(lang), appSchema(lang), faqSchema(faq)]}
 >
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Network testing for iOS and macOS developers</p>
-        <h1>Network Link Conditioner for a single app</h1>
-        <p class="lead">Network Link Conditioner slows down your whole Mac: Xcode, Slack, and the agent writing your code. Lagsmith puts only the app you pick on 3G, even one app on one simulator.</p>
+        <p class="eyebrow">Tests réseau pour développeurs iOS et macOS</p>
+        <h1>Network Link Conditioner pour une seule app</h1>
+        <p class="lead">Network Link Conditioner ralentit tout votre Mac : Xcode, Slack, et l’agent qui écrit votre code. Lagsmith ne met en 3G que l’app que vous choisissez, même une seule app sur un seul simulateur.</p>
         <div class="actions">
           <DownloadButton />
-          <a class="btn btn-secondary" href="/fr/network-link-conditioner-alternative">How it compares</a>
+          <a class="btn btn-secondary" href="/fr/network-link-conditioner-alternative">La comparaison</a>
         </div>
-        <p class="hero-note">{SITE.beta ? <><strong>Free during the beta.</strong> Everything unlocked, no account.</> : <><strong>Free download.</strong> 14-day Pro trial, no account.</>} {tr.site.minMacOS}.</p>
+        <p class="hero-note">{SITE.beta ? <><strong>Gratuit pendant la bêta.</strong> Tout est débloqué, sans compte.</> : <><strong>Téléchargement gratuit.</strong> Essai de Pro de 14 jours, sans compte.</>} {tr.site.minMacOS}.</p>
       </div>
       <div class="mock-wide"><AppMock /></div>
     </div>
@@ -62,9 +62,9 @@ const features = [
   <section class="section">
     <div class="wrap split">
       <div>
-        <h2 style="margin-top: 0">Your agent can test on 3G without crawling along with the app</h2>
-        <p>Lagsmith has an MCP server. Ask Claude Code to test checkout on a bad network and it puts just your app on 3G, runs the UI tests, and reads the requests that failed.</p>
-        <p><a href="/fr/docs/mcp">Set up the MCP server</a></p>
+        <h2 style="margin-top: 0">Votre agent teste en 3G sans ramer avec l’app</h2>
+        <p>Lagsmith intègre un serveur MCP. Demandez à Claude Code de tester le paiement sur un mauvais réseau : il met uniquement votre app en 3G, lance les tests d’interface et lit les requêtes qui ont échoué.</p>
+        <p><a href="/fr/docs/mcp">Configurer le serveur MCP</a></p>
       </div>
       <AgentTerminal variant="short" />
     </div>
@@ -74,24 +74,24 @@ const features = [
     <div class="wrap split split-reverse">
       <MiniMonitor />
       <div>
-        <h2 style="margin-top: 0">A small window next to the simulator</h2>
-        <p>The mini monitor floats beside the app you’re testing and lists its requests as they happen, so you can see the time-out while you tap around. Click it to open the inspector.</p>
-        <p><a href="/fr/docs/monitoring">Request monitoring</a></p>
+        <h2 style="margin-top: 0">Une petite fenêtre à côté du simulateur</h2>
+        <p>Le mini-moniteur flotte à côté de l’app que vous testez et affiche ses requêtes en temps réel : vous voyez l’expiration au moment où vous naviguez dans l’app. Cliquez dessus pour ouvrir l’inspecteur.</p>
+        <p><a href="/fr/docs/monitoring">Suivi des requêtes</a></p>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2 style="margin-top: 0">See every request, down to the photo</h2>
-      <p class="lead">Headers, bodies and timing for every request a simulator app makes, with no certificate to install. JSON opens as a tree, and hovering an image URL shows the image.</p>
+      <h2 style="margin-top: 0">Toutes les requêtes, jusqu’à la photo</h2>
+      <p class="lead">En-têtes, corps et durées de chaque requête d’une app du simulateur, sans certificat à installer. Le JSON s’affiche en arborescence, et survoler l’URL d’une image affiche l’image.</p>
       <InspectorMock />
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2 style="margin-top: 0">What else it does</h2>
+      <h2 style="margin-top: 0">Et aussi</h2>
       <dl class="features">
         {features.map((f) => (
           <div>
@@ -105,43 +105,43 @@ const features = [
 
   <section class="section">
     <div class="wrap">
-      <h2 style="margin-top: 0">Compared with Network Link Conditioner</h2>
+      <h2 style="margin-top: 0">Comparé à Network Link Conditioner</h2>
       <NlcTable short />
-      <p><a href="/fr/network-link-conditioner-alternative">Read the full comparison</a></p>
+      <p><a href="/fr/network-link-conditioner-alternative">Lire la comparaison complète</a></p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
       {SITE.beta ? <>
-      <h2 style="margin-top: 0">Free during the beta</h2>
-      <p>Every feature is unlocked: every preset, Airplane Mode and failure modes, failing and mocking endpoints, UI tests, the command line and MCP for AI agents. No account, no trial, no licence key.</p>
+      <h2 style="margin-top: 0">Gratuit pendant la bêta</h2>
+      <p>Toutes les fonctionnalités sont débloquées : tous les préréglages, le Mode Avion et les modes de défaillance, l’échec et la simulation d’endpoints, les tests d’interface, la ligne de commande et MCP pour les agents IA. Sans compte, sans période d’essai, sans clé de licence.</p>
       <p><strong>{tr.site.betaPromise}</strong></p>
-      <p><a href="/fr/pricing">About the beta</a></p>
+      <p><a href="/fr/pricing">À propos de la bêta</a></p>
       </> : <>
-      <h2 style="margin-top: 0">Pricing</h2>
+      <h2 style="margin-top: 0">Tarifs</h2>
       <div class="plans">
         <div class="plan">
-          <h3>Free</h3>
+          <h3>Gratuit</h3>
           <ul>
-            <li>Watch any app</li>
-            <li>See its last 50 requests and its connections</li>
-            <li>Slow it down with the Edge preset</li>
+            <li>Surveiller n’importe quelle app</li>
+            <li>Voir ses 50 dernières requêtes et ses connexions</li>
+            <li>La ralentir avec le préréglage Edge</li>
           </ul>
         </div>
         <div class="plan pro">
           <h3>Pro</h3>
           <PriceTag />
           <ul>
-            <li>Every preset per app, custom presets and profiles</li>
-            <li>Airplane Mode and failure modes</li>
-            <li>Fail and mock endpoints</li>
-            <li>UI tests, command line and MCP for AI agents</li>
-            <li>Unlimited history, search filters, HAR export, mini monitor</li>
+            <li>Tous les préréglages par app, préréglages et profils personnalisés</li>
+            <li>Mode Avion et modes de défaillance</li>
+            <li>Faire échouer et simuler des endpoints</li>
+            <li>Tests d’interface, ligne de commande et MCP pour les agents IA</li>
+            <li>Historique illimité, filtres de recherche, export HAR, mini-moniteur</li>
           </ul>
         </div>
       </div>
-      <p><a href="/fr/pricing">See pricing</a></p>
+      <p><a href="/fr/pricing">Voir les tarifs</a></p>
       </>}
     </div>
   </section>

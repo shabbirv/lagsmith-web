@@ -11,55 +11,55 @@ const lang: Lang = 'fr';
 const tr = ui(lang);
 
 const betaFaq = [
-  { q: 'Is it really free?', a: 'Yes. During the beta every feature is unlocked, with no account, no trial and no licence key.' },
-  { q: 'What happens when the beta ends?', a: `${tr.site.betaPromise} Lagsmith remembers that your Mac used it during the beta, so there’s nothing to sign up for or keep.` },
-  { q: 'Will there be paid plans?', a: 'Yes, later. We’ll announce prices before they start, and beta users keep Pro for free.' },
-  { q: 'How do I send feedback?', a: `Email <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>. Bug reports and feature requests shape what comes next.` },
+  { q: 'Est-ce vraiment gratuit ?', a: 'Oui. Pendant la bêta, toutes les fonctionnalités sont débloquées, sans compte, sans période d’essai et sans clé de licence.' },
+  { q: 'Que se passe-t-il à la fin de la bêta ?', a: `${tr.site.betaPromise} Lagsmith se souvient que votre Mac l’a utilisé pendant la bêta : vous n’avez rien à créer ni à conserver.` },
+  { q: 'Y aura-t-il des offres payantes ?', a: 'Oui, plus tard. Nous annoncerons les prix à l’avance, et les utilisateurs de la bêta conserveront Pro gratuitement.' },
+  { q: 'Comment envoyer des commentaires ?', a: `Écrivez à <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>. Les signalements de bugs et les demandes de fonctionnalités orientent la suite.` },
 ];
 
 const paidFaq = [
-  { q: 'Is Lagsmith Pro a subscription?', a: 'No. It’s a one-time purchase that includes a year of updates.' },
-  { q: 'What happens after the year of updates?', a: 'Lagsmith keeps working with Pro unlocked, on the last version released during your year, for as long as it runs on your Mac. Buy again whenever you want another year of updates.' },
-  { q: 'How many Macs can I use it on?', a: 'A licence is for one person, on all the Macs they personally use, including CI machines running their own tests. Each person on a team needs their own licence.' },
-  { q: 'Can I get a refund?', a: `Yes. Full refund within ${SITE.legal.refundDays} days, no questions asked. See the <a href="/fr/refunds">refund policy</a>.` },
-  { q: 'How does the trial work?', a: 'A 14-day Pro trial starts the first time you open Lagsmith. No account and no card.' },
-  { q: 'What happens when the trial ends?', a: 'Lagsmith switches to the free version, which keeps working: watch any app, see its last 50 requests and its connections, and slow it down with the Edge preset.' },
-  { q: 'How do I activate Pro?', a: 'After buying, click Activate Lagsmith on the thank-you page or in the email, or paste your licence key in Lagsmith › Lagsmith Pro… › Enter Licence Key…' },
-  { q: 'I lost my licence key.', a: 'Use the <a href="/fr/lost-key">lost key page</a> to get it again.' },
-  { q: 'I used Lagsmith during the beta.', a: `Thank you! ${tr.site.betaSupporters}` },
+  { q: 'Lagsmith Pro est-il un abonnement ?', a: 'Non. C’est un achat unique qui comprend un an de mises à jour.' },
+  { q: 'Que se passe-t-il après l’année de mises à jour ?', a: 'Lagsmith continue de fonctionner avec Pro débloqué, dans la dernière version publiée pendant votre année, aussi longtemps qu’elle tourne sur votre Mac. Rachetez-le quand vous souhaitez une nouvelle année de mises à jour.' },
+  { q: 'Sur combien de Mac puis-je l’utiliser ?', a: 'Une licence est destinée à une personne, sur tous les Mac qu’elle utilise personnellement, y compris les machines de CI qui exécutent ses propres tests. Chaque membre d’une équipe a besoin de sa propre licence.' },
+  { q: 'Puis-je être remboursé ?', a: `Oui. Remboursement intégral sous ${SITE.legal.refundDays} jours, sans justification. Consultez la <a href="/fr/refunds">politique de remboursement</a>.` },
+  { q: 'Comment fonctionne l’essai ?', a: 'Un essai de Pro de 14 jours démarre la première fois que vous ouvrez Lagsmith. Sans compte ni carte bancaire.' },
+  { q: 'Que se passe-t-il à la fin de l’essai ?', a: 'Lagsmith passe à la version gratuite, qui continue de fonctionner : surveillez n’importe quelle app, consultez ses 50 dernières requêtes et ses connexions, et ralentissez-la avec le préréglage Edge.' },
+  { q: 'Comment activer Pro ?', a: 'Après l’achat, cliquez sur Activer Lagsmith sur la page de remerciement ou dans l’e-mail, ou collez votre clé de licence dans Lagsmith › Lagsmith Pro… › Saisir la clé de licence…' },
+  { q: 'J’ai perdu ma clé de licence.', a: 'Utilisez la <a href="/fr/lost-key">page Clé perdue</a> pour la recevoir à nouveau.' },
+  { q: 'J’ai utilisé Lagsmith pendant la bêta.', a: `Merci ! ${tr.site.betaSupporters}` },
 ];
 
 const faq = SITE.beta ? betaFaq : paidFaq;
 ---
 <Base
-  title="Pricing"
+  title="Tarifs"
   description={SITE.beta
-    ? `Lagsmith is free during the beta, with every preset, failure mode, mocking and automation unlocked. ${tr.site.betaPromise}`
-    : 'Lagsmith is free to download with a 14-day Pro trial. The free version keeps working after the trial; Pro unlocks every preset, failure modes, mocking and automation.'}
-  breadcrumbs={[{ name: 'Pricing', href: '/fr/pricing' }]}
+    ? `Lagsmith est gratuit pendant la bêta, avec tous les préréglages, modes de défaillance, simulations et l’automatisation débloqués. ${tr.site.betaPromise}`
+    : 'Lagsmith se télécharge gratuitement avec un essai de Pro de 14 jours. La version gratuite reste utilisable après l’essai ; Pro débloque tous les préréglages, les défaillances, les simulations et l’automatisation.'}
+  breadcrumbs={[{ name: 'Tarifs', href: '/fr/pricing' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head center">
     <div class="wrap">
-      <h1>Pricing</h1>
-      <p class="lead">{SITE.beta ? 'Lagsmith is free during the beta. No account, no card.' : 'Start with 14 days of Pro, free. No account, no card.'}</p>
+      <h1>Tarifs</h1>
+      <p class="lead">{SITE.beta ? 'Lagsmith est gratuit pendant la bêta. Sans compte ni carte bancaire.' : 'Commencez par 14 jours de Pro, gratuitement. Sans compte ni carte bancaire.'}</p>
     </div>
   </section>
   <section class="section" style="padding-top: 0">
     {SITE.beta ? (
     <div class="wrap narrow">
       <div class="plan pro">
-        <h3>Beta</h3>
-        <p class="price">$0 <span class="muted" style="font-size: 1rem; font-weight: 500">during the beta</span></p>
-        <p class="muted" style="margin-top: 0">Everything is unlocked:</p>
+        <h3>Bêta</h3>
+        <p class="price">$0 <span class="muted" style="font-size: 1rem; font-weight: 500">pendant la bêta</span></p>
+        <p class="muted" style="margin-top: 0">Tout est débloqué :</p>
         <ul>
-          <li>Every preset per app, custom presets and changing conditions over time</li>
-          <li>Airplane Mode and failure modes</li>
-          <li>Fail and mock endpoints</li>
-          <li>Automation: UI test helper, command line, URL scheme, HTTP API</li>
-          <li>MCP server for AI agents</li>
-          <li>Unlimited request history, search filters, HAR export</li>
-          <li>Mini monitor</li>
+          <li>Tous les préréglages par app, préréglages personnalisés et conditions qui varient dans le temps</li>
+          <li>Mode Avion et modes de défaillance</li>
+          <li>Faire échouer et simuler des endpoints</li>
+          <li>Automatisation : assistant pour tests d’interface, ligne de commande, schéma d’URL, API HTTP</li>
+          <li>Serveur MCP pour agents IA</li>
+          <li>Historique des requêtes illimité, filtres de recherche, export HAR</li>
+          <li>Mini-moniteur</li>
         </ul>
         <DownloadButton />
       </div>
@@ -69,12 +69,12 @@ const faq = SITE.beta ? betaFaq : paidFaq;
     <div class="wrap">
       <div class="plans">
         <div class="plan">
-          <h3>Free</h3>
+          <h3>Gratuit</h3>
           <p class="price">$0</p>
           <ul>
-            <li>Watch any app</li>
-            <li>See its last 50 requests and its connections</li>
-            <li>Slow it down with the Edge preset</li>
+            <li>Surveiller n’importe quelle app</li>
+            <li>Voir ses 50 dernières requêtes et ses connexions</li>
+            <li>La ralentir avec le préréglage Edge</li>
           </ul>
           <DownloadButton secondary />
         </div>
@@ -82,19 +82,19 @@ const faq = SITE.beta ? betaFaq : paidFaq;
           <h3>Pro</h3>
           <PriceTag />
           <ul>
-            <li>Every preset per app</li>
-            <li>Custom presets and changing conditions over time</li>
-            <li>Airplane Mode and failure modes</li>
-            <li>Fail and mock endpoints</li>
-            <li>Automation: UI test helper, command line, URL scheme, HTTP API</li>
-            <li>MCP server for AI agents</li>
-            <li>Unlimited request history, search filters, HAR export</li>
-            <li>Mini monitor</li>
+            <li>Tous les préréglages par app</li>
+            <li>Préréglages personnalisés et conditions qui varient dans le temps</li>
+            <li>Mode Avion et modes de défaillance</li>
+            <li>Faire échouer et simuler des endpoints</li>
+            <li>Automatisation : assistant pour tests d’interface, ligne de commande, schéma d’URL, API HTTP</li>
+            <li>Serveur MCP pour agents IA</li>
+            <li>Historique des requêtes illimité, filtres de recherche, export HAR</li>
+            <li>Mini-moniteur</li>
           </ul>
-          {checkoutEnabled() ? <a class="btn btn-primary" href="/fr/buy" data-umami-event="Buy click" data-umami-event-page="/fr/pricing">Buy Lagsmith Pro</a> : <DownloadButton label="Start the free trial" />}
+          {checkoutEnabled() ? <a class="btn btn-primary" href="/fr/buy" data-umami-event="Buy click" data-umami-event-page="/fr/pricing">Acheter Lagsmith Pro</a> : <DownloadButton label="Commencer l’essai gratuit" />}
         </div>
       </div>
-      <p class="center muted">Prices in US dollars; checkout can show your local currency. Tax is calculated at checkout. Payments are handled by {reseller(lang).name}. <a href="/fr/refunds">{SITE.legal.refundDays}-day refunds</a>.</p>
+      <p class="center muted">Prix en dollars américains ; la page de paiement peut afficher votre devise locale. Les taxes sont calculées lors du paiement. Les paiements sont gérés par {reseller(lang).name}. <a href="/fr/refunds">Remboursement sous {SITE.legal.refundDays} jours</a>.</p>
     </div>
     )}
     <div class="wrap narrow"><Faq items={faq} /></div>

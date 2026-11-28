@@ -10,31 +10,31 @@ const lang: Lang = 'fr';
 const tr = ui(lang);
 
 const ways = [
-  ['Turn off the Mac’s Wi-Fi', 'Offline: requests fail and NWPathMonitor reports no network', 'Your whole Mac goes offline: browser, Slack, Xcode, your AI agent'],
-  ['Network Link Conditioner, 100% Loss', 'Requests hang until they time out; NWPathMonitor still reports a network', 'Slows down the whole Mac'],
-  ['xcrun simctl status_bar', 'Nothing. It only changes the status bar icons', 'None, but it doesn’t test anything'],
-  ['Lagsmith Airplane Mode', 'Offline like a real device, for that one app', 'None. Everything else stays online'],
+  ['Désactiver le Wi-Fi du Mac', 'Hors ligne : les requêtes échouent et NWPathMonitor signale l’absence de réseau', 'Tout votre Mac passe hors ligne : navigateur, Slack, Xcode, votre agent IA'],
+  ['Network Link Conditioner, 100% Loss', 'Les requêtes restent bloquées jusqu’à expiration ; NWPathMonitor signale toujours un réseau', 'Ralentit tout le Mac'],
+  ['xcrun simctl status_bar', 'Rien. Seules les icônes de la barre d’état changent', 'Aucun, mais cela ne teste rien'],
+  ['Mode Avion de Lagsmith', 'Hors ligne comme un vrai appareil, pour cette seule app', 'Aucun. Tout le reste reste en ligne'],
 ];
 
 const faq = [
-  { q: 'Does the iOS Simulator have Airplane Mode?', a: 'No. The Settings app in the iOS Simulator has no Airplane Mode switch, and the simulator shares the Mac’s network. The usual workaround is turning off the Mac’s Wi-Fi. Lagsmith puts a single simulator app in Airplane Mode instead.' },
-  { q: 'Why does my app still think it’s online with Network Link Conditioner’s 100% Loss profile?', a: 'Because the network interface is still up. Packet loss makes requests hang until they time out, but NWPathMonitor and SCNetworkReachability only check that a route exists, and it does.' },
-  { q: 'Does simctl status_bar turn off the network?', a: 'No. <code>xcrun simctl status_bar</code> only overrides the status bar icons, for screenshots. The app’s network is unchanged.' },
-  { q: 'Will NWPathMonitor report no network with Lagsmith?', a: 'Yes, for simulator apps launched with request monitoring. NWPathMonitor and SCNetworkReachability (used by Alamofire and Reachability.swift) report no network, like on a real device.' },
-  { q: 'What error do requests fail with?', a: 'URLSession requests fail with “The Internet connection appears to be offline” (NSURLErrorNotConnectedToInternet, −1009), the same error a real device gives in Airplane Mode.' },
-  { q: 'Can I simulate a flaky connection instead of fully offline?', a: 'Yes. Lagsmith can refuse a percentage of connections, time out requests, drop connections after N seconds, or go offline and back repeatedly.' },
+  { q: 'Le Simulateur iOS a-t-il un Mode Avion ?', a: 'Non. L’app Réglages du Simulateur iOS n’a pas d’interrupteur Mode Avion, et le simulateur partage le réseau du Mac. La solution habituelle consiste à désactiver le Wi-Fi du Mac. Lagsmith, lui, met une seule app du simulateur en Mode Avion.' },
+  { q: 'Pourquoi mon app se croit-elle encore en ligne avec le profil 100% Loss de Network Link Conditioner ?', a: 'Parce que l’interface réseau est toujours active. La perte de paquets bloque les requêtes jusqu’à leur expiration, mais NWPathMonitor et SCNetworkReachability vérifient seulement qu’une route existe, et c’est le cas.' },
+  { q: 'simctl status_bar coupe-t-il le réseau ?', a: 'Non. <code>xcrun simctl status_bar</code> ne fait que remplacer les icônes de la barre d’état, pour les captures d’écran. Le réseau de l’app reste inchangé.' },
+  { q: 'NWPathMonitor signale-t-il l’absence de réseau avec Lagsmith ?', a: 'Oui, pour les apps du simulateur lancées avec le suivi des requêtes. NWPathMonitor et SCNetworkReachability (utilisé par Alamofire et Reachability.swift) signalent l’absence de réseau, comme sur un vrai appareil.' },
+  { q: 'Avec quelle erreur les requêtes échouent-elles ?', a: 'Les requêtes URLSession échouent avec « La connexion Internet semble être hors ligne » (NSURLErrorNotConnectedToInternet, −1009), la même erreur qu’un vrai appareil en Mode Avion.' },
+  { q: 'Peut-on simuler une connexion instable plutôt qu’une coupure totale ?', a: 'Oui. Lagsmith peut refuser un pourcentage des connexions, faire expirer les requêtes, couper les connexions après N secondes, ou alterner coupures et retours du réseau.' },
 ];
 ---
 <Base
-  title="How to turn on Airplane Mode in the iOS Simulator"
-  description="The iOS Simulator has no Airplane Mode switch. Four ways to test your app offline in the simulator, what each one really does, and which makes NWPathMonitor report no network."
-  breadcrumbs={[{ name: 'Airplane Mode in the iOS Simulator', href: '/fr/simulate-airplane-mode-ios-simulator' }]}
+  title="Activer le Mode Avion dans le Simulateur iOS"
+  description="Le Simulateur iOS n’a pas de Mode Avion. Quatre façons de tester votre app hors ligne, ce que fait vraiment chacune, et laquelle fait signaler à NWPathMonitor l’absence de réseau."
+  breadcrumbs={[{ name: 'Mode Avion dans le Simulateur iOS', href: '/fr/simulate-airplane-mode-ios-simulator' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Airplane Mode in the iOS Simulator</h1>
-      <p class="lead">The iOS Simulator has no Airplane Mode switch. It uses your Mac’s network, so to test offline you have to cut the network somewhere else. Here are four ways to do it, and what your app actually sees with each one.</p>
+      <h1>Le Mode Avion dans le Simulateur iOS</h1>
+      <p class="lead">Le Simulateur iOS n’a pas d’interrupteur Mode Avion. Il utilise le réseau de votre Mac : pour tester hors ligne, il faut donc couper le réseau ailleurs. Voici quatre façons de le faire, et ce que votre app voit réellement dans chaque cas.</p>
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
@@ -42,57 +42,57 @@ const faq = [
     <div class="wrap">
       <div class="table-wrap">
         <table class="table-compare">
-          <thead><tr><th>Method</th><th>What your app sees</th><th>Side effects</th></tr></thead>
+          <thead><tr><th>Méthode</th><th>Ce que voit votre app</th><th>Effets de bord</th></tr></thead>
           <tbody>{ways.map(([k, a, b]) => <tr><td>{k}</td><td>{a}</td><td>{b}</td></tr>)}</tbody>
         </table>
       </div>
     </div>
     <div class="wrap narrow">
-      <h2>1. Turn off your Mac’s Wi-Fi</h2>
-      <p>The closest thing to Airplane Mode with Apple’s tools. The simulator loses its network, URLSession requests fail with <em>“The Internet connection appears to be offline”</em>, and <code>NWPathMonitor</code> reports the path as unsatisfied.</p>
-      <p>The catch: your whole Mac is offline too. You can’t read docs, Xcode can’t download anything, and an AI coding agent running the test loses its own connection. If the Mac also has Ethernet or a tethered iPhone, the simulator keeps using those, so disconnect them as well.</p>
+      <h2>1. Désactiver le Wi-Fi de votre Mac</h2>
+      <p>Ce qui se rapproche le plus du Mode Avion avec les outils d’Apple. Le simulateur perd son réseau, les requêtes URLSession échouent avec <em>« La connexion Internet semble être hors ligne »</em>, et <code>NWPathMonitor</code> signale un chemin non satisfait.</p>
+      <p>Le hic : tout votre Mac est hors ligne lui aussi. Impossible de lire la documentation, Xcode ne peut rien télécharger, et un agent de code IA qui exécute le test perd sa propre connexion. Si le Mac dispose aussi d’Ethernet ou d’un partage de connexion via iPhone, le simulateur continue de les utiliser : déconnectez-les également.</p>
 
-      <h2>2. Network Link Conditioner’s 100% Loss profile</h2>
-      <p>If you have <a href="/fr/network-link-conditioner">Network Link Conditioner</a> installed, its 100% Loss profile drops every packet. That isn’t the same as being offline:</p>
+      <h2>2. Le profil 100% Loss de Network Link Conditioner</h2>
+      <p>Si vous avez installé <a href="/fr/network-link-conditioner">Network Link Conditioner</a>, son profil 100% Loss perd tous les paquets. Ce n’est pas la même chose qu’être hors ligne :</p>
       <ul>
-        <li>Requests don’t fail straight away. They hang until they time out, 60 seconds by default.</li>
-        <li><code>NWPathMonitor</code> and <code>SCNetworkReachability</code> still report a network, because the interface is up.</li>
+        <li>Les requêtes n’échouent pas immédiatement. Elles restent bloquées jusqu’à leur expiration, 60 secondes par défaut.</li>
+        <li><code>NWPathMonitor</code> et <code>SCNetworkReachability</code> signalent toujours un réseau, car l’interface est active.</li>
       </ul>
-      <p>That’s a useful test in its own right (a network that looks alive but isn’t, like a captive portal), but it won’t show your app’s “You’re offline” screen. And it slows down the whole Mac.</p>
+      <p>C’est un test utile en soi (un réseau qui semble actif mais ne l’est pas, comme un portail captif), mais il n’affichera pas l’écran « Vous êtes hors ligne » de votre app. Et il ralentit tout le Mac.</p>
 
-      <h2>3. <code>simctl status_bar</code> is only for screenshots</h2>
+      <h2>3. <code>simctl status_bar</code> ne sert qu’aux captures d’écran</h2>
       <CodeBlock code="xcrun simctl status_bar booted override --dataNetwork hide --wifiBars 0" />
-      <p>This turns up a lot in search results, but it only changes the status bar icons. The app’s network is untouched. Use it for App Store screenshots, not offline testing.</p>
+      <p>Cette commande revient souvent dans les résultats de recherche, mais elle ne change que les icônes de la barre d’état. Le réseau de l’app n’est pas touché. Utilisez-la pour les captures d’écran de l’App Store, pas pour tester le mode hors ligne.</p>
 
-      <h2>4. Airplane Mode for one app with Lagsmith</h2>
-      <p>Lagsmith puts a single simulator app in Airplane Mode while the rest of your Mac stays online. For simulator apps launched with request monitoring, it behaves like a real device:</p>
+      <h2>4. Le Mode Avion pour une seule app avec Lagsmith</h2>
+      <p>Lagsmith met une seule app du simulateur en Mode Avion pendant que le reste de votre Mac reste en ligne. Pour les apps du simulateur lancées avec le suivi des requêtes, le comportement est celui d’un vrai appareil :</p>
       <ul>
-        <li>requests fail with <em>“The Internet connection appears to be offline”</em>,</li>
-        <li><code>NWPathMonitor</code> reports no network, so you can test your path-update handling in the simulator,</li>
-        <li><code>SCNetworkReachability</code> reports no network, so Alamofire’s <code>NetworkReachabilityManager</code> and Reachability.swift see it too.</li>
+        <li>les requêtes échouent avec <em>« La connexion Internet semble être hors ligne »</em> ;</li>
+        <li><code>NWPathMonitor</code> signale l’absence de réseau : vous pouvez donc tester votre gestion des changements de chemin dans le simulateur ;</li>
+        <li><code>SCNetworkReachability</code> signale l’absence de réseau : le <code>NetworkReachabilityManager</code> d’Alamofire et Reachability.swift le voient aussi.</li>
       </ul>
-      <p>Turn it off and your app sees the network come back, so you can test reconnecting too. Everything else on your Mac, including Xcode and your other simulator apps, stays online.</p>
+      <p>Désactivez-le et votre app voit le réseau revenir : vous pouvez donc aussi tester la reconnexion. Tout le reste de votre Mac, y compris Xcode et vos autres apps du simulateur, reste en ligne.</p>
 
-      <h2>What to test while offline</h2>
+      <h2>Que tester hors ligne</h2>
       <ul>
-        <li><strong>Launching offline.</strong> Does the first screen show cached content or a useful empty state, or a spinner that never stops?</li>
-        <li><strong>Going offline mid-request.</strong> Does the request fail cleanly and offer a retry?</li>
-        <li><strong>Coming back online.</strong> Does the app notice and refresh on its own, or does the user have to pull to refresh?</li>
-        <li><strong>Saving while offline.</strong> Is a post or edit kept and sent later, or lost?</li>
+        <li><strong>Lancement hors ligne.</strong> Le premier écran affiche-t-il du contenu en cache ou un état vide utile, ou un indicateur de chargement qui ne s’arrête jamais ?</li>
+        <li><strong>Coupure en cours de requête.</strong> La requête échoue-t-elle proprement en proposant de réessayer ?</li>
+        <li><strong>Retour en ligne.</strong> L’app s’en aperçoit-elle et se rafraîchit-elle seule, ou l’utilisateur doit-il tirer pour actualiser ?</li>
+        <li><strong>Enregistrement hors ligne.</strong> Une publication ou une modification est-elle conservée et envoyée plus tard, ou perdue ?</li>
       </ul>
 
-      <h2>Test the in-between states too</h2>
-      <p>Real networks rarely go cleanly offline. Lagsmith can also:</p>
+      <h2>Testez aussi les états intermédiaires</h2>
+      <p>Les vrais réseaux se coupent rarement proprement. Lagsmith peut aussi :</p>
       <ul>
-        <li>refuse a percentage of connections,</li>
-        <li>time out every request,</li>
-        <li>drop connections after a number of seconds,</li>
-        <li>go offline and come back repeatedly, to test retries and reconnection,</li>
-        <li>take a <a href="/fr/mock-api-ios-simulator">single endpoint</a> offline while the rest works,</li>
-        <li>make the network <a href="/fr/simulate-slow-network">slow</a> instead of gone.</li>
+        <li>refuser un pourcentage des connexions ;</li>
+        <li>faire expirer toutes les requêtes ;</li>
+        <li>couper les connexions après un certain nombre de secondes ;</li>
+        <li>alterner coupures et retours du réseau, pour tester les nouvelles tentatives et la reconnexion ;</li>
+        <li>mettre <a href="/fr/mock-api-ios-simulator">un seul endpoint</a> hors ligne pendant que le reste fonctionne ;</li>
+        <li>rendre le réseau <a href="/fr/simulate-slow-network">lent</a> plutôt qu’absent.</li>
       </ul>
-      <h2>Automate offline tests</h2>
-      <p>Set Airplane Mode from an XCTest UI test before launching the app, or let an AI agent do it through the MCP server. <a href="/fr/docs/automation">Automation docs</a> · <a href="/fr/ai-agents-network-testing">AI agents</a>.</p>
+      <h2>Automatiser les tests hors ligne</h2>
+      <p>Activez le Mode Avion depuis un test d’interface XCTest avant de lancer l’app, ou laissez un agent IA le faire via le serveur MCP. <a href="/fr/docs/automation">Documentation de l’automatisation</a> · <a href="/fr/ai-agents-network-testing">Agents IA</a>.</p>
       <Faq items={faq} />
     </div>
   </section>

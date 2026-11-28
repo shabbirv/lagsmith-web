@@ -7,54 +7,55 @@ const tr = ui(lang);
 const seller = reseller(lang);
 
 const { legal } = SITE;
-const updated = 'November 23, 2026';
+const updated = '2026년 11월 23일';
 ---
-<Base title="Privacy" description="Lagsmith runs locally with no account, and your traffic never leaves your Mac. The anonymous usage statistics the app sends, and what we collect when you buy Pro or visit lagsmith.com." breadcrumbs={[{ name: 'Privacy', href: '/ko/privacy' }]}>
+<Base title="개인정보 처리방침" description="Lagsmith는 계정 없이 로컬에서 실행되며 트래픽은 Mac 밖으로 나가지 않습니다. 앱이 보내는 익명 사용 통계와 Pro 구입 및 lagsmith.com 방문 시 수집하는 정보를 설명합니다." breadcrumbs={[{ name: '개인정보 처리방침', href: '/ko/privacy' }]}>
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Privacy</h1>
-      <p class="muted">Last updated {updated}</p>
-      <p class="lead">Lagsmith runs on your Mac with no account, and the network traffic it shows you never leaves your Mac. The app sends anonymous usage statistics so we know which features to improve, and your email address only if you ask for a trial reminder.</p>
-      <p>This policy explains what {legal.name} (“we”), based in {legal.location}, collects and why.</p>
+      <p class="muted legal-note">{tr.legalTranslationNote} <a href={'/privacy'} hreflang="en">{tr.legalTranslationLink}</a></p>
+      <h1>개인정보 처리방침</h1>
+      <p class="muted">최종 업데이트: {updated}</p>
+      <p class="lead">Lagsmith는 계정 없이 Mac에서 실행되며, Lagsmith가 보여 주는 네트워크 트래픽은 Mac 밖으로 나가지 않습니다. 앱은 어떤 기능을 개선해야 할지 파악하기 위해 익명 사용 통계를 보내며, 이메일 주소는 체험판 알림을 요청한 경우에만 보냅니다.</p>
+      <p>이 방침은 {legal.location}에 소재한 {legal.name}(이하 “당사”)이(가) 무엇을, 왜 수집하는지 설명합니다.</p>
 
-      <h2>The app</h2>
+      <h2>앱</h2>
       <ul>
-        <li><strong>No account.</strong> You don’t sign up or sign in to use Lagsmith.</li>
-        <li><strong>Anonymous usage statistics.</strong> The app tells us which features are used (for example adding an app, turning on Airplane Mode, mocking an endpoint or opening the Pro window), with the app version, macOS version, plan and your Mac’s language. To help us fix setup problems it also sends whether the app is running from the Applications folder, a disk image or Downloads, and the error code when installing the network extension fails. For Mac apps you add, it sends their bundle ID (such as com.google.Chrome). For commands run with <code>lagsmith run</code>, it sends only the program’s name (such as python3), never the script, its arguments or its output. For iOS Simulator apps it only says whether the app is one of Apple’s built-in apps or your own, never your app’s bundle ID. Each install is identified only by a random ID kept on your Mac. The statistics are processed by <a href="https://posthog.com" rel="noopener">PostHog</a> in the United States. To turn them off, run <code>defaults write com.shabbirv.Lagsmith ShareUsageStatistics -bool NO</code> in Terminal and restart Lagsmith.</li>
-        <li><strong>Your traffic stays on your Mac.</strong> Requests, connections, hosts, URLs, headers and bodies that Lagsmith shows, slows down or mocks are processed locally and are never sent to us or included in the usage statistics.</li>
-        <li><strong>Trial reminder, if you ask for one.</strong> During the trial, Lagsmith offers once to email you a reminder before the trial ends. If you enter your email address, the app sends it to us with the date your trial ends, and nothing else. We use it only to send that one reminder, through our email delivery provider, and delete it a week after the reminder goes out, or straight away if you buy Pro first. To have it deleted sooner, email us.</li>
-        <li><strong>Licence keys are checked offline.</strong> Activating Pro doesn’t contact our servers.</li>
-        <li><strong>Price check.</strong> The app may download a small file from lagsmith.com with the current Pro price. Like any web request, this reaches our web server (see below), but it doesn’t include anything that identifies you.</li>
+        <li><strong>계정 없음.</strong> Lagsmith를 사용하기 위해 가입하거나 로그인할 필요가 없습니다.</li>
+        <li><strong>익명 사용 통계.</strong> 앱은 어떤 기능이 사용되는지(예: 앱 추가, 에어플레인 모드 켜기, 엔드포인트 모의 응답, Pro 윈도우 열기)를 앱 버전, macOS 버전, 요금제, Mac의 언어와 함께 당사에 알립니다. 설치 문제 해결을 돕기 위해 앱이 응용 프로그램 폴더, 디스크 이미지, 다운로드 폴더 중 어디에서 실행 중인지와, 네트워크 확장 프로그램 설치에 실패했을 때의 오류 코드도 보냅니다. 추가한 Mac 앱의 경우 번들 ID(예: com.google.Chrome)를 보냅니다. <code>lagsmith run</code>으로 실행한 명령의 경우 프로그램 이름(예: python3)만 보내며, 스크립트, 인수, 출력은 절대 보내지 않습니다. iOS 시뮬레이터 앱의 경우 Apple 기본 제공 앱인지 사용자 자신의 앱인지만 알리며, 앱의 번들 ID는 절대 보내지 않습니다. 각 설치는 Mac에 저장된 임의의 ID로만 식별됩니다. 통계는 미국의 <a href="https://posthog.com" rel="noopener">PostHog</a>에서 처리됩니다. 통계 전송을 끄려면 터미널에서 <code>defaults write com.shabbirv.Lagsmith ShareUsageStatistics -bool NO</code>를 실행하고 Lagsmith를 재시작하십시오.</li>
+        <li><strong>트래픽은 Mac에 남습니다.</strong> Lagsmith가 보여 주거나, 느리게 하거나, 모의 응답 처리하는 요청, 연결, 호스트, URL, 헤더, 본문은 로컬에서 처리되며 당사에 전송되거나 사용 통계에 포함되지 않습니다.</li>
+        <li><strong>요청한 경우의 체험판 알림.</strong> 체험판 기간에 Lagsmith는 체험판이 끝나기 전에 이메일로 알림을 보내 드릴지 한 번 묻습니다. 이메일 주소를 입력하면 앱은 그 주소와 체험판 종료일만 당사에 보냅니다. 당사는 이 정보를 이메일 발송 업체를 통해 해당 알림 한 통을 보내는 데만 사용하며, 알림 발송 1주일 후에, 또는 그 전에 Pro를 구입하시면 즉시 삭제합니다. 더 일찍 삭제를 원하시면 이메일로 요청하십시오.</li>
+        <li><strong>라이선스 키는 오프라인으로 확인됩니다.</strong> Pro를 활성화할 때 당사 서버에 접속하지 않습니다.</li>
+        <li><strong>가격 확인.</strong> 앱은 lagsmith.com에서 현재 Pro 가격이 담긴 작은 파일을 다운로드할 수 있습니다. 다른 웹 요청과 마찬가지로 당사 웹 서버에 도달하지만(아래 참고), 사용자를 식별할 수 있는 정보는 포함되지 않습니다.</li>
       </ul>
-      <p>If you connect an AI agent or other tool to Lagsmith, what that tool does with the information it reads is governed by its own privacy policy.</p>
+      <p>AI 에이전트나 다른 도구를 Lagsmith에 연결하는 경우, 해당 도구가 읽은 정보를 어떻게 처리하는지는 그 도구의 개인정보 처리방침을 따릅니다.</p>
 
-      <h2>Buying Lagsmith Pro</h2>
-      <p>Purchases are handled by {seller.name}, our reseller and merchant of record. {seller.name} collects your payment details, billing address and tax information under its own <a href={seller.privacyUrl} rel="noopener">privacy policy</a>. We never see your full card details.</p>
-      <p>{seller.name} shares with us your name, email address, country, and order details (what you bought, when, and the amount). We use them to:</p>
+      <h2>Lagsmith Pro 구입</h2>
+      <p>구입은 당사의 리셀러이자 판매 기록 주체(merchant of record)인 {seller.name}이(가) 처리합니다. {seller.name}은(는) 자체 <a href={seller.privacyUrl} rel="noopener">개인정보 처리방침</a>에 따라 결제 정보, 청구 주소, 세금 정보를 수집합니다. 당사는 카드 정보 전체를 볼 수 없습니다.</p>
+      <p>{seller.name}은(는) 이름, 이메일 주소, 국가, 주문 정보(구입한 항목, 일시, 금액)를 당사와 공유합니다. 당사는 이 정보를 다음 목적으로 사용합니다.</p>
       <ul>
-        <li>create your licence key and email it to you,</li>
-        <li>send your key again if you lose it,</li>
-        <li>handle refunds and answer support requests,</li>
-        <li>meet our legal and accounting obligations.</li>
+        <li>라이선스 키를 생성해 이메일로 보내기,</li>
+        <li>키를 잃어버린 경우 다시 보내기,</li>
+        <li>환불 처리 및 지원 문의 응답,</li>
+        <li>법률 및 회계 의무 이행.</li>
       </ul>
-      <p>We send licence emails through an email delivery provider, which processes your email address only to deliver them. We don’t send marketing emails unless you ask for them, and we never sell your information.</p>
+      <p>라이선스 이메일은 이메일 발송 업체를 통해 보내며, 이 업체는 이메일 전달 목적으로만 이메일 주소를 처리합니다. 요청하지 않는 한 마케팅 이메일을 보내지 않으며, 정보를 판매하지 않습니다.</p>
 
-      <h2>This website</h2>
-      <p>Our web server keeps standard access logs (IP address, the page requested, date and time, browser and referring page) to keep the site secure and working. Logs are kept for no more than 30 days. The website uses <a href="https://umami.is">Umami</a> to count visits: which pages are viewed, the referring site, browser, operating system, device type and country. Umami doesn’t use cookies, doesn’t collect personal information and doesn’t track you across sites. There are no advertising trackers. The thank-you page shows your licence key from the link you’re given; the key isn’t sent to our server when you open it.</p>
+      <h2>이 웹사이트</h2>
+      <p>당사 웹 서버는 사이트의 보안과 정상 운영을 위해 표준 접속 로그(IP 주소, 요청한 페이지, 날짜와 시간, 브라우저, 참조 페이지)를 보관합니다. 로그는 최대 30일간 보관됩니다. 웹사이트는 방문 수를 집계하기 위해 <a href="https://umami.is">Umami</a>를 사용하며, 조회한 페이지, 참조 사이트, 브라우저, 운영체제, 기기 유형, 국가를 집계합니다. Umami는 쿠키를 사용하지 않고, 개인정보를 수집하지 않으며, 여러 사이트에 걸쳐 사용자를 추적하지 않습니다. 광고 추적기는 없습니다. 감사 페이지는 제공된 링크에 담긴 라이선스 키를 표시하며, 페이지를 열 때 키가 당사 서버로 전송되지 않습니다.</p>
 
-      <h2>Support emails</h2>
-      <p>If you email us, we keep the conversation so we can help you and refer back to it later.</p>
+      <h2>지원 이메일</h2>
+      <p>이메일로 문의하시면 도움을 드리고 나중에 다시 참고할 수 있도록 대화 내용을 보관합니다.</p>
 
-      <h2>How long we keep information</h2>
-      <p>We keep order and licence information for as long as your licence exists and as long as tax and accounting laws require, usually up to 7 years. You can ask us to delete other information at any time.</p>
+      <h2>정보 보관 기간</h2>
+      <p>주문 및 라이선스 정보는 라이선스가 존재하는 동안, 그리고 세법과 회계 관련 법률이 요구하는 기간(보통 최대 7년) 동안 보관합니다. 그 밖의 정보는 언제든지 삭제를 요청할 수 있습니다.</p>
 
-      <h2>Your rights</h2>
-      <p>Depending on where you live, including the EU, the UK and California, you have the right to access, correct, delete or get a copy of your personal information, and to object to how we use it. Email us to make a request; we will reply within 30 days. We don’t sell or share personal information for advertising. You can also complain to your local data protection authority.</p>
+      <h2>이용자의 권리</h2>
+      <p>EU, 영국, 캘리포니아를 포함해 거주 지역에 따라 개인정보에 접근하고, 정정하고, 삭제하고, 사본을 받을 권리와 개인정보 이용에 이의를 제기할 권리가 있습니다. 요청은 이메일로 보내 주시면 30일 이내에 답변드립니다. 당사는 광고 목적으로 개인정보를 판매하거나 공유하지 않습니다. 거주 지역의 개인정보 보호 감독기관에 민원을 제기할 수도 있습니다.</p>
 
-      <h2>Changes</h2>
-      <p>If we change this policy, we will post the new version here with a new date. If Lagsmith ever adds anything that sends data from the app, we will say so here before it ships.</p>
+      <h2>변경</h2>
+      <p>이 방침을 변경하면 새 날짜와 함께 새 버전을 여기에 게시합니다. 앱에서 데이터를 전송하는 기능이 추가되는 경우, 출시 전에 여기에 알립니다.</p>
 
-      <h2>Contact</h2>
+      <h2>연락처</h2>
       <p>{legal.name}<br /><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
     </div>
   </section>

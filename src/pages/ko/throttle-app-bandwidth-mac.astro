@@ -9,39 +9,39 @@ const lang: Lang = 'ko';
 const tr = ui(lang);
 
 const faq = [
-  { q: 'Can macOS limit bandwidth for one app?', a: 'Not with built-in settings. Network Link Conditioner limits the whole Mac. Lagsmith limits bandwidth per app.' },
-  { q: 'Which apps can I throttle?', a: 'Any running Mac app, and apps in a booted iOS Simulator.' },
-  { q: 'Can I limit upload and download separately?', a: 'Yes. Set download and upload bandwidth, latency, jitter and packet loss separately, and save them as your own presets.' },
-  { q: 'Can I see what the app is connecting to?', a: 'Yes. For Mac apps Lagsmith shows connections, DNS lookups and TLS details.' },
+  { q: 'macOS에서 앱 하나의 대역폭만 제한할 수 있나요?', a: '기본 설정으로는 불가능합니다. Network Link Conditioner는 Mac 전체를 제한합니다. Lagsmith는 앱별로 대역폭을 제한합니다.' },
+  { q: '어떤 앱의 속도를 제한할 수 있나요?', a: '실행 중인 모든 Mac 앱과 부팅된 iOS 시뮬레이터의 앱입니다.' },
+  { q: '업로드와 다운로드를 따로 제한할 수 있나요?', a: '네. 다운로드·업로드 대역폭, 지연 시간, 지터, 패킷 손실을 각각 설정하고 나만의 프리셋으로 저장할 수 있습니다.' },
+  { q: '앱이 어디에 연결하는지 볼 수 있나요?', a: '네. Mac 앱의 경우 Lagsmith가 연결, DNS 조회, TLS 세부사항을 보여 줍니다.' },
 ];
 ---
 <Base
-  title="Throttle bandwidth for one app on Mac"
-  description="Limit one app’s bandwidth on macOS. Set download and upload speed, latency and packet loss per app, while every other app on your Mac stays at full speed."
-  breadcrumbs={[{ name: 'Throttle one Mac app', href: '/ko/throttle-app-bandwidth-mac' }]}
+  title="Mac에서 앱별 대역폭 제한하기"
+  description="macOS에서 앱 하나의 대역폭만 제한합니다. 다운로드·업로드 속도, 지연 시간, 패킷 손실을 앱별로 설정하고 다른 앱은 최고 속도로 유지합니다."
+  breadcrumbs={[{ name: 'Mac 앱 하나만 속도 제한', href: '/ko/throttle-app-bandwidth-mac' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Throttle bandwidth for one app on your Mac</h1>
-      <p class="lead">macOS can throttle the whole Mac with Network Link Conditioner, but not a single app. Lagsmith limits bandwidth for one app on your Mac, with separate download and upload speeds, latency, jitter and packet loss.</p>
+      <h1>Mac에서 앱 하나의 대역폭만 제한하기</h1>
+      <p class="lead">macOS는 Network Link Conditioner로 Mac 전체의 속도를 제한할 수 있지만 앱 하나만은 제한할 수 없습니다. Lagsmith는 Mac에서 앱 하나의 대역폭을 제한하며, 다운로드·업로드 속도, 지연 시간, 지터, 패킷 손실을 따로 설정할 수 있습니다.</p>
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
   <section class="section">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">Per-app network throttling on Mac</h2>
+      <h2 style="margin-top: 0">Mac에서 앱별 네트워크 속도 제한</h2>
       <ol class="steps">
-        <li>Click the Lagsmith menu bar icon and pick a running app.</li>
-        <li>Choose a preset (Edge, 3G, DSL, LTE, WiFi, Very Bad Network) or set custom download and upload bandwidth, latency, jitter and packet loss.</li>
-        <li>Optionally limit the rule to some hosts, or to everything except one.</li>
+        <li>Lagsmith 메뉴 막대 아이콘을 클릭하고 실행 중인 앱을 선택합니다.</li>
+        <li>프리셋(Edge, 3G, DSL, LTE, WiFi, Very Bad Network)을 고르거나 다운로드·업로드 대역폭, 지연 시간, 지터, 패킷 손실을 직접 설정합니다.</li>
+        <li>필요하면 규칙을 일부 호스트로, 또는 특정 호스트를 제외한 모든 호스트로 제한합니다.</li>
       </ol>
-      <p>Only that app is affected. Save your settings as a custom preset to reuse them.</p>
-      <h2>See what the app does on the network</h2>
-      <p>For Mac apps, Lagsmith shows connections, DNS lookups and TLS details, so you can see what slowed down and what failed. Everything stays on your Mac.</p>
-      <p>Testing a website? See <a href="/ko/throttle-chrome-mac">how to throttle Chrome</a>, with DevTools or for the whole browser.</p>
-      <h2>Break it, too</h2>
-      <p>Put the app in Airplane Mode, refuse connections, time out requests or drop connections after a few seconds. <a href="/ko/docs/failures">Failure modes</a>.</p>
+      <p>해당 앱에만 적용됩니다. 설정을 사용자 지정 프리셋으로 저장해 다시 사용할 수 있습니다.</p>
+      <h2>앱이 네트워크에서 하는 일 확인</h2>
+      <p>Mac 앱의 경우 Lagsmith가 연결, DNS 조회, TLS 세부사항을 보여 주므로 무엇이 느려지고 무엇이 실패했는지 알 수 있습니다. 모든 데이터는 Mac에만 남습니다.</p>
+      <p>웹사이트를 테스트하나요? DevTools로 또는 브라우저 전체에 적용하는 <a href="/ko/throttle-chrome-mac">Chrome 속도 제한 방법</a>을 참고하십시오.</p>
+      <h2>끊어 볼 수도 있습니다</h2>
+      <p>앱을 에어플레인 모드로 만들거나, 연결을 거부하거나, 요청을 시간 초과시키거나, 몇 초 후 연결을 끊을 수 있습니다. <a href="/ko/docs/failures">실패 모드</a>.</p>
       <Faq items={faq} />
     </div>
   </section>

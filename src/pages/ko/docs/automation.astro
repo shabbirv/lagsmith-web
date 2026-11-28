@@ -4,19 +4,19 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'ko';
 const tr = ui(lang);
 ---
-<Docs title="Automation" description="Control Lagsmith from XCTest UI tests, the lagsmith command line tool, lagsmith:// links and a local HTTP API.">
-  <p>Everything you can do from the menu bar you can also do from tests and scripts, so slow-network and offline tests can run in CI.</p>
-  <h2>XCTest UI test helper</h2>
-  <p>Set an app’s network from a UI test before launching the app, so each test starts on the conditions it needs.</p>
-  <h2>Command line: <code>lagsmith</code></h2>
-  <p>The <code>lagsmith</code> command line tool controls Lagsmith from the terminal and from CI scripts.</p>
-  <p><code>lagsmith run</code> runs one command with its own network: only that command and the processes it starts are affected, and its rule is removed when it ends. It takes the same options as <code>lagsmith set</code>, without <code>--app</code>. <a href="/ko/throttle-python-script-mac">Slowing down a Python script</a>.</p>
+<Docs title="자동화" description="XCTest UI 테스트, lagsmith 명령어 라인 도구, lagsmith:// 링크, 로컬 HTTP API로 Lagsmith를 제어합니다.">
+  <p>메뉴 막대에서 할 수 있는 모든 작업을 테스트와 스크립트에서도 할 수 있으므로, 느린 네트워크와 오프라인 테스트를 CI에서 실행할 수 있습니다.</p>
+  <h2>XCTest UI 테스트 헬퍼</h2>
+  <p>UI 테스트에서 앱을 실행하기 전에 앱의 네트워크를 설정하므로, 각 테스트가 필요한 조건에서 시작합니다.</p>
+  <h2>명령어 라인: <code>lagsmith</code></h2>
+  <p><code>lagsmith</code> 명령어 라인 도구로 터미널과 CI 스크립트에서 Lagsmith를 제어합니다.</p>
+  <p><code>lagsmith run</code>은 명령 하나를 별도의 네트워크 조건으로 실행합니다. 해당 명령과 그 명령이 시작한 프로세스에만 적용되며, 명령이 끝나면 규칙도 제거됩니다. <code>--app</code>을 제외하면 <code>lagsmith set</code>과 같은 옵션을 사용합니다. <a href="/ko/throttle-python-script-mac">Python 스크립트 느리게 하기</a>.</p>
   <pre><code>lagsmith run --preset 3G -- python3 fetch.py
 lagsmith run --failure timeout --hosts api.example.com -- pytest</code></pre>
-  <h2>URL scheme: <code>lagsmith://</code></h2>
-  <p>Open <code>lagsmith://</code> links to control Lagsmith from anywhere that can open a URL.</p>
+  <h2>URL 스킴: <code>lagsmith://</code></h2>
+  <p>URL을 열 수 있는 곳이라면 어디서든 <code>lagsmith://</code> 링크를 열어 Lagsmith를 제어할 수 있습니다.</p>
   <h2>HTTP API</h2>
-  <p>Lagsmith serves a local HTTP API on <code>127.0.0.1</code>, only reachable from your Mac.</p>
-  <h2>AI agents</h2>
-  <p>AI coding agents can use the built-in MCP server. <a href="/ko/docs/mcp">MCP setup</a>.</p>
+  <p>Lagsmith는 <code>127.0.0.1</code>에서 로컬 HTTP API를 제공하며, 이 API는 사용 중인 Mac에서만 접근할 수 있습니다.</p>
+  <h2>AI 에이전트</h2>
+  <p>AI 코딩 에이전트는 내장 MCP 서버를 사용할 수 있습니다. <a href="/ko/docs/mcp">MCP 설정</a>.</p>
 </Docs>

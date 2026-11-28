@@ -10,41 +10,41 @@ import { ui, type Lang } from '../../i18n';
 const lang: Lang = 'ko';
 const tr = ui(lang);
 ---
-<Base title="Thank you for buying Lagsmith Pro" description="Your Lagsmith Pro licence key." noindex>
+<Base title="Lagsmith Pro를 구입해 주셔서 감사합니다" description="Lagsmith Pro 라이선스 키입니다." noindex>
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Thank you for buying Lagsmith Pro</h1>
+      <h1>Lagsmith Pro를 구입해 주셔서 감사합니다</h1>
 
       <div id="waiting" hidden>
-        <p class="lead">Getting your licence key…</p>
+        <p class="lead">라이선스 키를 가져오는 중…</p>
       </div>
 
       <div id="has-key" hidden>
-        <p class="lead" id="licence-for">Your licence key is below. We’ve also emailed it to you.</p>
+        <p class="lead" id="licence-for">아래에 라이선스 키가 있습니다. 이메일로도 보내 드렸습니다.</p>
 
-        <h2>1. Get Lagsmith</h2>
-        <p>Already installed? Skip to step 2.</p>
+        <h2>1. Lagsmith 받기</h2>
+        <p>이미 설치하셨나요? 2단계로 건너뛰십시오.</p>
         <div class="actions"><DownloadButton secondary /></div>
 
-        <h2>2. Activate</h2>
-        <div class="actions"><a class="btn btn-primary" id="activate" href="#" data-umami-event="Activate click">Activate Lagsmith</a></div>
-        <p class="muted">This opens Lagsmith with your key filled in. Click Activate in Lagsmith to unlock Pro.</p>
+        <h2>2. 활성화</h2>
+        <div class="actions"><a class="btn btn-primary" id="activate" href="#" data-umami-event="Activate click">Lagsmith 활성화</a></div>
+        <p class="muted">키가 입력된 상태로 Lagsmith가 열립니다. Lagsmith에서 활성화를 클릭하면 Pro가 잠금 해제됩니다.</p>
 
-        <h3>Or activate by hand</h3>
+        <h3>또는 직접 활성화</h3>
         <div class="keybox">
           <code id="key"></code>
-          <button class="btn btn-secondary" id="copy" type="button">Copy</button>
+          <button class="btn btn-secondary" id="copy" type="button">복사</button>
         </div>
         <ol>
-          <li>Open Lagsmith.</li>
-          <li>Click the menu bar icon › <strong>Lagsmith Pro…</strong> › <strong>Enter Licence Key…</strong></li>
-          <li>Paste the key (Lagsmith fills it in from the clipboard if you copied it) and click <strong>Activate</strong>.</li>
+          <li>Lagsmith를 엽니다.</li>
+          <li>메뉴 막대 아이콘 › <strong>Lagsmith Pro…</strong> › <strong>라이선스 키 입력…</strong>을 클릭합니다.</li>
+          <li>키를 붙여넣고(키를 복사했다면 Lagsmith가 클립보드에서 자동으로 채웁니다) <strong>활성화</strong>를 클릭합니다.</li>
         </ol>
       </div>
 
       <div id="no-key">
-        <p class="lead" id="no-key-text">Your licence key is on its way to your email. If it doesn’t arrive in a few minutes, check your spam folder or <a href="/ko/lost-key">get it again</a>.</p>
-        <p>Need help? <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
+        <p class="lead" id="no-key-text">라이선스 키를 이메일로 보내고 있습니다. 몇 분 안에 도착하지 않으면 스팸 메일함을 확인하시거나 <a href="/ko/lost-key">다시 받으십시오</a>.</p>
+        <p>도움이 필요하신가요? <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
       </div>
     </div>
   </section>
@@ -63,13 +63,13 @@ const tr = ui(lang);
           email = JSON.parse(atob(b64)).email;
         } catch {}
       }
-      if (email) $('licence-for').textContent = `Your licence for ${email} is below. We’ve also emailed it to you.`;
+      if (email) $('licence-for').textContent = `아래에 ${email}의 라이선스가 있습니다. 이메일로도 보내 드렸습니다.`;
       const copy = $('copy');
       copy.addEventListener('click', async () => {
         await navigator.clipboard.writeText(key);
         (window as any).umami?.track('Copy licence key');
-        copy.textContent = 'Copied';
-        setTimeout(() => (copy.textContent = 'Copy'), 2000);
+        copy.textContent = '복사됨';
+        setTimeout(() => (copy.textContent = '복사'), 2000);
       });
     }
 
@@ -88,7 +88,7 @@ const tr = ui(lang);
           if (body.status === 'refunded') {
             $('waiting').hidden = true;
             $('no-key').hidden = false;
-            $('no-key-text').textContent = 'This purchase has been refunded, so its licence is no longer active.';
+            $('no-key-text').textContent = '이 구매는 환불되었으므로 라이선스가 더 이상 활성 상태가 아닙니다.';
             return;
           }
           if (res.status === 404 || res.status === 400) break;

@@ -11,85 +11,85 @@ const lang: Lang = 'ko';
 const tr = ui(lang);
 
 const steps = [
-  { name: 'Install Lagsmith and the command', text: 'Install Lagsmith and allow its network extension. Then turn on Allow Automation in its menu bar menu, and click Install Command Line Tool… in the Automation Guide.' },
-  { name: 'Put lagsmith run in front of the command', text: 'Run lagsmith run --preset 3G -- python3 your_script.py. Any command works: python3, uv run, poetry run, pytest or a shell script.' },
-  { name: 'Watch it cope', text: 'The script and everything it starts get the slow or broken network. Other Python processes, your terminal and the rest of your Mac stay at full speed.' },
-  { name: 'Done', text: 'When the command ends, its rule is removed and nothing stays throttled.' },
+  { name: 'Lagsmith와 명령어 설치', text: 'Lagsmith를 설치하고 네트워크 확장 프로그램을 허용합니다. 그런 다음 메뉴 막대 메뉴에서 자동화 허용을 켜고, 자동화 가이드에서 명령어 라인 도구 설치…를 클릭합니다.' },
+  { name: '명령 앞에 lagsmith run 붙이기', text: 'lagsmith run --preset 3G -- python3 your_script.py를 실행합니다. python3, uv run, poetry run, pytest, 셸 스크립트 등 어떤 명령이든 됩니다.' },
+  { name: '대처하는 모습 확인', text: '스크립트와 스크립트가 시작한 모든 프로세스가 느리거나 끊기는 네트워크를 사용합니다. 다른 Python 프로세스, 터미널, Mac의 나머지는 최고 속도를 유지합니다.' },
+  { name: '완료', text: '명령이 끝나면 규칙이 제거되어 제한된 상태로 남는 것이 없습니다.' },
 ];
 
 const faq = [
-  { q: 'How do I simulate a slow network for a Python script on Mac?', a: 'Run it under <code>lagsmith run</code>, for example <code>lagsmith run --preset 3G -- python3 fetch.py</code>. Only that script and the processes it starts are slowed down, and the network goes back to normal when it ends.' },
-  { q: 'Do I need to set HTTPS_PROXY or install a certificate?', a: 'No. Lagsmith slows down the script’s real connections with a macOS network extension, so there is no proxy to configure and nothing to add to certifi, <code>REQUESTS_CA_BUNDLE</code> or <code>SSL_CERT_FILE</code>. It works the same for requests, httpx, aiohttp, urllib and anything else that opens a socket.' },
-  { q: 'Does it work with uv, pyenv, conda and virtual environments?', a: 'Yes. <code>lagsmith run</code> follows the process it starts and its children, not a particular Python, so it doesn’t matter which interpreter runs the script or where it’s installed.' },
-  { q: 'Can I make only my API fail, or time out?', a: 'Yes. Add <code>--hosts api.example.com</code> to limit the rule to some hosts, and <code>--failure timeout</code>, <code>refuse</code>, <code>drop</code> or <code>outages</code> to break those connections instead of slowing them. <a href="/ko/docs/failures">Failure modes</a>.' },
-  { q: 'Will it slow down my AI coding agent or other Python tools?', a: 'No. Unlike Network Link Conditioner, which slows the whole Mac, only the command you run is affected. Jupyter, pip, language servers and the agent driving your tests keep their full speed.' },
-  { q: 'Is it free?', a: SITE.beta
-    ? 'Lagsmith is free during the beta, with everything unlocked.'
-    : '<code>lagsmith run</code> is part of Lagsmith Pro, which the 14-day trial includes. After the trial, the free version still slows down Mac apps with the Edge preset. <a href="/ko/pricing">Pricing</a>.' },
+  { q: 'Mac에서 Python 스크립트에 느린 네트워크를 시뮬레이션하려면 어떻게 하나요?', a: '<code>lagsmith run</code>으로 실행하십시오. 예: <code>lagsmith run --preset 3G -- python3 fetch.py</code>. 해당 스크립트와 그 스크립트가 시작한 프로세스만 느려지며, 끝나면 네트워크가 정상으로 돌아옵니다.' },
+  { q: 'HTTPS_PROXY를 설정하거나 인증서를 설치해야 하나요?', a: '아닙니다. Lagsmith는 macOS 네트워크 확장 프로그램으로 스크립트의 실제 연결을 느리게 하므로, 설정할 프록시도 없고 certifi, <code>REQUESTS_CA_BUNDLE</code>, <code>SSL_CERT_FILE</code>에 추가할 것도 없습니다. requests, httpx, aiohttp, urllib 등 소켓을 여는 모든 것에서 똑같이 동작합니다.' },
+  { q: 'uv, pyenv, conda, 가상 환경에서도 동작하나요?', a: '네. <code>lagsmith run</code>은 특정 Python이 아니라 자신이 시작한 프로세스와 그 자식 프로세스를 따라가므로, 어떤 인터프리터가 스크립트를 실행하든, 어디에 설치되어 있든 상관없습니다.' },
+  { q: 'API만 실패하거나 시간 초과되게 할 수 있나요?', a: '네. <code>--hosts api.example.com</code>을 추가해 규칙을 일부 호스트로 제한하고, <code>--failure timeout</code>, <code>refuse</code>, <code>drop</code> 또는 <code>outages</code>로 해당 연결을 느리게 하는 대신 끊을 수 있습니다. <a href="/ko/docs/failures">실패 모드</a>.' },
+  { q: 'AI 코딩 에이전트나 다른 Python 도구도 느려지나요?', a: '아닙니다. Mac 전체를 느리게 하는 Network Link Conditioner와 달리, 실행한 명령에만 적용됩니다. Jupyter, pip, 언어 서버, 테스트를 실행하는 에이전트는 최고 속도를 유지합니다.' },
+  { q: '무료인가요?', a: SITE.beta
+    ? '베타 기간에는 Lagsmith의 모든 기능을 무료로 사용할 수 있습니다.'
+    : '<code>lagsmith run</code>은 Lagsmith Pro의 기능이며 14일 체험판에 포함됩니다. 체험판이 끝나도 무료 버전으로 Mac 앱을 Edge 프리셋으로 느리게 할 수 있습니다. <a href="/ko/pricing">가격</a>.' },
 ];
 ---
 <Base
-  title="Simulate a slow network for a Python script on Mac"
-  description="Test how a Python script, API client or pytest suite copes with 3G, high latency, packet loss and timeouts on your Mac: one command, no proxy settings, no certificates."
-  breadcrumbs={[{ name: 'Throttle a Python script', href: '/ko/throttle-python-script-mac' }]}
+  title="Mac에서 Python 스크립트에 느린 네트워크 시뮬레이션"
+  description="Python 스크립트, API 클라이언트, pytest가 3G, 높은 지연 시간, 패킷 손실, 타임아웃에 어떻게 대처하는지 테스트합니다. 명령 하나로, 프록시·인증서 없이."
+  breadcrumbs={[{ name: 'Python 스크립트 속도 제한', href: '/ko/throttle-python-script-mac' }]}
   jsonLd={[
     appSchema(lang),
-    howToSchema('How to slow down a Python script on a Mac with Lagsmith', 'Give one script, and only that script, a slow or failing network.', steps),
+    howToSchema('Lagsmith로 Mac에서 Python 스크립트를 느리게 하는 방법', '스크립트 하나에만 느리거나 실패하는 네트워크를 적용합니다.', steps),
     faqSchema(faq),
   ]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Slow down a Python script’s network on your Mac</h1>
-      <p class="lead">Your script talks to an API that answers in 40 ms on your desk. In production it runs over a flaky connection, an overloaded upstream or a VPN on the other side of the world. Run it on 3G, with packet loss or with timeouts, without touching its code and without slowing anything else on your Mac.</p>
-      <CodeBlock label="One script, on 3G" code="lagsmith run --preset 3G -- python3 fetch.py" />
+      <h1>Mac에서 Python 스크립트의 네트워크만 느리게 하기</h1>
+      <p class="lead">스크립트가 호출하는 API는 내 자리에서는 40 ms 만에 응답합니다. 하지만 프로덕션에서는 불안정한 연결, 과부하 걸린 업스트림, 지구 반대편의 VPN을 거칩니다. 코드를 건드리지 않고, Mac의 다른 것은 느리게 하지 않으면서 3G, 패킷 손실, 타임아웃 조건으로 실행해 보십시오.</p>
+      <CodeBlock label="스크립트 하나를 3G로" code="lagsmith run --preset 3G -- python3 fetch.py" />
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
 
   <section class="section" style="padding-top: 24px">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">Why test a script on a bad network</h2>
-      <p>Code that calls the network is usually written and tested on a fast, reliable connection, so the slow paths never run. A bad network is where these show up:</p>
+      <h2 style="margin-top: 0">열악한 네트워크에서 스크립트를 테스트해야 하는 이유</h2>
+      <p>네트워크를 호출하는 코드는 보통 빠르고 안정적인 연결에서 작성되고 테스트되므로, 느린 경로는 한 번도 실행되지 않습니다. 열악한 네트워크에서는 다음과 같은 문제가 드러납니다.</p>
       <ul>
-        <li><strong>Missing timeouts.</strong> <code>requests</code> waits forever by default, so a script that never sets <code>timeout=</code> hangs instead of failing.</li>
-        <li><strong>Retries that don’t retry,</strong> or retry so fast that they give up before the network comes back.</li>
-        <li><strong>Timeouts that are too tight</strong> for a large upload on a slow link.</li>
-        <li><strong>Half-finished work</strong> when a connection drops in the middle of a download or a batch of writes.</li>
+        <li><strong>타임아웃 누락.</strong> <code>requests</code>는 기본적으로 무한정 기다리므로, <code>timeout=</code>을 설정하지 않은 스크립트는 실패하는 대신 멈춰 버립니다.</li>
+        <li><strong>재시도하지 않는 재시도 로직,</strong> 또는 너무 빨리 재시도해 네트워크가 돌아오기 전에 포기하는 로직.</li>
+        <li>느린 회선에서 대용량 업로드를 하기에는 <strong>너무 짧은 타임아웃</strong>.</li>
+        <li>다운로드나 일괄 쓰기 도중 연결이 끊겼을 때 <strong>반쯤 끝난 작업</strong>.</li>
       </ul>
 
-      <h2>The usual ways, and their catches</h2>
+      <h2>흔히 쓰는 방법과 그 함정</h2>
       <ul>
-        <li><strong>Mocking in tests</strong> (<code>responses</code>, <code>respx</code>, <code>unittest.mock</code>) is fast and repeatable, but it fakes the library rather than the network, so real connection set-up, TLS and slow reads never happen.</li>
-        <li><strong>A proxy</strong> like mitmproxy, Charles or Proxyman can throttle, but the script has to be pointed at it with <code>HTTPS_PROXY</code>, and HTTPS needs the proxy’s certificate in certifi, <code>REQUESTS_CA_BUNDLE</code> or <code>SSL_CERT_FILE</code>. Libraries that ignore proxy settings aren’t covered at all.</li>
-        <li><strong>Toxiproxy</strong> is great between services you run yourself, but you change the address your code connects to, and it can’t sit in front of a third-party API over HTTPS without more set-up.</li>
-        <li><strong>Network Link Conditioner</strong> slows down the real network, but for the whole Mac: pip, Jupyter, your editor and the AI agent running your tests crawl too. <a href="/ko/network-link-conditioner">How it works</a>.</li>
+        <li><strong>테스트에서 모킹</strong>(<code>responses</code>, <code>respx</code>, <code>unittest.mock</code>)은 빠르고 반복 가능하지만, 네트워크가 아니라 라이브러리를 흉내 내므로 실제 연결 수립, TLS, 느린 읽기는 일어나지 않습니다.</li>
+        <li>mitmproxy, Charles, Proxyman 같은 <strong>프록시</strong>로 속도를 제한할 수 있지만, <code>HTTPS_PROXY</code>로 스크립트가 프록시를 사용하게 해야 하고, HTTPS를 위해서는 certifi, <code>REQUESTS_CA_BUNDLE</code> 또는 <code>SSL_CERT_FILE</code>에 프록시 인증서를 넣어야 합니다. 프록시 설정을 무시하는 라이브러리는 아예 적용되지 않습니다.</li>
+        <li><strong>Toxiproxy</strong>는 직접 운영하는 서비스 사이에서는 훌륭하지만, 코드가 연결하는 주소를 바꿔야 하고 추가 설정 없이는 HTTPS 서드파티 API 앞에 둘 수 없습니다.</li>
+        <li><strong>Network Link Conditioner</strong>는 실제 네트워크를 느리게 하지만 Mac 전체에 적용됩니다. pip, Jupyter, 에디터, 테스트를 실행하는 AI 에이전트까지 모두 느려집니다. <a href="/ko/network-link-conditioner">동작 방식</a>.</li>
       </ul>
 
-      <h2>One command, only that command</h2>
-      <p><code>lagsmith run</code> starts your command with its own network conditions. Lagsmith’s network extension sees which process opens each connection, so it slows down the command and the processes it starts, and nothing else.</p>
-      <CodeBlock label="Slow, lossy and far away" code="lagsmith run --down 256 --up 64 --latency 800 --loss 2 -- uv run sync.py" />
-      <CodeBlock label="Only your API times out; everything else works" code="lagsmith run --failure timeout --hosts api.example.com -- pytest tests/test_client.py" />
-      <CodeBlock label="Connections cut after 3 seconds, mid-download" code="lagsmith run --failure drop --after 3 -- python3 download.py" />
+      <h2>명령 하나, 그 명령에만</h2>
+      <p><code>lagsmith run</code>은 명령을 별도의 네트워크 조건으로 시작합니다. Lagsmith의 네트워크 확장 프로그램은 각 연결을 어떤 프로세스가 여는지 알기 때문에, 해당 명령과 그 명령이 시작한 프로세스만 느리게 하고 다른 것은 건드리지 않습니다.</p>
+      <CodeBlock label="느리고, 손실이 많고, 멀리 떨어진 서버" code="lagsmith run --down 256 --up 64 --latency 800 --loss 2 -- uv run sync.py" />
+      <CodeBlock label="API만 시간 초과, 나머지는 정상 동작" code="lagsmith run --failure timeout --hosts api.example.com -- pytest tests/test_client.py" />
+      <CodeBlock label="다운로드 도중 3초 후 연결 끊기" code="lagsmith run --failure drop --after 3 -- python3 download.py" />
       <ul>
-        <li><strong>Any Python:</strong> Homebrew, python.org, uv, pyenv, conda and virtual environments, because it follows the process, not the interpreter.</li>
-        <li><strong>Any library:</strong> requests, httpx, aiohttp, urllib, boto3 and gRPC all open ordinary connections, so there’s nothing to configure in code.</li>
-        <li><strong>No proxy settings, no certificates.</strong> HTTPS stays end to end.</li>
-        <li><strong>Back to normal when it ends.</strong> The rule is removed when the command exits, even after Ctrl-C, and the command’s exit code is passed through, so it fits test runs and CI.</li>
-        <li><strong>See what happened:</strong> the run shows up in Lagsmith’s window, with each connection the script made.</li>
+        <li><strong>어떤 Python이든:</strong> 인터프리터가 아니라 프로세스를 따라가므로 Homebrew, python.org, uv, pyenv, conda, 가상 환경 모두 지원합니다.</li>
+        <li><strong>어떤 라이브러리든:</strong> requests, httpx, aiohttp, urllib, boto3, gRPC 모두 일반 연결을 열기 때문에 코드에서 설정할 것이 없습니다.</li>
+        <li><strong>프록시 설정도 인증서도 없습니다.</strong> HTTPS는 종단 간 그대로 유지됩니다.</li>
+        <li><strong>끝나면 원래대로.</strong> Ctrl-C로 중단해도 명령이 종료되면 규칙이 제거되며, 명령의 종료 코드가 그대로 전달되므로 테스트 실행과 CI에 잘 맞습니다.</li>
+        <li><strong>무슨 일이 있었는지 확인:</strong> 실행 내역이 스크립트가 맺은 각 연결과 함께 Lagsmith 윈도우에 표시됩니다.</li>
       </ul>
-      <p>Presets are Edge, 3G, DSL, LTE, WiFi, Very Bad Network and 100% Loss, or set <code>--down</code> and <code>--up</code> (kbps), <code>--latency</code> and <code>--jitter</code> (ms) and <code>--loss</code> (%). Failures are <code>timeout</code>, <code>refuse</code> (with <code>--percent</code>), <code>drop</code> (with <code>--after</code>) and <code>outages</code> (with <code>--online</code> and <code>--offline</code>). <a href="/ko/docs/automation">Every option</a>.</p>
+      <p>프리셋은 Edge, 3G, DSL, LTE, WiFi, Very Bad Network, 100% Loss이며, <code>--down</code>과 <code>--up</code>(kbps), <code>--latency</code>와 <code>--jitter</code>(ms), <code>--loss</code>(%)로 직접 설정할 수도 있습니다. 실패는 <code>timeout</code>, <code>refuse</code>(<code>--percent</code>와 함께), <code>drop</code>(<code>--after</code>와 함께), <code>outages</code>(<code>--online</code>, <code>--offline</code>과 함께)입니다. <a href="/ko/docs/automation">모든 옵션</a>.</p>
 
-      <h2>How to slow down a Python script with Lagsmith</h2>
+      <h2>Lagsmith로 Python 스크립트를 느리게 하는 방법</h2>
       <ol class="steps">
         {steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}
       </ol>
-      <p>Processes that detach themselves to run in the background, like a daemon that forks away from the command, aren’t followed. For a long-running service, add its app or executable in Lagsmith’s window instead.</p>
+      <p>명령에서 포크해 떨어져 나가는 데몬처럼 스스로 분리되어 백그라운드에서 실행되는 프로세스는 따라가지 않습니다. 오래 실행되는 서비스라면 대신 Lagsmith 윈도우에서 해당 앱이나 실행 파일을 추가하십시오.</p>
 
-      <h2>In pytest and CI</h2>
-      <p>Wrap the whole run, or just the tests that talk to the network:</p>
-      <CodeBlock label="The network tests on a very bad network" code="lagsmith run --preset 'Very Bad Network' -- pytest -m network" />
-      <p>Because only the command is affected, the test runner’s own downloads, your dev server and any coding agent driving the tests stay at full speed. Agents like Claude Code, Cursor and Codex can run <code>lagsmith run</code> themselves, or use Lagsmith’s <a href="/ko/ai-agents-network-testing">MCP server</a>.</p>
+      <h2>pytest와 CI에서</h2>
+      <p>전체 실행을 감싸거나, 네트워크와 통신하는 테스트만 감쌉니다.</p>
+      <CodeBlock label="네트워크 테스트를 매우 열악한 네트워크에서" code="lagsmith run --preset 'Very Bad Network' -- pytest -m network" />
+      <p>명령에만 적용되므로 테스트 러너 자체의 다운로드, 개발 서버, 테스트를 실행하는 코딩 에이전트는 최고 속도를 유지합니다. Claude Code, Cursor, Codex 같은 에이전트는 직접 <code>lagsmith run</code>을 실행하거나 Lagsmith의 <a href="/ko/ai-agents-network-testing">MCP 서버</a>를 사용할 수 있습니다.</p>
 
       <Faq items={faq} />
     </div>

@@ -6,29 +6,29 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'ko';
 const tr = ui(lang);
 const steps = [
-  { name: 'Download and install', text: 'Download Lagsmith, move it to Applications and open it. Its icon appears in the menu bar.' },
-  { name: 'Allow the network extension', text: 'macOS asks you to allow Lagsmith’s network extension. Open System Settings when prompted and allow it. You only do this once.' },
-  { name: 'Pick an app', text: 'Click the menu bar icon and pick a running Mac app or an app in a booted iOS Simulator.' },
-  { name: 'Choose conditions', text: 'Choose a preset such as 3G, or a failure mode such as Airplane Mode. Only that app is affected.' },
+  { name: '다운로드 및 설치', text: 'Lagsmith를 다운로드해 응용 프로그램 폴더로 옮긴 다음 엽니다. 메뉴 막대에 아이콘이 나타납니다.' },
+  { name: '네트워크 확장 프로그램 허용', text: 'macOS가 Lagsmith의 네트워크 확장 프로그램을 허용할지 묻습니다. 안내가 나오면 시스템 설정을 열고 허용합니다. 한 번만 하면 됩니다.' },
+  { name: '앱 선택', text: '메뉴 막대 아이콘을 클릭하고 실행 중인 Mac 앱이나 부팅된 iOS 시뮬레이터의 앱을 선택합니다.' },
+  { name: '조건 선택', text: '3G 같은 프리셋이나 에어플레인 모드 같은 실패 모드를 선택합니다. 해당 앱에만 적용됩니다.' },
 ];
 ---
-<Docs title="Getting started" description="Install Lagsmith, allow its network extension in System Settings, and slow down your first app." jsonLd={[howToSchema('Get started with Lagsmith', 'Install Lagsmith and slow down one app.', steps)]}>
-  <p>Lagsmith needs {tr.site.minMacOS}, on Apple silicon or Intel.</p>
+<Docs title="시작하기" description="Lagsmith를 설치하고 시스템 설정에서 네트워크 확장 프로그램을 허용한 뒤, 첫 번째 앱을 느리게 해 봅니다." jsonLd={[howToSchema('Lagsmith 시작하기', 'Lagsmith를 설치하고 앱 하나를 느리게 합니다.', steps)]}>
+  <p>Lagsmith를 사용하려면 Apple 실리콘 또는 Intel 기반의 {tr.site.minMacOS}이(가) 필요합니다.</p>
   <ol class="steps">{steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}</ol>
-  <h2>About the network extension</h2>
-  <p>To control one app’s network without touching the rest of the Mac, Lagsmith installs a network extension. This is the standard way macOS lets apps work with network traffic, and macOS always asks you to approve it. Lagsmith can’t throttle anything until it is allowed.</p>
-  <p>If you missed the prompt, see <a href="/ko/docs/troubleshooting">troubleshooting</a>.</p>
+  <h2>네트워크 확장 프로그램에 대해</h2>
+  <p>Mac의 나머지 부분은 건드리지 않고 앱 하나의 네트워크만 제어하기 위해 Lagsmith는 네트워크 확장 프로그램을 설치합니다. 이는 macOS가 앱에 네트워크 트래픽을 다룰 수 있게 해 주는 표준 방식이며, macOS는 항상 사용자에게 승인을 요청합니다. 허용하기 전에는 Lagsmith가 아무것도 제한할 수 없습니다.</p>
+  <p>안내를 놓쳤다면 <a href="/ko/docs/troubleshooting">문제 해결</a>을 참고하십시오.</p>
   {SITE.beta ? <>
-  <h2>The beta</h2>
-  <p>Lagsmith is free during the beta, with everything unlocked. {tr.site.betaPromise} <a href="/ko/pricing">About the beta</a>.</p>
+  <h2>베타</h2>
+  <p>베타 기간에는 Lagsmith의 모든 기능을 무료로 사용할 수 있습니다. {tr.site.betaPromise} <a href="/ko/pricing">베타 안내</a>.</p>
   </> : <>
-  <h2>Your trial</h2>
-  <p>Every install starts with a 14-day Pro trial with everything unlocked. After that, the free version keeps working. <a href="/ko/pricing">Pricing</a>.</p>
+  <h2>체험판</h2>
+  <p>설치하면 모든 기능이 잠금 해제된 14일 Pro 체험판으로 시작합니다. 체험판이 끝난 뒤에도 무료 버전은 계속 사용할 수 있습니다. <a href="/ko/pricing">가격</a>.</p>
   </>}
-  <h2>Next</h2>
+  <h2>다음 단계</h2>
   <ul>
-    <li><a href="/ko/docs/conditions">Presets and custom conditions</a></li>
-    <li><a href="/ko/docs/failures">Failure modes</a></li>
-    <li><a href="/ko/docs/monitoring">Request monitoring</a></li>
+    <li><a href="/ko/docs/conditions">프리셋과 사용자 지정 조건</a></li>
+    <li><a href="/ko/docs/failures">실패 모드</a></li>
+    <li><a href="/ko/docs/monitoring">요청 모니터링</a></li>
   </ul>
 </Docs>

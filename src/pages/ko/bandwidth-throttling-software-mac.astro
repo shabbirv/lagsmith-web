@@ -10,11 +10,11 @@ const lang: Lang = 'ko';
 const tr = ui(lang);
 
 const rows = [
-  ['Network Link Conditioner', 'The whole Mac', 'No', 'Free, from Apple'],
-  ['dnctl and pfctl', 'Traffic matching a rule (ports, addresses)', 'No', 'Free, built into macOS'],
-  ['Charles or Proxyman', 'Everything going through the proxy', 'No', 'Paid, with trials'],
-  ['Lagsmith', 'One Mac app, or one iOS Simulator app', 'Yes', 'Free version; Pro is a one-time purchase'],
-  ['Your router', 'A whole device on your network', 'No', 'Depends on the router'],
+  ['Network Link Conditioner', 'Mac 전체', '불가', '무료, Apple 제공'],
+  ['dnctl과 pfctl', '규칙(포트, 주소)과 일치하는 트래픽', '불가', '무료, macOS 내장'],
+  ['Charles 또는 Proxyman', '프록시를 거치는 모든 트래픽', '불가', '유료, 체험판 제공'],
+  ['Lagsmith', 'Mac 앱 하나 또는 iOS 시뮬레이터 앱 하나', '가능', '무료 버전 제공, Pro는 일회성 구매'],
+  ['공유기(라우터)', '네트워크에 연결된 기기 전체', '불가', '공유기에 따라 다름'],
 ];
 
 const dnctl = `# A pipe limited to 1 Mbit/s with 100 ms of delay
@@ -29,66 +29,66 @@ sudo pfctl -f /etc/pf.conf
 sudo dnctl -q flush`;
 
 const faq = [
-  { q: 'Can I limit bandwidth for one app on a Mac?', a: 'Not with Apple’s tools: Network Link Conditioner slows down the whole Mac, and dnctl and pfctl match ports and addresses, not apps. Lagsmith limits bandwidth per app. See <a href="/ko/throttle-app-bandwidth-mac">throttle one Mac app</a>.' },
-  { q: 'Is there a NetLimiter for Mac?', a: 'NetLimiter is Windows only. On a Mac, Lagsmith sets download and upload limits per app.' },
-  { q: 'Does throttling also slow down the iOS Simulator?', a: 'Network Link Conditioner and dnctl slow down the simulator along with the rest of the Mac. Lagsmith can slow down one simulator app, or one app on one simulator device.' },
-  { q: 'How do I stop throttling?', a: 'In Network Link Conditioner, switch it off in System Settings. With dnctl, run <code>sudo pfctl -f /etc/pf.conf</code> and <code>sudo dnctl -q flush</code>. In Lagsmith, remove the app or choose No Throttling.' },
+  { q: 'Mac에서 앱 하나의 대역폭만 제한할 수 있나요?', a: 'Apple의 도구로는 불가능합니다. Network Link Conditioner는 Mac 전체를 느리게 하고, dnctl과 pfctl은 앱이 아니라 포트와 주소를 기준으로 동작합니다. Lagsmith는 앱별로 대역폭을 제한합니다. <a href="/ko/throttle-app-bandwidth-mac">Mac 앱 하나만 속도 제한</a>을 참고하십시오.' },
+  { q: 'Mac용 NetLimiter가 있나요?', a: 'NetLimiter는 Windows 전용입니다. Mac에서는 Lagsmith로 앱별 다운로드·업로드 제한을 설정할 수 있습니다.' },
+  { q: '속도를 제한하면 iOS 시뮬레이터도 느려지나요?', a: 'Network Link Conditioner와 dnctl은 Mac의 나머지와 함께 시뮬레이터도 느리게 합니다. Lagsmith는 시뮬레이터 앱 하나, 또는 시뮬레이터 기기 하나의 앱 하나만 느리게 할 수 있습니다.' },
+  { q: '속도 제한은 어떻게 해제하나요?', a: 'Network Link Conditioner는 시스템 설정에서 끕니다. dnctl은 <code>sudo pfctl -f /etc/pf.conf</code>와 <code>sudo dnctl -q flush</code>를 실행합니다. Lagsmith에서는 앱을 제거하거나 No Throttling을 선택합니다.' },
 ];
 ---
 <Base
-  title="Bandwidth throttling software for Mac: 5 ways to limit speed"
-  description="How to throttle bandwidth on a Mac: Network Link Conditioner, the built-in dnctl and pfctl, Charles and Proxyman, per-app throttling with Lagsmith, and your router. What each one limits."
-  breadcrumbs={[{ name: 'Bandwidth throttling software for Mac', href: '/ko/bandwidth-throttling-software-mac' }]}
+  title="Mac 대역폭 제한 프로그램: 속도를 제한하는 5가지 방법"
+  description="Mac에서 대역폭을 제한하는 방법: Network Link Conditioner, 내장 dnctl·pfctl, Charles와 Proxyman, Lagsmith의 앱별 속도 제한, 공유기. 각각 무엇을 제한하는지 정리했습니다."
+  breadcrumbs={[{ name: 'Mac용 대역폭 제한 소프트웨어', href: '/ko/bandwidth-throttling-software-mac' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Bandwidth throttling software for Mac</h1>
-      <p class="lead">People throttle bandwidth on a Mac for two reasons: to test how an app behaves on a slow connection, or to stop one app from taking the whole connection. Most tools can only slow down the whole Mac. Here’s what’s available, and what each one actually limits.</p>
+      <h1>Mac용 대역폭 제한 소프트웨어</h1>
+      <p class="lead">Mac에서 대역폭을 제한하는 이유는 두 가지입니다. 느린 연결에서 앱이 어떻게 동작하는지 테스트하거나, 앱 하나가 회선을 독차지하지 못하게 하기 위해서입니다. 대부분의 도구는 Mac 전체만 느리게 할 수 있습니다. 어떤 도구가 있고, 각각 실제로 무엇을 제한하는지 정리했습니다.</p>
     </div>
   </section>
   <section class="section" style="padding-top: 24px">
     <div class="wrap">
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Tool</th><th>What it slows down</th><th>Per app</th><th>Price</th></tr></thead>
+          <thead><tr><th>도구</th><th>느려지는 대상</th><th>앱별 제한</th><th>가격</th></tr></thead>
           <tbody>{rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
         </table>
       </div>
     </div>
     <div class="wrap narrow">
       <h2>1. Network Link Conditioner</h2>
-      <p>Apple’s free tool, a System Settings pane that comes in the Additional Tools for Xcode download. Pick a profile (3G, Edge, LTE, Very Bad Network) or make your own with download and upload bandwidth, delay and packet loss. It slows down everything on the Mac at once. See <a href="/ko/network-link-conditioner">how to download and use it</a>.</p>
+      <p>Apple의 무료 도구로, Additional Tools for Xcode 다운로드에 포함된 시스템 설정 패널입니다. 프로파일(3G, Edge, LTE, Very Bad Network)을 고르거나 다운로드·업로드 대역폭, 지연, 패킷 손실을 직접 설정합니다. Mac의 모든 것을 한꺼번에 느리게 합니다. <a href="/ko/network-link-conditioner">다운로드 및 사용 방법</a>을 참고하십시오.</p>
 
-      <h2>2. dnctl and pfctl, built into macOS</h2>
-      <p>macOS includes the dummynet traffic shaper. You create a pipe with a bandwidth and delay, then send traffic to it with a packet filter rule:</p>
+      <h2>2. macOS에 내장된 dnctl과 pfctl</h2>
+      <p>macOS에는 dummynet 트래픽 셰이퍼가 들어 있습니다. 대역폭과 지연을 지정한 파이프를 만든 다음, 패킷 필터 규칙으로 트래픽을 그 파이프로 보냅니다.</p>
       <CodeBlock code={dnctl} />
-      <p>It’s free and precise, and you can narrow the rule to some ports or addresses. But it can’t pick an app, it’s easy to leave running by mistake, and every change means editing rules by hand.</p>
+      <p>무료이고 정밀하며, 규칙을 일부 포트나 주소로 좁힐 수 있습니다. 하지만 앱을 지정할 수 없고, 실수로 켜 둔 채 잊기 쉬우며, 바꿀 때마다 규칙을 직접 수정해야 합니다.</p>
 
-      <h2>3. Charles Proxy or Proxyman</h2>
-      <p>Both debugging proxies have a throttle setting. It applies to everything that goes through the proxy, which is usually every app that follows the system proxy settings, including simulator apps. Handy if you already use one, but you can’t slow down just one app, and apps that ignore the proxy settings aren’t slowed at all. See <a href="/ko/charles-proxy-alternatives">Charles Proxy alternatives</a>.</p>
+      <h2>3. Charles Proxy 또는 Proxyman</h2>
+      <p>두 디버깅 프록시 모두 속도 제한 설정이 있습니다. 프록시를 거치는 모든 트래픽, 즉 보통 시뮬레이터 앱을 포함해 시스템 프록시 설정을 따르는 모든 앱에 적용됩니다. 이미 사용 중이라면 편리하지만, 앱 하나만 느리게 할 수는 없고 프록시 설정을 무시하는 앱은 전혀 느려지지 않습니다. <a href="/ko/charles-proxy-alternatives">Charles Proxy 대안</a>을 참고하십시오.</p>
 
-      <h2>4. Lagsmith: throttle one app</h2>
-      <p>Lagsmith slows down one app at a time: a Mac app like Safari or Slack, or a single app in a booted iOS Simulator. Everything else on the Mac stays at full speed.</p>
+      <h2>4. Lagsmith: 앱 하나만 속도 제한</h2>
+      <p>Lagsmith는 한 번에 앱 하나만 느리게 합니다. Safari나 Slack 같은 Mac 앱, 또는 부팅된 iOS 시뮬레이터의 앱 하나가 대상입니다. Mac의 나머지는 모두 최고 속도를 유지합니다.</p>
       <ul>
-        <li>Presets (Edge, 3G, DSL, LTE, Wi-Fi, Very Bad Network, 100% Loss) or your own download and upload bandwidth, latency, jitter and packet loss.</li>
-        <li>Conditions that change over time, like a train going through tunnels, instead of one fixed speed.</li>
-        <li>Limit a rule to some hosts: only <code>api.example.com</code>, or everything except a CDN.</li>
-        <li>Not just slow: <a href="/ko/simulate-airplane-mode-ios-simulator">Airplane Mode</a>, refused connections and time-outs for one app.</li>
-        <li>A command line tool, a UI test helper and an MCP server, so tests and AI agents can set the network.</li>
+        <li>프리셋(Edge, 3G, DSL, LTE, Wi-Fi, Very Bad Network, 100% Loss) 또는 직접 설정한 다운로드·업로드 대역폭, 지연 시간, 지터, 패킷 손실.</li>
+        <li>고정된 속도 하나가 아니라, 터널을 지나는 기차처럼 시간에 따라 바뀌는 조건.</li>
+        <li>규칙을 일부 호스트로 제한: <code>api.example.com</code>만, 또는 CDN을 제외한 모든 호스트.</li>
+        <li>느리게 하는 것만이 아닙니다. 앱 하나에 <a href="/ko/simulate-airplane-mode-ios-simulator">에어플레인 모드</a>, 연결 거부, 시간 초과를 적용합니다.</li>
+        <li>명령어 라인 도구, UI 테스트 헬퍼, MCP 서버를 제공하므로 테스트와 AI 에이전트가 네트워크를 설정할 수 있습니다.</li>
       </ul>
-      <p>It’s built for developers and testers, and it works just as well when you only want one app to stop hogging the connection.</p>
+      <p>개발자와 테스터를 위해 만들었지만, 앱 하나가 회선을 독차지하지 못하게 하고 싶을 때도 똑같이 유용합니다.</p>
       <div class="actions"><DownloadButton /></div>
 
-      <h2>5. Your router</h2>
-      <p>Many routers have quality-of-service settings or per-device limits. That slows down a whole device, such as your Mac or a test iPhone, not an app, and changing it usually means a trip to the router’s admin page.</p>
+      <h2>5. 공유기(라우터)</h2>
+      <p>많은 공유기에 QoS 설정이나 기기별 제한 기능이 있습니다. 하지만 앱이 아니라 Mac이나 테스트용 iPhone 같은 기기 전체가 느려지며, 설정을 바꾸려면 보통 공유기 관리자 페이지에 접속해야 합니다.</p>
 
-      <h2>Which should you use?</h2>
+      <h2>무엇을 써야 할까요?</h2>
       <ul>
-        <li><strong>Test an app on a slow network without slowing down your Mac:</strong> Lagsmith.</li>
-        <li><strong>Quickly slow down the whole Mac:</strong> Network Link Conditioner.</li>
-        <li><strong>Free, scripted limits by port or address:</strong> dnctl and pfctl.</li>
-        <li><strong>Limit a whole device on your network:</strong> your router.</li>
+        <li><strong>Mac은 그대로 두고 느린 네트워크에서 앱 테스트:</strong> Lagsmith.</li>
+        <li><strong>Mac 전체를 빠르게 느리게 하기:</strong> Network Link Conditioner.</li>
+        <li><strong>포트나 주소 기준의 무료 스크립트 제한:</strong> dnctl과 pfctl.</li>
+        <li><strong>네트워크의 기기 전체 제한:</strong> 공유기.</li>
       </ul>
       <Faq items={faq} />
     </div>

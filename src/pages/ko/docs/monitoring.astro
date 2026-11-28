@@ -6,28 +6,28 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'ko';
 const tr = ui(lang);
 ---
-<Docs title="Request monitoring" description="See every request of an iOS Simulator app with headers, bodies, timing and a JSON tree, search with filters, export HAR, and use the mini monitor.">
-  <h2>Simulator apps</h2>
-  <p>For apps in the iOS Simulator, Lagsmith shows each request’s method, URL, status, timing, headers, request and response bodies and query parameters, with a JSON tree view and image previews on hover. No certificates and no proxy settings.</p>
+<Docs title="요청 모니터링" description="iOS 시뮬레이터 앱의 모든 요청을 헤더, 본문, 타이밍, JSON 트리로 확인하고, 필터로 검색하고, HAR로 내보내고, 미니 모니터를 사용합니다.">
+  <h2>시뮬레이터 앱</h2>
+  <p>iOS 시뮬레이터의 앱에 대해 Lagsmith는 각 요청의 메서드, URL, 상태, 타이밍, 헤더, 요청·응답 본문, 쿼리 파라미터를 보여 주며, JSON 트리 보기와 마우스를 올리면 나타나는 이미지 미리보기도 제공합니다. 인증서도 프록시 설정도 필요 없습니다.</p>
   <InspectorMock />
-  <h2>Mac apps</h2>
-  <p>For Mac apps, Lagsmith shows connections, DNS lookups and TLS details.</p>
-  <h2>Search filters</h2>
+  <h2>Mac 앱</h2>
+  <p>Mac 앱에 대해서는 연결, DNS 조회, TLS 세부사항을 보여 줍니다.</p>
+  <h2>검색 필터</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Filter</th><th>Shows</th></tr></thead>
+    <thead><tr><th>필터</th><th>표시 대상</th></tr></thead>
     <tbody>
-      <tr><td><code>status:4xx</code></td><td>Responses with a 4xx status</td></tr>
-      <tr><td><code>method:POST</code></td><td>POST requests</td></tr>
-      <tr><td><code>host:api</code></td><td>Hosts containing “api”</td></tr>
-      <tr><td><code>is:failed</code></td><td>Requests that failed</td></tr>
-      <tr><td><code>-host:cdn</code></td><td>Everything except hosts containing “cdn”</td></tr>
+      <tr><td><code>status:4xx</code></td><td>상태 코드가 4xx인 응답</td></tr>
+      <tr><td><code>method:POST</code></td><td>POST 요청</td></tr>
+      <tr><td><code>host:api</code></td><td>“api”가 포함된 호스트</td></tr>
+      <tr><td><code>is:failed</code></td><td>실패한 요청</td></tr>
+      <tr><td><code>-host:cdn</code></td><td>“cdn”이 포함된 호스트를 제외한 모든 것</td></tr>
     </tbody>
   </table></div>
-  <h2>HAR export</h2>
-  <p>Export requests as a HAR file, which opens in Proxyman, Charles and browser developer tools.</p>
-  <h2>Mini monitor</h2>
-  <p>A small floating window beside the simulator that shows the app’s network and its latest requests. Click it to open the full inspector.</p>
+  <h2>HAR 내보내기</h2>
+  <p>요청을 HAR 파일로 내보낼 수 있으며, 이 파일은 Proxyman, Charles, 브라우저 개발자 도구에서 열 수 있습니다.</p>
+  <h2>미니 모니터</h2>
+  <p>시뮬레이터 옆에 떠 있는 작은 윈도우로, 앱의 네트워크 상태와 최근 요청을 보여 줍니다. 클릭하면 전체 인스펙터가 열립니다.</p>
   <MiniMonitor />
-  <h2>Privacy</h2>
-  <p>Everything stays on your Mac.</p>
+  <h2>개인정보 보호</h2>
+  <p>모든 데이터는 Mac에만 남습니다.</p>
 </Docs>

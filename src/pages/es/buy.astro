@@ -23,28 +23,28 @@ const checkout = {
   discountId: launch.regularLabel ? SITE.paddle.launchDiscountId : null,
 };
 ---
-<Base title={SITE.beta ? 'Lagsmith is free during the beta' : 'Buy Lagsmith Pro'} description="Buy Lagsmith Pro." noindex>
+<Base title={SITE.beta ? 'Lagsmith es gratis durante la beta' : 'Comprar Lagsmith Pro'} description="Compra Lagsmith Pro." noindex>
   <section class="page-head center">
     <div class="wrap narrow">
-      <h1>{SITE.beta ? 'Lagsmith is free during the beta' : 'Buy Lagsmith Pro'}</h1>
+      <h1>{SITE.beta ? 'Lagsmith es gratis durante la beta' : 'Comprar Lagsmith Pro'}</h1>
       <p class="lead" hidden={SITE.beta}>
         {launch.regularLabel
-          ? <><s class="muted">{launch.regularLabel}</s> <strong>{launch.label}</strong> launch price until {launch.launchEndsLabel}. One-time purchase with a year of updates.</>
-          : <><strong>{launch.label}</strong>, one-time purchase with a year of updates.</>}
+          ? <><s class="muted">{launch.regularLabel}</s> <strong>{launch.label}</strong>, precio de lanzamiento hasta el {launch.launchEndsLabel}. Pago único con un año de actualizaciones.</>
+          : <><strong>{launch.label}</strong>, pago único con un año de actualizaciones.</>}
       </p>
 
       <div id="checkout-ready" hidden>
-        <div class="actions"><button class="btn btn-primary" id="open-checkout" type="button">Continue to checkout</button></div>
-        <p id="checkout-error" class="muted" role="alert" hidden>We couldn’t open checkout. Please try again, or email <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.</p>
-        <p class="muted" style="font-size: 0.9rem">Payments are handled by {reseller(lang).name}, our reseller. Tax is calculated at checkout. <a href="/es/refunds">{SITE.legal.refundDays}-day refunds</a>, no questions asked.</p>
+        <div class="actions"><button class="btn btn-primary" id="open-checkout" type="button">Continuar al pago</button></div>
+        <p id="checkout-error" class="muted" role="alert" hidden>No pudimos abrir la página de pago. Vuelve a intentarlo o escribe a <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.</p>
+        <p class="muted" style="font-size: 0.9rem">Los pagos los gestiona {reseller(lang).name}, nuestro revendedor. Los impuestos se calculan al pagar. <a href="/es/refunds">Reembolso en {SITE.legal.refundDays} días</a>, sin preguntas.</p>
       </div>
 
       <div id="checkout-off">
         {SITE.beta
-          ? <p>There’s nothing to buy: everything is unlocked, with no account or licence key. {tr.site.betaPromise}</p>
-          : <p>Lagsmith Pro purchases open soon. In the meantime, every install includes a 14-day Pro trial.</p>}
+          ? <p>No hay nada que comprar: todo está desbloqueado, sin cuenta ni clave de licencia. {tr.site.betaPromise}</p>
+          : <p>Pronto se podrá comprar Lagsmith Pro. Mientras tanto, cada instalación incluye 14 días de prueba de Pro.</p>}
         <div class="actions"><DownloadButton /></div>
-        <p class="muted">Questions? <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
+        <p class="muted">¿Tienes dudas? <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
       </div>
     </div>
   </section>
@@ -61,7 +61,7 @@ const checkout = {
 
         const open = async () => {
           button.disabled = true;
-          button.textContent = 'Opening checkout…';
+          button.textContent = 'Abriendo la página de pago…';
           error.hidden = true;
           try {
             const res = await fetch('/api/checkout?lang=es', { method: 'POST' });
@@ -74,7 +74,7 @@ const checkout = {
             location.replace(url);
           } catch {
             button.disabled = false;
-            button.textContent = 'Continue to checkout';
+            button.textContent = 'Continuar al pago';
             error.hidden = false;
           }
         };

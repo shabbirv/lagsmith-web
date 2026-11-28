@@ -24,6 +24,12 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [
     sitemap({
+      // Lists each page's translations (hreflang), matching the tags in Base.astro.
+      // Keep in step with src/i18n/locales.ts.
+      i18n: {
+        defaultLocale: 'en',
+        locales: { en: 'en', de: 'de', es: 'es', fr: 'fr', ja: 'ja', ko: 'ko', 'pt-br': 'pt-BR', ru: 'ru', zh: 'zh-Hans' },
+      },
       filter: (page) => !/\/(thanks|buy|404)$/.test(page.replace(/\/$/, '')),
       serialize: (item) => ({ ...item, lastmod: lastModified(item.url) }),
     }),

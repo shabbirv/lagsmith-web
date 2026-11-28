@@ -1,0 +1,122 @@
+---
+// Thank-you page after checkout. Ways in:
+//   /thanks?session=cs_…     from Stripe Checkout: the licence is fetched from the licence service
+//   /thanks?txn=txn_…        from Paddle checkout: likewise
+//   /thanks#key=LAGSMITH-…   a key in the URL fragment, which never reaches server logs
+import Base from '../../layouts/Base.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import { SITE } from '../../config';
+import { ui, type Lang } from '../../i18n';
+const lang: Lang = 'ja';
+const tr = ui(lang);
+---
+<Base title="Thank you for buying Lagsmith Pro" description="Your Lagsmith Pro licence key." noindex>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <h1>Thank you for buying Lagsmith Pro</h1>
+
+      <div id="waiting" hidden>
+        <p class="lead">Getting your licence key…</p>
+      </div>
+
+      <div id="has-key" hidden>
+        <p class="lead" id="licence-for">Your licence key is below. We’ve also emailed it to you.</p>
+
+        <h2>1. Get Lagsmith</h2>
+        <p>Already installed? Skip to step 2.</p>
+        <div class="actions"><DownloadButton secondary /></div>
+
+        <h2>2. Activate</h2>
+        <div class="actions"><a class="btn btn-primary" id="activate" href="#" data-umami-event="Activate click">Activate Lagsmith</a></div>
+        <p class="muted">This opens Lagsmith with your key filled in. Click Activate in Lagsmith to unlock Pro.</p>
+
+        <h3>Or activate by hand</h3>
+        <div class="keybox">
+          <code id="key"></code>
+          <button class="btn btn-secondary" id="copy" type="button">Copy</button>
+        </div>
+        <ol>
+          <li>Open Lagsmith.</li>
+          <li>Click the menu bar icon › <strong>Lagsmith Pro…</strong> › <strong>Enter Licence Key…</strong></li>
+          <li>Paste the key (Lagsmith fills it in from the clipboard if you copied it) and click <strong>Activate</strong>.</li>
+        </ol>
+      </div>
+
+      <div id="no-key">
+        <p class="lead" id="no-key-text">Your licence key is on its way to your email. If it doesn’t arrive in a few minutes, check your spam folder or <a href="/ja/lost-key">get it again</a>.</p>
+        <p>Need help? <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
+      </div>
+    </div>
+  </section>
+  <script>
+    const $ = (id: string) => document.getElementById(id)!;
+
+    function show(key: string, email?: string) {
+      $('waiting').hidden = true;
+      $('no-key').hidden = true;
+      $('has-key').hidden = false;
+      $('key').textContent = key;
+      ($('activate') as HTMLAnchorElement).href = `lagsmith://activate?key=${encodeURIComponent(key)}`;
+      if (!email) {
+        try {
+          const b64 = key.slice('LAGSMITH-'.length).split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
+          email = JSON.parse(atob(b64)).email;
+        } catch {}
+      }
+      if (email) $('licence-for').textContent = `Your licence for ${email} is below. We’ve also emailed it to you.`;
+      const copy = $('copy');
+      copy.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(key);
+        (window as any).umami?.track('Copy licence key');
+        copy.textContent = 'Copied';
+        setTimeout(() => (copy.textContent = 'Copy'), 2000);
+      });
+    }
+
+    async function fetchLicence(txn: string) {
+      $('no-key').hidden = true;
+      $('waiting').hidden = false;
+      // The payment provider's notification can take a few seconds; keep asking for up to a minute.
+      for (let attempt = 0; attempt < 20; attempt++) {
+        try {
+          const res = await fetch(`/api/licence?txn=${encodeURIComponent(txn)}`);
+          const body = await res.json();
+          if (body.status === 'ready') {
+            trackPurchase(txn, body);
+            return show(body.licence, body.email);
+          }
+          if (body.status === 'refunded') {
+            $('waiting').hidden = true;
+            $('no-key').hidden = false;
+            $('no-key-text').textContent = 'This purchase has been refunded, so its licence is no longer active.';
+            return;
+          }
+          if (res.status === 404 || res.status === 400) break;
+        } catch {}
+        await new Promise((r) => setTimeout(r, 3000));
+      }
+      $('waiting').hidden = true;
+      $('no-key').hidden = false;
+    }
+
+    // Stripe purchases are counted here (Paddle's are counted on /buy), once per order.
+    function trackPurchase(txn: string, body: { amount?: number; currency?: string }) {
+      if (!txn.startsWith('cs_') || body.amount === undefined) return;
+      const seen = `lagsmith-purchase-${txn}`;
+      try {
+        if (localStorage.getItem(seen)) return;
+        localStorage.setItem(seen, '1');
+      } catch {}
+      const send = () => (window as any).umami?.track('Purchase', { revenue: body.amount, currency: body.currency });
+      // Umami loads with defer and may not be ready yet.
+      if ((window as any).umami) send();
+      else window.addEventListener('load', send);
+    }
+
+    const key = new URLSearchParams(location.hash.slice(1)).get('key');
+    const query = new URLSearchParams(location.search);
+    const txn = query.get('session') ?? query.get('txn');
+    if (key?.startsWith('LAGSMITH-')) show(key);
+    else if (txn) fetchLicence(txn);
+  </script>
+</Base>

@@ -4,8 +4,10 @@
 // and screen readers; the animation only reveals it.
 // variant="short" is a five-step version for the home page.
 
+import { useI18n } from '../i18n';
 interface Props { variant?: 'full' | 'short' }
 const { variant = 'full' } = Astro.props;
+const t = useI18n(Astro.url).t.agentTerminal;
 
 type Block =
   | { t: 'prompt'; text: string }
@@ -15,8 +17,8 @@ type Block =
   | { t: 'out'; text: string };
 
 const full: Block[] = [
-  { t: 'prompt', text: 'Run the checkout UI tests on 3G with the payments API returning 503s, and tell me what breaks.' },
-  { t: 'say', text: 'I’ll find the app in the simulator first.' },
+  { t: 'prompt', text: t.fullPrompt },
+  { t: 'say', text: t.fullFirst },
   { t: 'call', tool: 'list_targets' },
   { t: 'out', text: 'simulators: iPhone 17 Pro (booted)\napps: com.pantryhq.Pantry, com.apple.mobilesafari, …\npresets: Edge, 3G, DSL, LTE, WiFi, Very Bad Network, 100% Loss' },
   { t: 'call', tool: 'set_network', args: 'app: "com.pantryhq.Pantry", simulator: "booted", preset: "3G"' },
@@ -31,18 +33,18 @@ const full: Block[] = [
   { t: 'out', text: 'POST https://api.pantryhq.app/v1/payments  503  injected by Lagsmith  2 ms\nPOST https://api.pantryhq.app/v1/payments  503  injected by Lagsmith  1 ms\nPOST https://api.pantryhq.app/v1/payments  503  injected by Lagsmith  1 ms\n(3 requests, 0.4 s apart)' },
   { t: 'call', tool: 'reset_network', args: 'app: "com.pantryhq.Pantry", simulator: "booted"' },
   { t: 'out', text: '{"ok": true, "preset": "No Throttling"}' },
-  { t: 'say', text: 'Found it. On 3G the cart and coupon flows are fine, but when payments returns 503:\n\n1. PaymentService retries 3 times with no backoff (0.4 s apart), then gives up silently.\n2. The checkout screen keeps its spinner forever: there’s no error state for a failed\n   payment, so testPlaceOrder times out waiting for "Order confirmed".\n\nWant me to add exponential backoff and an error state with a "Try again" button in\nCheckoutView, then rerun the tests under the same conditions?' },
+  { t: 'say', text: t.fullAnswer },
 ];
 
 const short: Block[] = [
-  { t: 'prompt', text: 'Test checkout on 3G with the payments API returning 503s.' },
+  { t: 'prompt', text: t.shortPrompt },
   { t: 'call', tool: 'set_network', args: 'app: "com.pantryhq.Pantry", preset: "3G"' },
   { t: 'out', text: '{"ok": true, "preset": "3G", "conditions": {"down": 780, "latency": 200}}' },
   { t: 'call', tool: 'fail_endpoint', args: 'pattern: "api.pantryhq.app/v1/payments", kind: "status", value: 503' },
   { t: 'out', text: '{"ok": true}' },
   { t: 'bash', cmd: 'xcodebuild test -scheme PantryUITests -only-testing:PantryUITests/CheckoutTests' },
   { t: 'out', text: '✓ testCartLoads (4.8 s)\n✗ testPlaceOrder (30.0 s): Failed to find "Order confirmed"' },
-  { t: 'say', text: 'Found it: when payments fails, checkout spins forever because there’s no error state. Want me to add one with a "Try again" button and rerun the tests?' },
+  { t: 'say', text: t.shortAnswer },
 ];
 
 const blocks = variant === 'short' ? short : full;
@@ -62,7 +64,7 @@ const outLine = (line: string) => {
     <div class="term-bar" aria-hidden="true">
       <span class="term-lights"><i></i><i></i><i></i></span>
       <span class="term-title">~/Projects/Pantry — claude</span>
-      <button class="term-replay" type="button" data-replay hidden>↻ Replay</button>
+      <button class="term-replay" type="button" data-replay hidden>{t.replay}</button>
     </div>
     <div class="term-body" data-body>
       {blocks.map((b) => (
@@ -80,7 +82,7 @@ const outLine = (line: string) => {
       ))}
     </div>
   </div>
-  <figcaption>Illustrative Claude Code session using Lagsmith’s MCP server. Your agent stays at full speed; only Pantry is on 3G.</figcaption>
+  <figcaption>{t.caption}</figcaption>
 </figure>
 
 <script>

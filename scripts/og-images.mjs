@@ -3,7 +3,8 @@
 // Runs after `astro build`. The card text comes from each built page's own
 // og:title, so a card can't drift from its page. Cards are cached in .og-cache/
 // by a hash of their text, so the daily rebuild only redraws cards that changed.
-// Needs ImageMagick (`convert`) and the DejaVu fonts.
+// Needs ImageMagick (`convert`) and the DejaVu fonts, plus IPAGothic (Japanese) and
+// WenQuanYi Zen Hei (Chinese and Korean) for translated pages.
 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -31,12 +32,23 @@ async function htmlFiles(dir) {
   return out;
 }
 
-function draw(title, out) {
+// DejaVu covers Latin and Cyrillic; CJK titles need their own font (regular weight only).
+const FONTS = {
+  ja: '/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf',
+  cjk: '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc',
+};
+function titleFont(title, lang) {
+  if (lang === 'ja' && /[\u3040-\u30ff\u3400-\u9fff]/.test(title)) return FONTS.ja;
+  if (/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(title)) return FONTS.cjk;
+  return 'DejaVu-Sans-Bold';
+}
+
+function draw(title, out, font = 'DejaVu-Sans-Bold') {
   execFileSync('convert', [
     '-size', '1200x630', 'gradient:#1B2638-#0B111A',
     '(', icon, '-resize', '220x220', ')', '-geometry', '+90+205', '-composite',
     '-font', 'DejaVu-Sans-Bold', '-fill', '#5CE6FF', '-pointsize', '30', '-annotate', '+380+150', 'Lagsmith',
-    '(', '-size', '720x300', '-background', 'none', '-fill', 'white', '-font', 'DejaVu-Sans-Bold',
+    '(', '-size', '720x300', '-background', 'none', '-fill', 'white', '-font', font,
     '-pointsize', '56', '-interline-spacing', '6', '-gravity', 'West', `caption:${title}`, ')',
     '-gravity', 'NorthWest', '-geometry', '+380+175', '-composite',
     '-font', 'DejaVu-Sans', '-fill', '#9FB0C6', '-pointsize', '24', '-annotate', '+380+540', 'lagsmith.com',
@@ -54,10 +66,15 @@ for (const file of await htmlFiles(dist)) {
   const ogTitle = html.match(/<meta property="og:title" content="([^"]+)"/)?.[1];
   if (!image?.startsWith(`${SITE}/og/`) || !ogTitle) continue;
 
+  // Base.astro writes the card's text in its own tag (the page title, or the tagline on home pages).
+  const cardTitle = html.match(/<meta name="lagsmith:card-title" content="([^"]+)"/)?.[1];
   const isHome = image === `${SITE}/og/home.png`;
-  const title = isHome ? 'Slow down one app, not your whole Mac' : decode(ogTitle).replace(/ \| Lagsmith$/, '');
+  const title = cardTitle ? decode(cardTitle) : isHome ? 'Slow down one app, not your whole Mac' : decode(ogTitle).replace(/ \| Lagsmith$/, '');
+  const lang = html.match(/<html lang="([^"]+)"/)?.[1] ?? 'en';
+  const font = titleFont(title, lang);
   const out = path.join(dist, new URL(image).pathname);
-  const key = createHash('sha1').update(`${TEMPLATE_VERSION}\n${title}`).digest('hex');
+  // English cards keep their old cache key, so they aren't redrawn.
+  const key = createHash('sha1').update(`${TEMPLATE_VERSION}\n${title}${font === 'DejaVu-Sans-Bold' ? '' : `\n${font}`}`).digest('hex');
   const cachePath = path.join(cacheDir, `${key}.png`);
 
   await fs.mkdir(path.dirname(out), { recursive: true });
@@ -65,7 +82,7 @@ for (const file of await htmlFiles(dist)) {
     await fs.copyFile(cachePath, out);
     cached++;
   } catch {
-    draw(title, cachePath);
+    draw(title, cachePath, font);
     await fs.copyFile(cachePath, out);
     drawn++;
   }

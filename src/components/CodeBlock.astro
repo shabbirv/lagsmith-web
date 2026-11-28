@@ -1,11 +1,13 @@
 ---
+import { useI18n } from '../i18n';
 interface Props { code: string; label?: string }
 const { code, label } = Astro.props;
+const { t } = useI18n(Astro.url);
 ---
 <div class="codeblock">
   {label && <div class="codeblock-label">{label}</div>}
   <pre><code>{code}</code></pre>
-  <button class="codeblock-copy" type="button" data-code={code}>Copy</button>
+  <button class="codeblock-copy" type="button" data-code={code} data-copy={t.copy} data-copied={t.copied}>{t.copy}</button>
 </div>
 
 <script>
@@ -13,8 +15,8 @@ const { code, label } = Astro.props;
     btn.addEventListener('click', async () => {
       await navigator.clipboard.writeText(btn.dataset.code ?? '');
       (window as any).umami?.track('Copy command', { page: location.pathname, command: (btn.dataset.code ?? '').slice(0, 80) });
-      btn.textContent = 'Copied';
-      setTimeout(() => (btn.textContent = 'Copy'), 2000);
+      btn.textContent = btn.dataset.copied ?? 'Copied';
+      setTimeout(() => (btn.textContent = btn.dataset.copy ?? 'Copy'), 2000);
     });
   });
 </script>

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../config';
+import { useI18n, LANGS, LOCALES, localize, stripLang, ui } from '../i18n';
 
 interface Crumb { name: string; href: string }
 interface Props {
@@ -14,11 +15,21 @@ interface Props {
 
 const { title, description, ogImage, breadcrumbs, jsonLd = [], noindex = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
+const { lang, t, l } = useI18n(Astro.url);
+const locale = LOCALES[lang];
+// The page's path in English (/de/pricing -> /pricing), and its home page (/de).
+const basePath = stripLang(path);
+const home = l('/');
+const isHome = basePath === '/';
+// The same page in every language, for hreflang and the language menu.
+const alternates = LANGS.map((code) => ({ code, ...LOCALES[code], href: localize(basePath, code) }));
 // Each indexable page gets its own share card, drawn after the build by scripts/og-images.mjs.
-const ogPath = ogImage ?? (noindex ? '/og.png' : `/og${path === '/' ? '/home' : path}.png`);
-const ogAlt = path === '/' ? 'Lagsmith: slow down one app, not your whole Mac' : `Lagsmith: ${title}`;
+const ogPath = ogImage ?? (noindex ? '/og.png' : `/og${path === '/' ? '/home' : isHome ? `${path}/home` : path}.png`);
+const ogAlt = isHome ? t.ogAlt.home : t.ogAlt.page(title);
+// The text drawn on the share card (scripts/og-images.mjs).
+const cardTitle = isHome ? t.site.shareCardTitle : title;
 const canonical = new URL(path, SITE.url).href.replace(/\/$/, path === '/' ? '/' : '');
-const fullTitle = path === '/' ? title : `${title} | Lagsmith`;
+const fullTitle = isHome ? title : `${title} | Lagsmith`;
 const ogUrl = new URL(ogPath, SITE.url).href;
 
 const schemas: object[] = [...jsonLd];
@@ -26,7 +37,7 @@ if (breadcrumbs?.length) {
   schemas.push({
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [{ name: 'Home', href: '/' }, ...breadcrumbs].map((c, i) => ({
+    itemListElement: [{ name: t.nav.home, href: home }, ...breadcrumbs].map((c, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name: c.name,
@@ -36,15 +47,34 @@ if (breadcrumbs?.length) {
 }
 
 const nav = [
-  { href: '/network-link-conditioner-alternative', label: 'vs. NLC', cls: 'hide-sm' },
-  { href: '/ai-agents-network-testing', label: 'AI agents', cls: 'hide-sm' },
-  { href: '/docs', label: 'Docs', cls: '' },
-  { href: '/pricing', label: 'Pricing', cls: '' },
+  { href: l('/network-link-conditioner-alternative'), label: t.nav.vsNlc, cls: 'hide-sm' },
+  { href: l('/ai-agents-network-testing'), label: t.nav.aiAgents, cls: 'hide-sm' },
+  { href: l('/docs'), label: t.nav.docs, cls: '' },
+  { href: l('/pricing'), label: t.nav.pricing, cls: '' },
 ];
+const f = t.footer;
+const footer = [
+  { title: f.product, links: [['/download', f.download], ['/pricing', f.pricing], ['/changelog', f.changelog], ['/docs', f.docs]] },
+  { title: f.useCases, links: [
+    ['/throttle-ios-simulator', f.throttleSimulator], ['/simulate-airplane-mode-ios-simulator', f.airplaneMode],
+    ['/throttle-app-bandwidth-mac', f.throttleMacApp], ['/throttle-chrome-mac', f.throttleChrome],
+    ['/throttle-python-script-mac', f.throttlePython], ['/simulate-slow-network', f.slowNetwork],
+    ['/mock-api-ios-simulator', f.mockApi], ['/ai-agents-network-testing', f.aiAgents],
+  ] },
+  { title: f.compare, links: [
+    ['/network-link-conditioner-alternative', f.nlcAlternative], ['/network-link-conditioner', f.nlcGuide],
+    ['/vs/charles-proxy', f.vsCharles], ['/vs/proxyman', f.vsProxyman],
+    ['/charles-proxy-alternatives', f.charlesAlternatives], ['/bandwidth-throttling-software-mac', f.bandwidthSoftware],
+  ] },
+  { title: f.help, links: [['/support', f.support], ['/lost-key', f.lostKey], ['/privacy', f.privacy], ['/terms', f.terms], ['/refunds', f.refunds]] },
+];
+// For the "available in your language" bar: each language's own wording, shown when the
+// browser prefers a language other than this page's.
+const banners = Object.fromEntries(alternates.map((a) => [a.hreflang, { ...ui(a.code).languageBanner, href: a.href }]));
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href + '/'));
 ---
 <!doctype html>
-<html lang="en">
+<html lang={locale.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,6 +82,8 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={new URL(a.href, SITE.url).href.replace(/\/$/, a.href === '/' ? '/' : '')} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(basePath, SITE.url).href.replace(/\/$/, basePath === '/' ? '/' : '')} />}
     <link rel="preload" href="/fonts/jetbrains-mono-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -67,7 +99,9 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={ogAlt} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={locale.ogLocale} />
+    {alternates.filter((a) => a.code !== lang).map((a) => <meta property="og:locale:alternate" content={a.ogLocale} />)}
+    <meta name="lagsmith:card-title" content={cardTitle} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
@@ -84,21 +118,40 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/"><img src="/icon-256.png" alt="" width="38" height="38" />Lagsmith</a>
-        <nav class="nav" aria-label="Main">
+        <a class="brand" href={home}><img src="/icon-256.png" alt="" width="38" height="38" />Lagsmith</a>
+        <nav class="nav" aria-label={t.nav.mainLabel}>
           {nav.map((n) => (
             <a href={n.href} class={n.cls} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>
           ))}
-          <a class="btn btn-primary" href="/download">Download</a>
+          <details class="lang-menu" data-lang-menu>
+            <summary aria-label={t.languageMenuLabel} title={t.languageMenuLabel}>
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" /><ellipse cx="8" cy="8" rx="2.7" ry="6.3" /><path d="M1.9 8h12.2" /></svg>
+              <span class="lang-code">{lang === 'pt-br' ? 'PT' : lang.toUpperCase()}</span>
+            </summary>
+            <ul>
+              {alternates.map((a) => (
+                <li><a href={a.href} hreflang={a.hreflang} lang={a.htmlLang} data-lang-choice={a.code} aria-current={a.code === lang ? 'true' : undefined}>{a.name}</a></li>
+              ))}
+            </ul>
+          </details>
+          <a class="btn btn-primary" href={l('/download')}>{t.nav.download}</a>
         </nav>
       </div>
     </header>
 
+    <div class="lang-banner" data-lang-banner data-page-lang={locale.hreflang} data-banners={JSON.stringify(banners)} hidden>
+      <div class="wrap">
+        <span data-text></span>
+        <a data-link></a>
+        <button type="button" data-dismiss>✕</button>
+      </div>
+    </div>
+
     <main>
       {breadcrumbs?.length && (
         <div class="wrap" style="padding-top: 24px">
-          <nav class="breadcrumbs" aria-label="Breadcrumb">
-            <a href="/">Home</a>
+          <nav class="breadcrumbs" aria-label={t.nav.breadcrumbLabel}>
+            <a href={home}>{t.nav.home}</a>
             {breadcrumbs.map((c, i) => (
               <>
                 <span aria-hidden="true">/</span>
@@ -115,55 +168,67 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
       <div class="wrap">
         <div class="footer-cols">
           <div>
-            <a class="brand" href="/"><img src="/icon-256.png" alt="" width="28" height="28" loading="lazy" />Lagsmith</a>
-            <p style="margin-top: 10px">Slow down one app, not your whole Mac.</p>
+            <a class="brand" href={home}><img src="/icon-256.png" alt="" width="28" height="28" loading="lazy" />Lagsmith</a>
+            <p style="margin-top: 10px">{t.site.tagline}</p>
           </div>
-          <div>
-            <h4>Product</h4>
-            <ul>
-              <li><a href="/download">Download</a></li>
-              <li><a href="/pricing">Pricing</a></li>
-              <li><a href="/changelog">Changelog</a></li>
-              <li><a href="/docs">Docs</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Use cases</h4>
-            <ul>
-              <li><a href="/throttle-ios-simulator">Throttle the iOS Simulator</a></li>
-              <li><a href="/simulate-airplane-mode-ios-simulator">Airplane Mode in the Simulator</a></li>
-              <li><a href="/throttle-app-bandwidth-mac">Throttle one Mac app</a></li>
-              <li><a href="/throttle-chrome-mac">Throttle Chrome</a></li>
-              <li><a href="/throttle-python-script-mac">Throttle a Python script</a></li>
-              <li><a href="/simulate-slow-network">Simulate a slow network</a></li>
-              <li><a href="/mock-api-ios-simulator">Mock an API endpoint</a></li>
-              <li><a href="/ai-agents-network-testing">AI agents and MCP</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Compare</h4>
-            <ul>
-              <li><a href="/network-link-conditioner-alternative">Network Link Conditioner alternative</a></li>
-              <li><a href="/network-link-conditioner">Network Link Conditioner guide</a></li>
-              <li><a href="/vs/charles-proxy">Lagsmith vs. Charles Proxy</a></li>
-              <li><a href="/vs/proxyman">Lagsmith vs. Proxyman</a></li>
-              <li><a href="/charles-proxy-alternatives">Charles Proxy alternatives</a></li>
-              <li><a href="/bandwidth-throttling-software-mac">Bandwidth throttling software for Mac</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Help</h4>
-            <ul>
-              <li><a href="/support">Support</a></li>
-              <li><a href="/lost-key">Lost your key?</a></li>
-              <li><a href="/privacy">Privacy</a></li>
-              <li><a href="/terms">Terms</a></li>
-              <li><a href="/refunds">Refund policy</a></li>
-            </ul>
-          </div>
+          {footer.map((col) => (
+            <div>
+              <h4>{col.title}</h4>
+              <ul>{col.links.map(([href, label]) => <li><a href={l(href)}>{label}</a></li>)}</ul>
+            </div>
+          ))}
         </div>
-        <p class="legal">© {new Date().getFullYear()} {SITE.legal.name}. Apple, Mac, macOS, Xcode and iOS are trademarks of Apple Inc. Lagsmith is not affiliated with Apple.</p>
+        <ul class="footer-langs" aria-label={t.languageMenuLabel}>
+          {alternates.map((a) => (
+            <li><a href={a.href} hreflang={a.hreflang} lang={a.htmlLang} data-lang-choice={a.code} aria-current={a.code === lang ? 'true' : undefined}>{a.name}</a></li>
+          ))}
+        </ul>
+        <p class="legal">{t.footer.legal(new Date().getFullYear(), SITE.legal.name)}</p>
       </div>
     </footer>
+    <script is:inline>
+      (() => {
+        // Remember a language picked from the menu, so the bar below doesn't suggest another.
+        document.querySelectorAll('[data-lang-choice]').forEach((a) => a.addEventListener('click', () => {
+          try { localStorage.setItem('lagsmith-lang', a.dataset.langChoice); } catch {}
+        }));
+        // Close the language menu when clicking elsewhere.
+        document.addEventListener('click', (e) => {
+          document.querySelectorAll('[data-lang-menu][open]').forEach((d) => { if (!d.contains(e.target)) d.open = false; });
+        });
+
+        // Offer this page in the visitor's language, if the site has it. Never redirects: search
+        // engines and people who chose a language see the page they asked for.
+        const bar = document.querySelector('[data-lang-banner]');
+        if (!bar) return;
+        try { if (localStorage.getItem('lagsmith-lang')) return; } catch {}
+        const banners = JSON.parse(bar.dataset.banners);
+        const codes = Object.keys(banners);
+        const pick = (tag) => {
+          const t = tag.toLowerCase();
+          if (t.startsWith('zh')) return /hant|tw|hk|mo/.test(t) ? null : 'zh-Hans';
+          if (t.startsWith('pt')) return 'pt-BR';
+          return codes.find((c) => c.toLowerCase() === t.split('-')[0]) ?? null;
+        };
+        let wanted = null;
+        for (const tag of navigator.languages ?? [navigator.language]) { wanted = pick(tag); if (wanted) break; }
+        if (!wanted || wanted === bar.dataset.pageLang) return;
+        const b = banners[wanted];
+        bar.querySelector('[data-text]').textContent = b.text;
+        const link = bar.querySelector('[data-link]');
+        link.textContent = b.link;
+        link.href = b.href;
+        link.lang = wanted;
+        bar.lang = wanted;
+        const dismiss = bar.querySelector('[data-dismiss]');
+        dismiss.setAttribute('aria-label', b.dismiss);
+        dismiss.addEventListener('click', () => {
+          bar.hidden = true;
+          try { localStorage.setItem('lagsmith-lang', document.documentElement.lang); } catch {}
+        });
+        link.addEventListener('click', () => { try { localStorage.setItem('lagsmith-lang', wanted); } catch {} });
+        bar.hidden = false;
+      })();
+    </script>
   </body>
 </html>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../config';
+import { ui, type Lang } from '../../i18n';
+const lang: Lang = 'ru';
+const tr = ui(lang);
+---
+<Base title="Support" description="Get help with Lagsmith." breadcrumbs={[{ name: 'Support', href: '/ru/support' }]}>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <h1>Support</h1>
+      <p class="lead">Most questions are answered in the <a href="/ru/docs">docs</a>, the <a href="/ru/docs/faq">FAQ</a> and <a href="/ru/docs/troubleshooting">troubleshooting</a>.</p>
+      <p>Anything else: <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>. Please include your macOS version, your Lagsmith version (menu bar icon › About Lagsmith) and what you expected to happen.</p>
+      <p>Lost your licence key? <a href="/ru/lost-key">Get it again</a>.</p>
+    </div>
+  </section>
+</Base>

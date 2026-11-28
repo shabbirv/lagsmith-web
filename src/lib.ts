@@ -1,4 +1,5 @@
 import { SITE, currentPrice } from './config';
+import { ui, LOCALES, localize, type Lang } from './i18n';
 
 export interface QA { q: string; a: string }
 
@@ -12,26 +13,27 @@ export const faqSchema = (items: QA[]) => ({
   })),
 });
 
-export const appSchema = () => ({
+export const appSchema = (lang: Lang = 'en') => ({
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   name: 'Lagsmith',
-  operatingSystem: 'macOS 13 or later',
+  operatingSystem: ui(lang).schema.operatingSystem,
+  inLanguage: LOCALES[lang].hreflang,
   applicationCategory: 'DeveloperApplication',
-  description: SITE.description,
-  url: SITE.url,
+  description: ui(lang).site.description,
+  url: lang === 'en' ? SITE.url : SITE.url + localize('/', lang),
   image: `${SITE.url}/icon-512.png`,
   ...(SITE.downloadUrl ? { downloadUrl: SITE.downloadUrl } : {}),
   publisher: { '@id': `${SITE.url}/#organization` },
   offers: SITE.beta ? [
-    { '@type': 'Offer', name: 'Lagsmith beta', price: '0', priceCurrency: SITE.price.currency, description: 'Free during the beta, with everything unlocked' },
+    { '@type': 'Offer', name: ui(lang).schema.betaOffer, price: '0', priceCurrency: SITE.price.currency, description: ui(lang).schema.betaOfferDescription },
   ] : [
-    { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: SITE.price.currency, description: 'Free version with a 14-day Pro trial' },
-    { '@type': 'Offer', name: 'Lagsmith Pro', price: String(currentPrice().amount), priceCurrency: SITE.price.currency, description: 'One-time purchase with a year of updates' },
+    { '@type': 'Offer', name: ui(lang).schema.freeOffer, price: '0', priceCurrency: SITE.price.currency, description: ui(lang).schema.freeOfferDescription },
+    { '@type': 'Offer', name: 'Lagsmith Pro', price: String(currentPrice().amount), priceCurrency: SITE.price.currency, description: ui(lang).schema.proOfferDescription },
   ],
 });
 
-export const siteSchemas = () => [
+export const siteSchemas = (lang: Lang = 'en') => [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -49,9 +51,9 @@ export const siteSchemas = () => [
     '@id': `${SITE.url}/#website`,
     name: 'Lagsmith',
     url: SITE.url,
-    description: SITE.description,
+    description: ui(lang).site.description,
     publisher: { '@id': `${SITE.url}/#organization` },
-    inLanguage: 'en',
+    inLanguage: LOCALES[lang].hreflang,
   },
 ];
 

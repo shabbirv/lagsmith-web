@@ -1,7 +1,9 @@
 ---
 import type { QA } from '../lib';
+import { useI18n } from '../i18n';
 interface Props { items: QA[]; title?: string }
-const { items, title = 'Frequently asked questions' } = Astro.props;
+const { t } = useI18n(Astro.url);
+const { items, title = t.faqTitle } = Astro.props;
 ---
 <section class="faq">
   <h2>{title}</h2>

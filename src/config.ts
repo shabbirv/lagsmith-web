@@ -1,3 +1,5 @@
+import { ui, LOCALES, type Lang } from './i18n';
+
 // Open decisions from the website brief live here so they can be changed in one place.
 export const SITE = {
   name: 'Lagsmith',
@@ -70,7 +72,7 @@ export const SITE = {
 const fmt = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 
 // The price to show today, taking the launch offer into account.
-export function currentPrice(today = new Date()) {
+export function currentPrice(today = new Date(), lang: Lang = 'en') {
   const p = SITE.price;
   const launchActive =
     p.regularAmount !== null &&
@@ -83,9 +85,9 @@ export function currentPrice(today = new Date()) {
     regularLabel: launchActive ? fmt(p.regularAmount!) : null,
     launchEnds: launchActive ? p.launchEnds : null,
     launchEndsLabel: launchActive
-      ? new Date(`${p.launchEnds}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })
+      ? new Date(`${p.launchEnds}T12:00:00Z`).toLocaleDateString(LOCALES[lang].dateLocale, { month: 'long', day: 'numeric', timeZone: 'UTC' })
       : null,
-    launchReason: launchActive ? p.launchReason : null,
+    launchReason: launchActive ? (lang === 'en' ? p.launchReason : ui(lang).site.launchReason) : null,
   };
 }
 
@@ -93,8 +95,9 @@ export function currentPrice(today = new Date()) {
 export const checkoutEnabled = () => !SITE.beta && (SITE.checkout === 'stripe' ? SITE.stripe.enabled : SITE.paddle.enabled);
 
 // The company that sells to the buyer on our behalf (merchant of record), for the legal pages.
-export function reseller() {
-  return SITE.checkout === 'stripe'
+export function reseller(lang: Lang = 'en') {
+  const t = ui(lang).reseller;
+  const base = SITE.checkout === 'stripe'
     ? {
         name: 'Stripe',
         intro: 'Our orders are processed by Stripe through its Managed Payments service. Stripe, through Link, is the merchant of record for all our orders: your purchase is “Sold through Link”, and Link’s terms apply to the payment.',
@@ -113,4 +116,7 @@ export function reseller() {
         refundSite: { label: 'paddle.net', url: 'https://paddle.net' },
         statement: 'PADDLE.NET* LAGSMITH',
       };
+  if (lang === 'en') return base;
+  const own = SITE.checkout === 'stripe' ? t.stripe : t.paddle;
+  return { ...base, intro: own.intro, handles: own.handles, refundSite: { ...base.refundSite, label: own.refundSiteLabel } };
 }

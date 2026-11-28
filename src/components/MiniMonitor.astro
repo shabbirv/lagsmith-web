@@ -2,6 +2,8 @@
 // A drawn copy of Lagsmith's mini monitor floating beside a simulator, used until real
 // screenshots are added. New requests slide in at the top; static for reduced motion.
 import MockAppIcon from './MockAppIcon.astro';
+import { useI18n } from '../i18n';
+const t = useI18n(Astro.url).t.miniMonitor;
 
 interface Request { method: string; status: string; path: string; time: string; failed?: boolean }
 // Pantry on Very Bad Network. The first rows are shown before any animation runs.
@@ -23,15 +25,17 @@ const incoming: Request[] = [
   { method: 'POST', status: '202', path: '/v1/events', time: '1.3 s' },
   { method: 'GET', status: '200 OK', path: '/v1/pantry/items', time: '1.1 s' },
 ];
+// Show statuses in the page's language ('Timed out'; HTTP codes stay as they are).
+for (const r of [...requests, ...incoming]) if (r.status === 'Timed out') r.status = t.timedOut;
 const total = 46;
 const failedCount = requests.filter((r) => r.failed).length;
 ---
-<figure class="mm-scene" aria-label="Illustration: Lagsmith's mini monitor beside an iOS Simulator running Pantry on Very Bad Network">
+<figure class="mm-scene" aria-label={t.label}>
   <div class="mm-phone" aria-hidden="true">
     <div class="mm-island"></div>
     <div class="mm-screen">
       <div class="mm-bar"><span>9:41</span><span class="mm-dots">····</span></div>
-      <div class="mm-title">Recipes</div>
+      <div class="mm-title">{t.screenTitle}</div>
       <div class="mm-grid">
         {Array.from({ length: 6 }, (_, i) => <div class={`mm-tile${i < 2 ? ' mm-loaded' : ''}`}></div>)}
       </div>
@@ -48,7 +52,7 @@ const failedCount = requests.filter((r) => r.failed).length;
         <small>iPhone 17 Pro · iOS 26</small>
       </div>
     </div>
-    <div class="mm-preset">Very Bad Network <span aria-hidden="true">⌃⌄</span></div>
+    <div class="mm-preset">{t.preset} <span aria-hidden="true">⌃⌄</span></div>
     <ol class="mm-list">
       {requests.map((r) => (
         <li>
@@ -57,7 +61,7 @@ const failedCount = requests.filter((r) => r.failed).length;
         </li>
       ))}
     </ol>
-    <div class="mm-foot"><span data-count>{total}</span> requests · <span data-failed>{failedCount}</span> failed · click to inspect</div>
+    <div class="mm-foot"><span data-count>{total}</span> {t.requests} · <span data-failed>{failedCount}</span> {t.failed} · {t.clickToInspect}</div>
   </div>
 </figure>
 

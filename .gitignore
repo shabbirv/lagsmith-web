@@ -3,3 +3,5 @@ dist/
 .astro/
 .og-cache/
 .indexnow-state.json
+
+.i18n-check-*.mjs

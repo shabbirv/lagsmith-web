@@ -2,6 +2,9 @@
 // A drawn copy of Lagsmith's main window, used until real screenshots are added.
 import MockAppIcon from './MockAppIcon.astro';
 import type { MockIcon } from './MockAppIcon.astro';
+import { useI18n } from '../i18n';
+const { t: all } = useI18n(Astro.url);
+const t = all.appMock;
 
 interface Props { variant?: 'mac' | 'simulator' }
 const { variant = 'mac' } = Astro.props;
@@ -9,9 +12,9 @@ const mac = variant === 'mac';
 
 interface SideApp { name: string; sub: string; icon: MockIcon; selected?: boolean }
 const macApps: SideApp[] = [
-  { name: 'Waypoint', sub: mac ? '3G' : 'Off', icon: 'waypoint', selected: mac },
-  { name: 'Inkwell', sub: 'Off', icon: 'inkwell' },
-  { name: 'Harbor Mail', sub: 'Off', icon: 'harbor' },
+  { name: 'Waypoint', sub: mac ? '3G' : t.off, icon: 'waypoint', selected: mac },
+  { name: 'Inkwell', sub: t.off, icon: 'inkwell' },
+  { name: 'Harbor Mail', sub: t.off, icon: 'harbor' },
 ];
 const simApps: SideApp[] = [
   { name: 'Pantry', sub: 'iPhone 17 Pro', icon: 'pantry', selected: !mac },
@@ -20,8 +23,8 @@ const simApps: SideApp[] = [
 ];
 
 const app = mac
-  ? { name: 'Waypoint', id: 'com.waypointhq.Waypoint', icon: 'waypoint' as MockIcon, preset: '3G', failures: 'No Failures', status: '3G: 780 kbps down, 200 ms latency. Every other app runs at full speed.' }
-  : { name: 'Pantry', id: 'iPhone 17 Pro · com.pantryhq.Pantry', icon: 'pantry' as MockIcon, preset: 'Very Bad Network', failures: 'Time-outs', status: 'Very Bad Network for Pantry on this simulator only. Other simulator apps and your Mac run at full speed.' };
+  ? { name: 'Waypoint', id: 'com.waypointhq.Waypoint', icon: 'waypoint' as MockIcon, preset: '3G', failures: t.noFailures, status: t.macStatus }
+  : { name: 'Pantry', id: 'iPhone 17 Pro · com.pantryhq.Pantry', icon: 'pantry' as MockIcon, preset: t.veryBadNetwork, failures: t.timeouts, status: t.simStatus };
 
 const rows = mac
   ? [
@@ -39,14 +42,14 @@ const rows = mac
       ['firebaselogging-pa.googleapis.com', 'DNS', '–', '–', '540 ms', 'Resolved'],
     ];
 
-const label = mac
-  ? 'Illustration of the Lagsmith window: the Mac app Waypoint is set to 3G and being watched, with a list of its connections. Other Mac apps and simulator apps are off.'
-  : 'Illustration of the Lagsmith window: Pantry on the iPhone 17 Pro simulator is set to Very Bad Network with time-outs, and two of its connections have timed out. Other simulator apps are off.';
+const label = mac ? t.macLabel : t.simLabel;
+// Connection states, translated for display; 'Timed out' rows are also coloured.
+const state: Record<string, string> = { Open: t.open, Closed: t.closed, Resolved: t.resolved, 'Timed out': t.timedOut };
 ---
 <div class="win" role="img" aria-label={label}>
   <div class="win-side" aria-hidden="true">
     <div class="win-lights"><i></i><i></i><i></i></div>
-    <div class="win-sec">Mac Apps</div>
+    <div class="win-sec">{t.macApps}</div>
     {macApps.map((a) => (
       <div class:list={['win-app', { sel: a.selected }]}>
         <MockAppIcon icon={a.icon} />
@@ -54,7 +57,7 @@ const label = mac
         <span class:list={['win-btn', { stop: a.selected }]}></span>
       </div>
     ))}
-    <div class="win-sec">iOS Simulator</div>
+    <div class="win-sec">{t.simulator}</div>
     {simApps.map((a) => (
       <div class:list={['win-app', { sel: a.selected }]}>
         <MockAppIcon icon={a.icon} />
@@ -64,11 +67,11 @@ const label = mac
     ))}
   </div>
   <div class="win-main" aria-hidden="true">
-    <div class="win-top"><span class="win-pill-status"><i></i>Watching 1 app · 1 throttled</span></div>
+    <div class="win-top"><span class="win-pill-status"><i></i>{t.status}</span></div>
     <div class="win-head">
       <MockAppIcon icon={app.icon} size={40} />
       <span class="win-title"><b>{app.name}</b><small>{app.id}</small></span>
-      <span class="win-toggle"><span>Watching</span><i></i></span>
+      <span class="win-toggle"><span>{t.watching}</span><i></i></span>
     </div>
     <div class="win-pills">
       <span class="win-pill hot">
@@ -81,18 +84,18 @@ const label = mac
       </span>
       <span class="win-pill">
         <svg class="pi" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.2" /><ellipse cx="8" cy="8" rx="2.6" ry="6.2" /><path d="M2 8h12" /></svg>
-        All Hosts<svg class="chev" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" /></svg>
+        {t.allHosts}<svg class="chev" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" /></svg>
       </span>
     </div>
     <p class="win-status">{app.status}</p>
-    <div class="win-tabs"><span class="on">Connections</span><span>Hosts</span><span class="win-search"><svg class="pi" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" /><path d="M10.4 10.4 14 14" /></svg>Search hosts, addresses and lookups</span></div>
+    <div class="win-tabs"><span class="on">{t.connections}</span><span>{t.hosts}</span><span class="win-search"><svg class="pi" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" /><path d="M10.4 10.4 14 14" /></svg>{t.search}</span></div>
     <table class="win-table">
-      <thead><tr><th>Host</th><th>Type</th><th>↓ Received</th><th class="hide-narrow">↑ Sent</th><th class="hide-narrow">Time</th><th>Status</th></tr></thead>
+      <thead><tr><th>{t.colHost}</th><th>{t.colType}</th><th>{t.colReceived}</th><th class="hide-narrow">{t.colSent}</th><th class="hide-narrow">{t.colTime}</th><th>{t.colStatus}</th></tr></thead>
       <tbody>
         {rows.map((r) => (
           <tr>
             <td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td><td class="hide-narrow">{r[3]}</td><td class="hide-narrow">{r[4]}</td>
-            <td class:list={{ bad: r[5] === 'Timed out' }}>{r[5]}</td>
+            <td class:list={{ bad: r[5] === 'Timed out' }}>{state[r[5]] ?? r[5]}</td>
           </tr>
         ))}
       </tbody>

@@ -1,10 +1,10 @@
 ---
 import DownloadButton from './DownloadButton.astro';
 import { SITE } from '../config';
+import { useI18n } from '../i18n';
 interface Props { text?: string }
-const { text = SITE.beta
-  ? `Free during the beta, with everything unlocked. No account, no card. ${SITE.minMacOS}.`
-  : `Free download with a 14-day Pro trial. No account, no card. ${SITE.minMacOS}.` } = Astro.props;
+const { t } = useI18n(Astro.url);
+const { text = SITE.beta ? t.cta.beta(t.site.minMacOS) : t.cta.paid(t.site.minMacOS) } = Astro.props;
 ---
 <section class="section">
   <div class="wrap cta">

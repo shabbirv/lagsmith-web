@@ -1,9 +1,11 @@
 ---
 import { SITE } from '../config';
+import { useI18n } from '../i18n';
 interface Props { label?: string; secondary?: boolean }
-const { label = 'Download for Mac', secondary = false } = Astro.props;
+const { t, l } = useI18n(Astro.url);
+const { label = t.downloadButton, secondary = false } = Astro.props;
 const cls = `btn ${secondary ? 'btn-secondary' : 'btn-primary'}`;
 ---
 {SITE.downloadUrl
   ? <a class={cls} href={SITE.downloadUrl} data-umami-event="Download" data-umami-event-page={Astro.url.pathname}>{label}</a>
-  : <a class={cls} href="/download">{label}</a>}
+  : <a class={cls} href={l('/download')}>{label}</a>}

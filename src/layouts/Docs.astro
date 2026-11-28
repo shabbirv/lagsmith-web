@@ -1,31 +1,34 @@
 ---
 import Base from './Base.astro';
 import Cta from '../components/Cta.astro';
+import { useI18n, stripLang } from '../i18n';
 interface Props { title: string; description: string; jsonLd?: object[] }
 const { title, description, jsonLd } = Astro.props;
+const { t, l } = useI18n(Astro.url);
+const d = t.docs;
 
-export const docsNav = [
-  { href: '/docs', label: 'Overview' },
-  { href: '/docs/getting-started', label: 'Getting started' },
-  { href: '/docs/conditions', label: 'Presets and custom conditions' },
-  { href: '/docs/failures', label: 'Failure modes' },
-  { href: '/docs/monitoring', label: 'Request monitoring' },
-  { href: '/docs/automation', label: 'Automation' },
-  { href: '/docs/mcp', label: 'MCP for AI agents' },
-  { href: '/docs/faq', label: 'FAQ' },
-  { href: '/docs/troubleshooting', label: 'Troubleshooting' },
+const nav = [
+  { href: l('/docs'), label: d.overview },
+  { href: l('/docs/getting-started'), label: d.gettingStarted },
+  { href: l('/docs/conditions'), label: d.conditions },
+  { href: l('/docs/failures'), label: d.failures },
+  { href: l('/docs/monitoring'), label: d.monitoring },
+  { href: l('/docs/automation'), label: d.automation },
+  { href: l('/docs/mcp'), label: d.mcp },
+  { href: l('/docs/faq'), label: d.faq },
+  { href: l('/docs/troubleshooting'), label: d.troubleshooting },
 ];
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '');
-const crumbs = [{ name: 'Docs', href: '/docs' }];
-if (path !== '/docs') crumbs.push({ name: title, href: path });
+const crumbs = [{ name: d.navLabel, href: l('/docs') }];
+if (stripLang(path) !== '/docs') crumbs.push({ name: title, href: path });
 ---
-<Base title={`${title} · Docs`} description={description} breadcrumbs={crumbs} jsonLd={jsonLd}>
+<Base title={`${title} · ${d.titleSuffix}`} description={description} breadcrumbs={crumbs} jsonLd={jsonLd}>
   <div class="wrap docs">
-    <nav class="docs-nav" aria-label="Docs">
+    <nav class="docs-nav" aria-label={d.navLabel}>
       <ul>
-        {docsNav.map((n) => <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>)}
+        {nav.map((n) => <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>)}
       </ul>
-      <p><a href="/network-link-conditioner-alternative">Lagsmith vs. Network Link Conditioner</a></p>
+      <p><a href={l('/network-link-conditioner-alternative')}>{d.vsNlc}</a></p>
     </nav>
     <article class="docs-body">
       <h1>{title}</h1>

@@ -9,88 +9,88 @@ const lang: Lang = 'de';
 const tr = ui(lang);
 
 const rows = [
-  ['Charles Proxy', 'HTTP proxy', 'Yes', 'Everything through the proxy', 'Long-time users: breakpoints, rewrite and map rules'],
-  ['Proxyman', 'HTTP proxy', 'Yes', 'Everything through the proxy', 'A native Mac app for iOS devices and the simulator'],
-  ['mitmproxy', 'HTTP proxy', 'Yes', 'Through scripts', 'Free, open source, scripting in Python, CI'],
-  ['HTTP Toolkit', 'HTTP proxy', 'Yes, set up for you', 'Not the focus', 'Free, open source, one-click interception'],
-  ['Fiddler Everywhere', 'HTTP proxy', 'Yes', 'Yes', 'Teams on Mac, Windows and Linux'],
-  ['Wireshark', 'Packet capture', 'Can’t decrypt without keys', 'No', 'Problems below HTTP: DNS, TCP, TLS'],
-  ['Lagsmith', 'Per-app network extension', 'No, for simulator apps', 'One app, or one simulator app', 'Slow, offline and failing networks; simulator requests without a certificate'],
+  ['Charles Proxy', 'HTTP-Proxy', 'Ja', 'Alles, was über den Proxy läuft', 'Langjährige Nutzer: Breakpoints, Rewrite- und Map-Regeln'],
+  ['Proxyman', 'HTTP-Proxy', 'Ja', 'Alles, was über den Proxy läuft', 'Eine native Mac-App für iOS-Geräte und den Simulator'],
+  ['mitmproxy', 'HTTP-Proxy', 'Ja', 'Über Skripte', 'Kostenlos, Open Source, Skripte in Python, CI'],
+  ['HTTP Toolkit', 'HTTP-Proxy', 'Ja, wird automatisch eingerichtet', 'Nicht der Schwerpunkt', 'Kostenlos, Open Source, Abfangen mit einem Klick'],
+  ['Fiddler Everywhere', 'HTTP-Proxy', 'Ja', 'Ja', 'Teams mit Mac, Windows und Linux'],
+  ['Wireshark', 'Paketmitschnitt', 'Ohne Schlüssel keine Entschlüsselung', 'Nein', 'Probleme unterhalb von HTTP: DNS, TCP, TLS'],
+  ['Lagsmith', 'Netzwerkerweiterung pro App', 'Nein, für Simulator-Apps', 'Eine App oder eine Simulator-App', 'Langsame, getrennte und fehlerhafte Netze; Simulator-Anfragen ohne Zertifikat'],
 ];
 
 const faq = [
-  { q: 'Is there a free alternative to Charles Proxy?', a: 'Yes. mitmproxy and HTTP Toolkit are open source. Proxyman and Lagsmith have free versions.' },
-  { q: 'What is the best Charles Proxy alternative for Mac?', a: 'For inspecting and rewriting requests, Proxyman is the closest native Mac replacement, and mitmproxy if you want free and scriptable. For testing slow, offline and failing networks for one app, Lagsmith.' },
-  { q: 'Do these work with the iOS Simulator?', a: 'The proxies do, once you install and trust their root certificate in each simulator. Lagsmith sees simulator requests without a certificate or proxy settings.' },
-  { q: 'Can Charles Proxy throttle just one app?', a: 'No. Charles throttles everything that goes through the proxy. Lagsmith throttles one app at a time, including one app in the iOS Simulator.' },
+  { q: 'Gibt es eine kostenlose Alternative zu Charles Proxy?', a: 'Ja. mitmproxy und HTTP Toolkit sind Open Source. Proxyman und Lagsmith gibt es in kostenlosen Versionen.' },
+  { q: 'Was ist die beste Alternative zu Charles Proxy für den Mac?', a: 'Zum Untersuchen und Umschreiben von Anfragen ist Proxyman der nächstliegende native Ersatz auf dem Mac, und mitmproxy, wenn es kostenlos und skriptfähig sein soll. Zum Testen langsamer, getrennter und fehlerhafter Netze für eine App: Lagsmith.' },
+  { q: 'Funktionieren diese Werkzeuge mit dem iOS-Simulator?', a: 'Die Proxys ja, sobald Sie ihr Root-Zertifikat in jedem Simulator installiert und ihm vertraut haben. Lagsmith sieht Simulator-Anfragen ohne Zertifikat oder Proxy-Einstellungen.' },
+  { q: 'Kann Charles Proxy nur eine App drosseln?', a: 'Nein. Charles drosselt alles, was über den Proxy läuft. Lagsmith drosselt jeweils eine App, auch eine einzelne App im iOS-Simulator.' },
 ];
 ---
 <Base
-  title="Charles Proxy alternatives for Mac and iOS developers"
-  description="An honest comparison of Charles Proxy alternatives for Mac: Proxyman, mitmproxy, HTTP Toolkit, Fiddler Everywhere, Wireshark and Lagsmith. What each is best at, and which to pick."
-  breadcrumbs={[{ name: 'Compare', href: '/de/network-link-conditioner-alternative' }, { name: 'Charles Proxy alternatives', href: '/de/charles-proxy-alternatives' }]}
+  title="Alternativen zu Charles Proxy für Mac- und iOS-Entwickler"
+  description="Ehrlicher Vergleich der Charles-Proxy-Alternativen für den Mac: Proxyman, mitmproxy, HTTP Toolkit, Fiddler Everywhere, Wireshark und Lagsmith."
+  breadcrumbs={[{ name: 'Vergleiche', href: '/de/network-link-conditioner-alternative' }, { name: 'Alternativen zu Charles Proxy', href: '/de/charles-proxy-alternatives' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Charles Proxy alternatives for Mac</h1>
-      <p class="lead">Charles has been the go-to debugging proxy for iOS and Mac developers for years, and it still works. People look for alternatives when they want a more native Mac app, something free and open source, or something that needs no proxy and no certificates at all. Here’s how the main options compare.</p>
+      <h1>Alternativen zu Charles Proxy für den Mac</h1>
+      <p class="lead">Charles ist seit Jahren der Standard-Debugging-Proxy für iOS- und Mac-Entwickler, und er funktioniert nach wie vor. Nach Alternativen sucht man, wenn man eine nativere Mac-App möchte, etwas Kostenloses und Quelloffenes oder etwas, das ganz ohne Proxy und Zertifikate auskommt. So schneiden die wichtigsten Optionen im Vergleich ab.</p>
     </div>
   </section>
   <section class="section" style="padding-top: 24px">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">Quick picks</h2>
+      <h2 style="margin-top: 0">Die Kurzempfehlung</h2>
       <ul>
-        <li><strong>Closest replacement, native on Mac:</strong> Proxyman</li>
-        <li><strong>Free, open source and scriptable:</strong> mitmproxy</li>
-        <li><strong>Free and open source, with a friendly interface:</strong> HTTP Toolkit</li>
-        <li><strong>One tool for Mac, Windows and Linux:</strong> Fiddler Everywhere</li>
-        <li><strong>Packets rather than HTTP:</strong> Wireshark</li>
-        <li><strong>Slow, offline and failing networks for one app:</strong> Lagsmith</li>
+        <li><strong>Nächstliegender Ersatz, nativ auf dem Mac:</strong> Proxyman</li>
+        <li><strong>Kostenlos, Open Source und skriptfähig:</strong> mitmproxy</li>
+        <li><strong>Kostenlos und Open Source, mit freundlicher Oberfläche:</strong> HTTP Toolkit</li>
+        <li><strong>Ein Werkzeug für Mac, Windows und Linux:</strong> Fiddler Everywhere</li>
+        <li><strong>Pakete statt HTTP:</strong> Wireshark</li>
+        <li><strong>Langsame, getrennte und fehlerhafte Netze für eine App:</strong> Lagsmith</li>
       </ul>
     </div>
     <div class="wrap">
       <div class="table-wrap">
         <table>
-          <thead><tr><th></th><th>How it sees traffic</th><th>Certificate for HTTPS</th><th>Throttling</th><th>Best for</th></tr></thead>
+          <thead><tr><th></th><th>Wie es den Datenverkehr sieht</th><th>Zertifikat für HTTPS</th><th>Drosselung</th><th>Am besten für</th></tr></thead>
           <tbody>{rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
         </table>
       </div>
     </div>
     <div class="wrap narrow">
       <h2>Proxyman</h2>
-      <p>A native macOS app with a fast, modern interface. It covers what most people used Charles for: inspecting requests, breakpoints, map local and map remote, scripting and throttling, with helpers that set up its certificate in the iOS Simulator and on devices. If you want “Charles, but it feels like a Mac app”, start here. See also <a href="/de/vs/proxyman">Lagsmith vs. Proxyman</a>.</p>
+      <p>Eine native macOS-App mit schneller, moderner Oberfläche. Sie deckt ab, wofür die meisten Charles genutzt haben: Anfragen untersuchen, Breakpoints, Map Local und Map Remote, Skripte und Drosselung, dazu Helfer, die ihr Zertifikat im iOS-Simulator und auf Geräten einrichten. Wenn Sie „Charles, aber wie eine echte Mac-App“ möchten, beginnen Sie hier. Siehe auch <a href="/de/vs/proxyman">Lagsmith vs. Proxyman</a>.</p>
 
       <h2>mitmproxy</h2>
-      <p>Free and open source, with a terminal interface (<code>mitmproxy</code>), a web interface (<code>mitmweb</code>) and a command line tool (<code>mitmdump</code>). Its strength is Python add-ons: you can rewrite, record and replay traffic in code, which suits automated tests and CI. Less polished if you mostly click around.</p>
+      <p>Kostenlos und Open Source, mit einer Terminal-Oberfläche (<code>mitmproxy</code>), einer Web-Oberfläche (<code>mitmweb</code>) und einem Kommandozeilenwerkzeug (<code>mitmdump</code>). Seine Stärke sind Python-Add-ons: Sie können Datenverkehr im Code umschreiben, aufzeichnen und wiedergeben, was gut zu automatisierten Tests und CI passt. Weniger ausgefeilt, wenn Sie hauptsächlich klicken.</p>
 
       <h2>HTTP Toolkit</h2>
-      <p>Open source, with a free version and a paid Pro version. It’s good at one-click interception: it can launch a browser, a terminal or an Android device already set up to go through it. Great for quick debugging, less focused on iOS.</p>
+      <p>Open Source, mit einer kostenlosen und einer kostenpflichtigen Pro-Version. Seine Stärke ist das Abfangen mit einem Klick: Es kann einen Browser, ein Terminal oder ein Android-Gerät starten, das bereits darüber läuft. Ideal für schnelles Debugging, weniger auf iOS ausgerichtet.</p>
 
       <h2>Fiddler Everywhere</h2>
-      <p>The cross-platform successor to the classic Windows Fiddler. A reasonable choice when a team is split across Mac and Windows and wants one tool. Paid, with a trial.</p>
+      <p>Der plattformübergreifende Nachfolger des klassischen Fiddler für Windows. Eine vernünftige Wahl, wenn ein Team teils auf dem Mac, teils unter Windows arbeitet und ein gemeinsames Werkzeug möchte. Kostenpflichtig, mit Testversion.</p>
 
       <h2>Wireshark</h2>
-      <p>Not a proxy: it captures packets. It’s the tool for problems below HTTP, like DNS, TCP resets and TLS handshakes. It can’t show HTTPS request bodies unless you give it the session keys.</p>
+      <p>Kein Proxy, sondern ein Paketmitschnitt-Werkzeug. Es ist das Mittel der Wahl für Probleme unterhalb von HTTP, etwa DNS, TCP-Resets und TLS-Handshakes. HTTPS-Bodys kann es nur zeigen, wenn Sie ihm die Sitzungsschlüssel geben.</p>
 
       <h2>Lagsmith</h2>
-      <p>Lagsmith isn’t a general debugging proxy. It answers a different question: how does my app behave on a bad network? It works per app, through a macOS network extension rather than a proxy:</p>
+      <p>Lagsmith ist kein allgemeiner Debugging-Proxy. Es beantwortet eine andere Frage: Wie verhält sich meine App in einem schlechten Netz? Es arbeitet pro App, über eine macOS-Netzwerkerweiterung statt über einen Proxy:</p>
       <ul>
-        <li>Slow down one Mac app or <a href="/de/throttle-ios-simulator">one iOS Simulator app</a> (3G, Edge, high latency, packet loss, or conditions that change over time) while the rest of your Mac stays at full speed.</li>
-        <li>Put one app in <a href="/de/simulate-airplane-mode-ios-simulator">Airplane Mode</a>, refuse its connections, time out its requests, or <a href="/de/mock-api-ios-simulator">fail or mock one endpoint</a>.</li>
-        <li>See every request a simulator app makes (headers, bodies, timing, a JSON tree) without installing a certificate or changing proxy settings, and export them as HAR to open in Charles or Proxyman.</li>
-        <li>Drive it all from UI tests, the command line, or an <a href="/de/ai-agents-network-testing">AI coding agent over MCP</a>.</li>
+        <li>Drosseln Sie eine Mac-App oder <a href="/de/throttle-ios-simulator">eine App im iOS-Simulator</a> (3G, Edge, hohe Latenz, Paketverlust oder Bedingungen, die sich mit der Zeit ändern), während der Rest Ihres Macs mit voller Geschwindigkeit läuft.</li>
+        <li>Versetzen Sie eine App in den <a href="/de/simulate-airplane-mode-ios-simulator">Flugmodus</a>, lehnen Sie ihre Verbindungen ab, lassen Sie ihre Anfragen in ein Timeout laufen oder <a href="/de/mock-api-ios-simulator">lassen Sie einen Endpunkt fehlschlagen oder mocken Sie ihn</a>.</li>
+        <li>Sehen Sie jede Anfrage einer Simulator-App (Header, Bodys, Timing, JSON-Baum), ohne ein Zertifikat zu installieren oder Proxy-Einstellungen zu ändern, und exportieren Sie sie als HAR, um sie in Charles oder Proxyman zu öffnen.</li>
+        <li>Steuern Sie alles aus UI-Tests, über die Kommandozeile oder mit einem <a href="/de/ai-agents-network-testing">KI-Coding-Agenten über MCP</a>.</li>
       </ul>
-      <p>Plenty of developers use both: Proxyman or Charles for deep request debugging, and Lagsmith for network conditions and failures.</p>
+      <p>Viele Entwickler nutzen beides: Proxyman oder Charles für tiefgehendes Debugging von Anfragen und Lagsmith für Netzwerkbedingungen und Fehler.</p>
       <div class="actions"><DownloadButton /></div>
 
-      <h2>Which should you pick?</h2>
+      <h2>Was sollten Sie wählen?</h2>
       <ul>
-        <li>You mostly <strong>inspect and rewrite requests</strong>: Proxyman, or mitmproxy if you want free and scriptable.</li>
-        <li>You need to <strong>test slow, offline and failing networks</strong> for one app without slowing down your Mac: Lagsmith.</li>
-        <li>You’re debugging <strong>below HTTP</strong>: Wireshark.</li>
+        <li>Sie <strong>untersuchen und ändern</strong> hauptsächlich <strong>Anfragen</strong>: Proxyman, oder mitmproxy, wenn es kostenlos und skriptfähig sein soll.</li>
+        <li>Sie müssen <strong>langsame, getrennte und fehlerhafte Netze</strong> für eine App <strong>testen</strong>, ohne Ihren Mac auszubremsen: Lagsmith.</li>
+        <li>Sie debuggen <strong>unterhalb von HTTP</strong>: Wireshark.</li>
       </ul>
-      <p>If throttling is the main thing you use Charles for, see <a href="/de/vs/charles-proxy">Lagsmith vs. Charles Proxy</a> side by side.</p>
+      <p>Wenn Sie Charles hauptsächlich zum Drosseln nutzen, finden Sie unter <a href="/de/vs/charles-proxy">Lagsmith vs. Charles Proxy</a> den direkten Vergleich.</p>
       <Faq items={faq} />
     </div>
   </section>

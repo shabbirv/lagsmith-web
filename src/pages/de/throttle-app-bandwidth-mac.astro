@@ -9,39 +9,39 @@ const lang: Lang = 'de';
 const tr = ui(lang);
 
 const faq = [
-  { q: 'Can macOS limit bandwidth for one app?', a: 'Not with built-in settings. Network Link Conditioner limits the whole Mac. Lagsmith limits bandwidth per app.' },
-  { q: 'Which apps can I throttle?', a: 'Any running Mac app, and apps in a booted iOS Simulator.' },
-  { q: 'Can I limit upload and download separately?', a: 'Yes. Set download and upload bandwidth, latency, jitter and packet loss separately, and save them as your own presets.' },
-  { q: 'Can I see what the app is connecting to?', a: 'Yes. For Mac apps Lagsmith shows connections, DNS lookups and TLS details.' },
+  { q: 'Kann macOS die Bandbreite für eine einzelne App begrenzen?', a: 'Nicht mit integrierten Einstellungen. Der Network Link Conditioner begrenzt den ganzen Mac. Lagsmith begrenzt die Bandbreite pro App.' },
+  { q: 'Welche Apps kann ich drosseln?', a: 'Jede laufende Mac-App sowie Apps in einem gestarteten iOS-Simulator.' },
+  { q: 'Kann ich Upload und Download getrennt begrenzen?', a: 'Ja. Legen Sie Download- und Upload-Bandbreite, Latenz, Jitter und Paketverlust getrennt fest und sichern Sie sie als eigene Voreinstellungen.' },
+  { q: 'Kann ich sehen, womit sich die App verbindet?', a: 'Ja. Für Mac-Apps zeigt Lagsmith Verbindungen, DNS-Abfragen und TLS-Details.' },
 ];
 ---
 <Base
-  title="Throttle bandwidth for one app on Mac"
-  description="Limit one app’s bandwidth on macOS. Set download and upload speed, latency and packet loss per app, while every other app on your Mac stays at full speed."
-  breadcrumbs={[{ name: 'Throttle one Mac app', href: '/de/throttle-app-bandwidth-mac' }]}
+  title="Bandbreite für eine einzelne App auf dem Mac begrenzen"
+  description="Bandbreite einer App unter macOS begrenzen: Download, Upload, Latenz und Paketverlust pro App, während alle anderen Apps mit voller Geschwindigkeit laufen."
+  breadcrumbs={[{ name: 'Eine Mac-App drosseln', href: '/de/throttle-app-bandwidth-mac' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Throttle bandwidth for one app on your Mac</h1>
-      <p class="lead">macOS can throttle the whole Mac with Network Link Conditioner, but not a single app. Lagsmith limits bandwidth for one app on your Mac, with separate download and upload speeds, latency, jitter and packet loss.</p>
+      <h1>Bandbreite für eine einzelne App auf Ihrem Mac begrenzen</h1>
+      <p class="lead">macOS kann mit dem Network Link Conditioner den ganzen Mac drosseln, aber keine einzelne App. Lagsmith begrenzt die Bandbreite für eine App auf Ihrem Mac, mit getrennten Download- und Upload-Geschwindigkeiten, Latenz, Jitter und Paketverlust.</p>
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
   <section class="section">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">Per-app network throttling on Mac</h2>
+      <h2 style="margin-top: 0">Netzwerkdrosselung pro App auf dem Mac</h2>
       <ol class="steps">
-        <li>Click the Lagsmith menu bar icon and pick a running app.</li>
-        <li>Choose a preset (Edge, 3G, DSL, LTE, WiFi, Very Bad Network) or set custom download and upload bandwidth, latency, jitter and packet loss.</li>
-        <li>Optionally limit the rule to some hosts, or to everything except one.</li>
+        <li>Klicken Sie auf das Lagsmith-Symbol in der Menüleiste und wählen Sie eine laufende App.</li>
+        <li>Wählen Sie eine Voreinstellung (Edge, 3G, DSL, LTE, WiFi, Very Bad Network) oder legen Sie eigene Werte für Download- und Upload-Bandbreite, Latenz, Jitter und Paketverlust fest.</li>
+        <li>Beschränken Sie die Regel bei Bedarf auf bestimmte Hosts oder auf alle außer einem.</li>
       </ol>
-      <p>Only that app is affected. Save your settings as a custom preset to reuse them.</p>
-      <h2>See what the app does on the network</h2>
-      <p>For Mac apps, Lagsmith shows connections, DNS lookups and TLS details, so you can see what slowed down and what failed. Everything stays on your Mac.</p>
-      <p>Testing a website? See <a href="/de/throttle-chrome-mac">how to throttle Chrome</a>, with DevTools or for the whole browser.</p>
-      <h2>Break it, too</h2>
-      <p>Put the app in Airplane Mode, refuse connections, time out requests or drop connections after a few seconds. <a href="/de/docs/failures">Failure modes</a>.</p>
+      <p>Nur diese App ist betroffen. Sichern Sie Ihre Einstellungen als eigene Voreinstellung, um sie wiederzuverwenden.</p>
+      <h2>Sehen, was die App im Netzwerk tut</h2>
+      <p>Für Mac-Apps zeigt Lagsmith Verbindungen, DNS-Abfragen und TLS-Details, sodass Sie sehen, was langsam wurde und was fehlgeschlagen ist. Alles bleibt auf Ihrem Mac.</p>
+      <p>Sie testen eine Website? So <a href="/de/throttle-chrome-mac">drosseln Sie Chrome</a>, mit den DevTools oder für den ganzen Browser.</p>
+      <h2>Auch gezielt stören</h2>
+      <p>Versetzen Sie die App in den Flugmodus, lehnen Sie Verbindungen ab, lassen Sie Anfragen in ein Timeout laufen oder trennen Sie Verbindungen nach einigen Sekunden. <a href="/de/docs/failures">Fehlermodi</a>.</p>
       <Faq items={faq} />
     </div>
   </section>

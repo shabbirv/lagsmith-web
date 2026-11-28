@@ -6,29 +6,29 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'de';
 const tr = ui(lang);
 const steps = [
-  { name: 'Download and install', text: 'Download Lagsmith, move it to Applications and open it. Its icon appears in the menu bar.' },
-  { name: 'Allow the network extension', text: 'macOS asks you to allow Lagsmith’s network extension. Open System Settings when prompted and allow it. You only do this once.' },
-  { name: 'Pick an app', text: 'Click the menu bar icon and pick a running Mac app or an app in a booted iOS Simulator.' },
-  { name: 'Choose conditions', text: 'Choose a preset such as 3G, or a failure mode such as Airplane Mode. Only that app is affected.' },
+  { name: 'Herunterladen und installieren', text: 'Laden Sie Lagsmith herunter, bewegen Sie es in den Ordner „Programme“ und öffnen Sie es. Sein Symbol erscheint in der Menüleiste.' },
+  { name: 'Netzwerkerweiterung erlauben', text: 'macOS bittet Sie, die Netzwerkerweiterung von Lagsmith zu erlauben. Öffnen Sie bei der Aufforderung die Systemeinstellungen und erlauben Sie sie. Das ist nur einmal nötig.' },
+  { name: 'App auswählen', text: 'Klicken Sie auf das Symbol in der Menüleiste und wählen Sie eine laufende Mac-App oder eine App in einem gestarteten iOS-Simulator.' },
+  { name: 'Bedingungen wählen', text: 'Wählen Sie eine Voreinstellung wie 3G oder einen Fehlermodus wie den Flugmodus. Nur diese App ist betroffen.' },
 ];
 ---
-<Docs title="Getting started" description="Install Lagsmith, allow its network extension in System Settings, and slow down your first app." jsonLd={[howToSchema('Get started with Lagsmith', 'Install Lagsmith and slow down one app.', steps)]}>
-  <p>Lagsmith needs {tr.site.minMacOS}, on Apple silicon or Intel.</p>
+<Docs title="Erste Schritte" description="Lagsmith installieren, seine Netzwerkerweiterung in den Systemeinstellungen erlauben und die erste App drosseln." jsonLd={[howToSchema('Erste Schritte mit Lagsmith', 'Lagsmith installieren und eine App drosseln.', steps)]}>
+  <p>Lagsmith benötigt {tr.site.minMacOS}, auf Apple Silicon oder Intel.</p>
   <ol class="steps">{steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}</ol>
-  <h2>About the network extension</h2>
-  <p>To control one app’s network without touching the rest of the Mac, Lagsmith installs a network extension. This is the standard way macOS lets apps work with network traffic, and macOS always asks you to approve it. Lagsmith can’t throttle anything until it is allowed.</p>
-  <p>If you missed the prompt, see <a href="/de/docs/troubleshooting">troubleshooting</a>.</p>
+  <h2>Zur Netzwerkerweiterung</h2>
+  <p>Um das Netzwerk einer App zu steuern, ohne den Rest des Macs anzutasten, installiert Lagsmith eine Netzwerkerweiterung. Das ist der übliche Weg, auf dem macOS Apps die Arbeit mit Netzwerkverkehr erlaubt, und macOS bittet Sie immer um Ihre Zustimmung. Bevor sie erlaubt ist, kann Lagsmith nichts drosseln.</p>
+  <p>Wenn Sie die Aufforderung verpasst haben, lesen Sie die <a href="/de/docs/troubleshooting">Fehlerbehebung</a>.</p>
   {SITE.beta ? <>
-  <h2>The beta</h2>
-  <p>Lagsmith is free during the beta, with everything unlocked. {tr.site.betaPromise} <a href="/de/pricing">About the beta</a>.</p>
+  <h2>Die Beta</h2>
+  <p>Lagsmith ist während der Beta kostenlos, mit allen Funktionen. {tr.site.betaPromise} <a href="/de/pricing">Mehr zur Beta</a>.</p>
   </> : <>
-  <h2>Your trial</h2>
-  <p>Every install starts with a 14-day Pro trial with everything unlocked. After that, the free version keeps working. <a href="/de/pricing">Pricing</a>.</p>
+  <h2>Ihre Testversion</h2>
+  <p>Jede Installation beginnt mit einer 14-tägigen Pro-Testversion mit allen Funktionen. Danach funktioniert die kostenlose Version weiter. <a href="/de/pricing">Preise</a>.</p>
   </>}
-  <h2>Next</h2>
+  <h2>Weiter</h2>
   <ul>
-    <li><a href="/de/docs/conditions">Presets and custom conditions</a></li>
-    <li><a href="/de/docs/failures">Failure modes</a></li>
-    <li><a href="/de/docs/monitoring">Request monitoring</a></li>
+    <li><a href="/de/docs/conditions">Voreinstellungen und eigene Bedingungen</a></li>
+    <li><a href="/de/docs/failures">Fehlermodi</a></li>
+    <li><a href="/de/docs/monitoring">Anfragenüberwachung</a></li>
   </ul>
 </Docs>

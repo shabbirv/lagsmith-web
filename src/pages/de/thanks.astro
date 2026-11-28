@@ -10,41 +10,41 @@ import { ui, type Lang } from '../../i18n';
 const lang: Lang = 'de';
 const tr = ui(lang);
 ---
-<Base title="Thank you for buying Lagsmith Pro" description="Your Lagsmith Pro licence key." noindex>
+<Base title="Vielen Dank für Ihren Kauf von Lagsmith Pro" description="Ihr Lizenzschlüssel für Lagsmith Pro." noindex>
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Thank you for buying Lagsmith Pro</h1>
+      <h1>Vielen Dank für Ihren Kauf von Lagsmith Pro</h1>
 
       <div id="waiting" hidden>
-        <p class="lead">Getting your licence key…</p>
+        <p class="lead">Ihr Lizenzschlüssel wird abgerufen…</p>
       </div>
 
       <div id="has-key" hidden>
-        <p class="lead" id="licence-for">Your licence key is below. We’ve also emailed it to you.</p>
+        <p class="lead" id="licence-for">Ihr Lizenzschlüssel steht unten. Wir haben ihn Ihnen auch per E-Mail gesendet.</p>
 
-        <h2>1. Get Lagsmith</h2>
-        <p>Already installed? Skip to step 2.</p>
+        <h2>1. Lagsmith laden</h2>
+        <p>Bereits installiert? Weiter mit Schritt 2.</p>
         <div class="actions"><DownloadButton secondary /></div>
 
-        <h2>2. Activate</h2>
-        <div class="actions"><a class="btn btn-primary" id="activate" href="#" data-umami-event="Activate click">Activate Lagsmith</a></div>
-        <p class="muted">This opens Lagsmith with your key filled in. Click Activate in Lagsmith to unlock Pro.</p>
+        <h2>2. Aktivieren</h2>
+        <div class="actions"><a class="btn btn-primary" id="activate" href="#" data-umami-event="Activate click">Lagsmith aktivieren</a></div>
+        <p class="muted">Damit öffnet sich Lagsmith mit bereits eingetragenem Schlüssel. Klicken Sie in Lagsmith auf <strong>Aktivieren</strong>, um Pro freizuschalten.</p>
 
-        <h3>Or activate by hand</h3>
+        <h3>Oder von Hand aktivieren</h3>
         <div class="keybox">
           <code id="key"></code>
-          <button class="btn btn-secondary" id="copy" type="button">Copy</button>
+          <button class="btn btn-secondary" id="copy" type="button">Kopieren</button>
         </div>
         <ol>
-          <li>Open Lagsmith.</li>
-          <li>Click the menu bar icon › <strong>Lagsmith Pro…</strong> › <strong>Enter Licence Key…</strong></li>
-          <li>Paste the key (Lagsmith fills it in from the clipboard if you copied it) and click <strong>Activate</strong>.</li>
+          <li>Öffnen Sie Lagsmith.</li>
+          <li>Klicken Sie auf das Symbol in der Menüleiste › <strong>Lagsmith Pro…</strong> › <strong>Lizenzschlüssel eingeben…</strong></li>
+          <li>Setzen Sie den Schlüssel ein (Lagsmith übernimmt ihn aus der Zwischenablage, wenn Sie ihn kopiert haben) und klicken Sie auf <strong>Aktivieren</strong>.</li>
         </ol>
       </div>
 
       <div id="no-key">
-        <p class="lead" id="no-key-text">Your licence key is on its way to your email. If it doesn’t arrive in a few minutes, check your spam folder or <a href="/de/lost-key">get it again</a>.</p>
-        <p>Need help? <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
+        <p class="lead" id="no-key-text">Ihr Lizenzschlüssel ist per E-Mail unterwegs zu Ihnen. Falls er nicht innerhalb weniger Minuten ankommt, sehen Sie in Ihrem Spam-Ordner nach oder <a href="/de/lost-key">fordern Sie ihn erneut an</a>.</p>
+        <p>Brauchen Sie Hilfe? <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
       </div>
     </div>
   </section>
@@ -63,13 +63,13 @@ const tr = ui(lang);
           email = JSON.parse(atob(b64)).email;
         } catch {}
       }
-      if (email) $('licence-for').textContent = `Your licence for ${email} is below. We’ve also emailed it to you.`;
+      if (email) $('licence-for').textContent = `Ihre Lizenz für ${email} steht unten. Wir haben sie Ihnen auch per E-Mail gesendet.`;
       const copy = $('copy');
       copy.addEventListener('click', async () => {
         await navigator.clipboard.writeText(key);
         (window as any).umami?.track('Copy licence key');
-        copy.textContent = 'Copied';
-        setTimeout(() => (copy.textContent = 'Copy'), 2000);
+        copy.textContent = 'Kopiert';
+        setTimeout(() => (copy.textContent = 'Kopieren'), 2000);
       });
     }
 
@@ -88,7 +88,7 @@ const tr = ui(lang);
           if (body.status === 'refunded') {
             $('waiting').hidden = true;
             $('no-key').hidden = false;
-            $('no-key-text').textContent = 'This purchase has been refunded, so its licence is no longer active.';
+            $('no-key-text').textContent = 'Dieser Kauf wurde erstattet, daher ist die zugehörige Lizenz nicht mehr aktiv.';
             return;
           }
           if (res.status === 404 || res.status === 400) break;

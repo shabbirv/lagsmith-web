@@ -10,41 +10,41 @@ import { ui, type Lang } from '../../i18n';
 const lang: Lang = 'ru';
 const tr = ui(lang);
 ---
-<Base title="Thank you for buying Lagsmith Pro" description="Your Lagsmith Pro licence key." noindex>
+<Base title="Спасибо за покупку Lagsmith Pro" description="Ваш лицензионный ключ Lagsmith Pro." noindex>
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Thank you for buying Lagsmith Pro</h1>
+      <h1>Спасибо за покупку Lagsmith Pro</h1>
 
       <div id="waiting" hidden>
-        <p class="lead">Getting your licence key…</p>
+        <p class="lead">Получаем ваш лицензионный ключ…</p>
       </div>
 
       <div id="has-key" hidden>
-        <p class="lead" id="licence-for">Your licence key is below. We’ve also emailed it to you.</p>
+        <p class="lead" id="licence-for">Ваш лицензионный ключ указан ниже. Мы также отправили его вам по электронной почте.</p>
 
-        <h2>1. Get Lagsmith</h2>
-        <p>Already installed? Skip to step 2.</p>
+        <h2>1. Установите Lagsmith</h2>
+        <p>Уже установлен? Переходите к шагу 2.</p>
         <div class="actions"><DownloadButton secondary /></div>
 
-        <h2>2. Activate</h2>
-        <div class="actions"><a class="btn btn-primary" id="activate" href="#" data-umami-event="Activate click">Activate Lagsmith</a></div>
-        <p class="muted">This opens Lagsmith with your key filled in. Click Activate in Lagsmith to unlock Pro.</p>
+        <h2>2. Активируйте</h2>
+        <div class="actions"><a class="btn btn-primary" id="activate" href="#" data-umami-event="Activate click">Активировать Lagsmith</a></div>
+        <p class="muted">Откроется Lagsmith с уже введенным ключом. Нажмите «Активировать» в Lagsmith, чтобы разблокировать Pro.</p>
 
-        <h3>Or activate by hand</h3>
+        <h3>Или активируйте вручную</h3>
         <div class="keybox">
           <code id="key"></code>
-          <button class="btn btn-secondary" id="copy" type="button">Copy</button>
+          <button class="btn btn-secondary" id="copy" type="button">Копировать</button>
         </div>
         <ol>
-          <li>Open Lagsmith.</li>
-          <li>Click the menu bar icon › <strong>Lagsmith Pro…</strong> › <strong>Enter Licence Key…</strong></li>
-          <li>Paste the key (Lagsmith fills it in from the clipboard if you copied it) and click <strong>Activate</strong>.</li>
+          <li>Откройте Lagsmith.</li>
+          <li>Нажмите значок в строке меню › <strong>Lagsmith Pro…</strong> › <strong>Ввести лицензионный ключ…</strong></li>
+          <li>Вставьте ключ (если вы его скопировали, Lagsmith подставит его из буфера обмена) и нажмите <strong>Активировать</strong>.</li>
         </ol>
       </div>
 
       <div id="no-key">
-        <p class="lead" id="no-key-text">Your licence key is on its way to your email. If it doesn’t arrive in a few minutes, check your spam folder or <a href="/ru/lost-key">get it again</a>.</p>
-        <p>Need help? <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
+        <p class="lead" id="no-key-text">Лицензионный ключ уже отправлен на вашу электронную почту. Если письмо не придет в течение нескольких минут, проверьте папку «Спам» или <a href="/ru/lost-key">получите ключ повторно</a>.</p>
+        <p>Нужна помощь? <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
       </div>
     </div>
   </section>
@@ -63,13 +63,13 @@ const tr = ui(lang);
           email = JSON.parse(atob(b64)).email;
         } catch {}
       }
-      if (email) $('licence-for').textContent = `Your licence for ${email} is below. We’ve also emailed it to you.`;
+      if (email) $('licence-for').textContent = `Ваша лицензия для ${email} указана ниже. Мы также отправили ее вам по электронной почте.`;
       const copy = $('copy');
       copy.addEventListener('click', async () => {
         await navigator.clipboard.writeText(key);
         (window as any).umami?.track('Copy licence key');
-        copy.textContent = 'Copied';
-        setTimeout(() => (copy.textContent = 'Copy'), 2000);
+        copy.textContent = 'Скопировано';
+        setTimeout(() => (copy.textContent = 'Копировать'), 2000);
       });
     }
 
@@ -88,7 +88,7 @@ const tr = ui(lang);
           if (body.status === 'refunded') {
             $('waiting').hidden = true;
             $('no-key').hidden = false;
-            $('no-key-text').textContent = 'This purchase has been refunded, so its licence is no longer active.';
+            $('no-key-text').textContent = 'Средства за эту покупку возвращены, поэтому ее лицензия больше не действует.';
             return;
           }
           if (res.status === 404 || res.status === 400) break;

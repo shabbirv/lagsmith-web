@@ -4,18 +4,18 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'ru';
 const tr = ui(lang);
 ---
-<Docs title="Presets and custom conditions" description="Lagsmith’s network presets (Edge, 3G, DSL, LTE, WiFi, Very Bad Network, 100% Loss), custom bandwidth, latency, jitter and packet loss, profiles and host rules.">
-  <h2>Presets</h2>
-  <p>Lagsmith includes the same presets as Apple’s Network Link Conditioner, by the same names:</p>
+<Docs title="Пресеты и собственные условия" description="Сетевые пресеты Lagsmith (Edge, 3G, DSL, LTE, WiFi, Very Bad Network, 100% Loss), собственные пропускная способность, задержка, джиттер и потеря пакетов, профили и правила для хостов.">
+  <h2>Пресеты</h2>
+  <p>В Lagsmith есть те же пресеты, что и в Network Link Conditioner от Apple, с теми же названиями:</p>
   <ul>
-    <li>Edge</li><li>3G (780 kbps down, 200 ms latency)</li><li>DSL</li><li>LTE</li><li>WiFi</li><li>Very Bad Network</li><li>100% Loss</li>
-    <li>No Throttling: watch the app without changing its network</li>
+    <li>Edge</li><li>3G (780 kbps на загрузку, задержка 200 ms)</li><li>DSL</li><li>LTE</li><li>WiFi</li><li>Very Bad Network</li><li>100% Loss</li>
+    <li>No Throttling: отслеживать приложение, не меняя его сеть</li>
   </ul>
-  <p>Each app has its own setting. In the iOS Simulator, you can even set the same app differently on different simulator devices.</p>
-  <h2>Custom conditions</h2>
-  <p>Set download and upload bandwidth, latency, jitter and packet loss, and save them as your own presets.</p>
-  <h2>Profiles</h2>
-  <p>Profiles change conditions over time instead of holding one fixed speed, so you can test a connection that gets worse and recovers.</p>
-  <h2>Host rules</h2>
-  <p>Limit a rule to some hosts, such as only <code>api.example.com</code>, or everything except a CDN.</p>
+  <p>У каждого приложения своя настройка. В Симуляторе iOS одно и то же приложение можно даже по-разному настроить на разных устройствах симулятора.</p>
+  <h2>Собственные условия</h2>
+  <p>Задайте пропускную способность загрузки и отдачи, задержку, джиттер и потерю пакетов и сохраните их как собственные пресеты.</p>
+  <h2>Профили</h2>
+  <p>Профили меняют условия со временем, а не держат одну фиксированную скорость, так что можно протестировать соединение, которое ухудшается и восстанавливается.</p>
+  <h2>Правила для хостов</h2>
+  <p>Ограничьте правило некоторыми хостами, например только <code>api.example.com</code>, или примените его ко всему, кроме CDN.</p>
 </Docs>

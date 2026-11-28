@@ -10,23 +10,23 @@ const lang: Lang = 'ru';
 const tr = ui(lang);
 
 const faq = [
-  { q: 'Can I throttle the iOS Simulator without slowing down my Mac?', a: 'Yes. Lagsmith throttles only the simulator app you pick. Your browser, Xcode and everything else on the Mac stay at full speed.' },
-  { q: 'Can I throttle one simulator device but not another?', a: 'Yes. Lagsmith can apply conditions per simulator device, so the same app can run on 3G on one device and at full speed on another.' },
-  { q: 'Which presets are available?', a: 'Edge, 3G, DSL, LTE, WiFi, Very Bad Network, 100% Loss and No Throttling, plus custom bandwidth, latency, jitter and packet loss.' },
-  { q: 'Does throttling the simulator need a proxy or certificate?', a: 'No. Lagsmith works without proxy settings or certificates.' },
+  { q: 'Можно ли замедлить Симулятор iOS, не замедляя Mac?', a: 'Да. Lagsmith замедляет только выбранное вами приложение симулятора. Браузер, Xcode и всё остальное на Mac работают на полной скорости.' },
+  { q: 'Можно ли замедлить одно устройство симулятора, но не другое?', a: 'Да. Lagsmith может применять условия к каждому устройству симулятора отдельно, так что одно и то же приложение может работать на 3G на одном устройстве и на полной скорости на другом.' },
+  { q: 'Какие пресеты доступны?', a: 'Edge, 3G, DSL, LTE, WiFi, Very Bad Network, 100% Loss и No Throttling, а также собственные значения пропускной способности, задержки, джиттера и потери пакетов.' },
+  { q: 'Нужны ли для замедления симулятора прокси или сертификат?', a: 'Нет. Lagsmith работает без настроек прокси и сертификатов.' },
 ];
 ---
 <Base
-  title="Throttle the iOS Simulator per app"
-  description="Throttle the iOS Simulator one app at a time. Simulate 3G, Edge, high latency and packet loss for a single simulator app while the rest of your Mac stays fast."
-  breadcrumbs={[{ name: 'Throttle the iOS Simulator', href: '/ru/throttle-ios-simulator' }]}
+  title="Замедление сети в Симуляторе iOS для отдельного приложения"
+  description="Замедляйте Симулятор iOS по одному приложению. Имитируйте 3G, Edge, высокую задержку и потерю пакетов для одного приложения симулятора, пока остальной Mac работает быстро."
+  breadcrumbs={[{ name: 'Замедление Симулятора iOS', href: '/ru/throttle-ios-simulator' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap">
       <div>
-        <h1>Throttle the iOS Simulator, one app at a time</h1>
-        <p class="lead">The iOS Simulator uses your Mac’s network, so the usual way to throttle the iOS Simulator slows down the whole Mac. Lagsmith throttles one simulator app, or one app on one simulator device, and leaves everything else alone.</p>
+        <h1>Замедляйте Симулятор iOS по одному приложению</h1>
+        <p class="lead">Симулятор iOS использует сеть вашего Mac, поэтому обычный способ замедлить Симулятор iOS замедляет весь Mac. Lagsmith замедляет одно приложение симулятора или одно приложение на одном устройстве симулятора и не трогает всё остальное.</p>
         <div class="actions"><DownloadButton /></div>
       </div>
       <div class="mock-wide"><AppMock variant="simulator" /></div>
@@ -34,23 +34,23 @@ const faq = [
   </section>
   <section class="section">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">How to simulate a slow network in the iOS Simulator</h2>
+      <h2 style="margin-top: 0">Как имитировать медленную сеть в Симуляторе iOS</h2>
       <ol class="steps">
-        <li>Boot a simulator and run your app from Xcode.</li>
-        <li>Click the Lagsmith menu bar icon and pick your app under the simulator device.</li>
-        <li>Choose a preset such as 3G (780 kbps down, 200 ms latency) or Edge, or set your own bandwidth, latency, jitter and packet loss.</li>
+        <li>Запустите симулятор и приложение из Xcode.</li>
+        <li>Нажмите значок Lagsmith в строке меню и выберите свое приложение под нужным устройством симулятора.</li>
+        <li>Выберите пресет, например 3G (780 kbps на загрузку, задержка 200 ms) или Edge, либо задайте собственные пропускную способность, задержку, джиттер и потерю пакетов.</li>
       </ol>
-      <p>Only that app slows down. Other simulator apps, other simulator devices and every Mac app keep their full connection.</p>
+      <p>Замедлится только это приложение. Другие приложения симулятора, другие устройства симулятора и все приложения для Mac сохраняют полную скорость соединения.</p>
 
-      <h2>More than a fixed speed</h2>
+      <h2>Больше, чем фиксированная скорость</h2>
       <ul>
-        <li><strong>Profiles</strong> that change conditions over time, like a train going through a tunnel.</li>
-        <li><strong>Host rules</strong> to slow down only <code>api.example.com</code>, or everything except your CDN.</li>
-        <li><strong>Failures</strong>: <a href="/ru/simulate-airplane-mode-ios-simulator">Airplane Mode</a>, refused connections, time-outs and dropped connections.</li>
-        <li><strong>Request monitoring</strong> to see which requests were slow and why.</li>
-        <li><strong>UI tests</strong>: set the network from an XCTest before launching the app. <a href="/ru/docs/automation">Automation docs</a>.</li>
+        <li><strong>Профили</strong>, которые меняют условия со временем, как в поезде, въезжающем в тоннель.</li>
+        <li><strong>Правила для хостов</strong>, чтобы замедлять только <code>api.example.com</code> или всё, кроме вашего CDN.</li>
+        <li><strong>Сбои</strong>: <a href="/ru/simulate-airplane-mode-ios-simulator">авиарежим</a>, отклоненные соединения, тайм-ауты и обрывы соединений.</li>
+        <li><strong>Мониторинг запросов</strong>, чтобы видеть, какие запросы были медленными и почему.</li>
+        <li><strong>UI-тесты</strong>: задавайте сеть из XCTest перед запуском приложения. <a href="/ru/docs/automation">Документация по автоматизации</a>.</li>
       </ul>
-      <p>Coming from Apple’s tool? See <a href="/ru/network-link-conditioner-alternative">Lagsmith as a Network Link Conditioner alternative</a>.</p>
+      <p>Переходите с инструмента Apple? Смотрите <a href="/ru/network-link-conditioner-alternative">Lagsmith как альтернативу Network Link Conditioner</a>.</p>
       <Faq items={faq} />
     </div>
   </section>

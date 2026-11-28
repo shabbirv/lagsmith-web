@@ -6,29 +6,29 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'ru';
 const tr = ui(lang);
 const steps = [
-  { name: 'Download and install', text: 'Download Lagsmith, move it to Applications and open it. Its icon appears in the menu bar.' },
-  { name: 'Allow the network extension', text: 'macOS asks you to allow Lagsmith’s network extension. Open System Settings when prompted and allow it. You only do this once.' },
-  { name: 'Pick an app', text: 'Click the menu bar icon and pick a running Mac app or an app in a booted iOS Simulator.' },
-  { name: 'Choose conditions', text: 'Choose a preset such as 3G, or a failure mode such as Airplane Mode. Only that app is affected.' },
+  { name: 'Скачайте и установите', text: 'Скачайте Lagsmith, переместите его в папку «Программы» и откройте. В строке меню появится его значок.' },
+  { name: 'Разрешите сетевое расширение', text: 'macOS попросит разрешить сетевое расширение Lagsmith. При появлении запроса откройте Системные настройки и разрешите его. Это нужно сделать только один раз.' },
+  { name: 'Выберите приложение', text: 'Нажмите значок в строке меню и выберите запущенное приложение для Mac или приложение в запущенном Симуляторе iOS.' },
+  { name: 'Выберите условия', text: 'Выберите пресет, например 3G, или режим сбоя, например авиарежим. Затрагивается только это приложение.' },
 ];
 ---
-<Docs title="Getting started" description="Install Lagsmith, allow its network extension in System Settings, and slow down your first app." jsonLd={[howToSchema('Get started with Lagsmith', 'Install Lagsmith and slow down one app.', steps)]}>
-  <p>Lagsmith needs {tr.site.minMacOS}, on Apple silicon or Intel.</p>
+<Docs title="Начало работы" description="Установите Lagsmith, разрешите его сетевое расширение в Системных настройках и замедлите первое приложение." jsonLd={[howToSchema('Начало работы с Lagsmith', 'Установите Lagsmith и замедлите одно приложение.', steps)]}>
+  <p>Для Lagsmith требуется {tr.site.minMacOS}, на Apple silicon или Intel.</p>
   <ol class="steps">{steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}</ol>
-  <h2>About the network extension</h2>
-  <p>To control one app’s network without touching the rest of the Mac, Lagsmith installs a network extension. This is the standard way macOS lets apps work with network traffic, and macOS always asks you to approve it. Lagsmith can’t throttle anything until it is allowed.</p>
-  <p>If you missed the prompt, see <a href="/ru/docs/troubleshooting">troubleshooting</a>.</p>
+  <h2>О сетевом расширении</h2>
+  <p>Чтобы управлять сетью одного приложения, не затрагивая остальной Mac, Lagsmith устанавливает сетевое расширение. Это стандартный способ, которым macOS позволяет приложениям работать с сетевым трафиком, и macOS всегда просит его одобрить. Пока расширение не разрешено, Lagsmith ничего не может замедлить.</p>
+  <p>Если вы пропустили запрос, см. раздел <a href="/ru/docs/troubleshooting">решения проблем</a>.</p>
   {SITE.beta ? <>
-  <h2>The beta</h2>
-  <p>Lagsmith is free during the beta, with everything unlocked. {tr.site.betaPromise} <a href="/ru/pricing">About the beta</a>.</p>
+  <h2>Бета-версия</h2>
+  <p>Lagsmith бесплатен во время бета-тестирования, все функции разблокированы. {tr.site.betaPromise} <a href="/ru/pricing">О бета-версии</a>.</p>
   </> : <>
-  <h2>Your trial</h2>
-  <p>Every install starts with a 14-day Pro trial with everything unlocked. After that, the free version keeps working. <a href="/ru/pricing">Pricing</a>.</p>
+  <h2>Пробный период</h2>
+  <p>Каждая установка начинается с 14-дневной пробной версии Pro со всеми функциями. После этого продолжает работать бесплатная версия. <a href="/ru/pricing">Цены</a>.</p>
   </>}
-  <h2>Next</h2>
+  <h2>Дальше</h2>
   <ul>
-    <li><a href="/ru/docs/conditions">Presets and custom conditions</a></li>
-    <li><a href="/ru/docs/failures">Failure modes</a></li>
-    <li><a href="/ru/docs/monitoring">Request monitoring</a></li>
+    <li><a href="/ru/docs/conditions">Пресеты и собственные условия</a></li>
+    <li><a href="/ru/docs/failures">Режимы сбоев</a></li>
+    <li><a href="/ru/docs/monitoring">Мониторинг запросов</a></li>
   </ul>
 </Docs>

@@ -2,6 +2,7 @@ import type { UI } from './en';
 
 const ja: UI = {
   languageMenuLabel: '言語',
+  markdownVersion: 'Markdown版',
   languageBanner: { text: 'このページは日本語でもご覧いただけます。', link: '日本語で読む', dismiss: '閉じる' },
 
   site: {

@@ -2,6 +2,7 @@ import type { UI } from './en';
 
 const ko: UI = {
   languageMenuLabel: '언어',
+  markdownVersion: 'Markdown 버전',
   languageBanner: { text: '이 페이지는 한국어로도 제공됩니다.', link: '한국어로 읽기', dismiss: '닫기' },
 
   site: {

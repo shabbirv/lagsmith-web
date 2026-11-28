@@ -13,67 +13,67 @@ const json = JSON.stringify({ mcpServers: { lagsmith: { command: bin } } }, null
 const toml = `[mcp_servers.lagsmith]\ncommand = "${bin}"`;
 
 const tools = [
-  ['list_targets', 'Running simulators and their apps, running Mac apps, presets and current rules', 'none'],
-  ['status', 'Every rule, what it’s doing, and whether the proxy is running', 'none'],
-  ['set_network', 'Slow down or break one app’s network', 'app, simulator; preset, or down/up (kbps), latency/jitter (ms), loss (%); failure (airplane, refuse, timeout, drop, outages); hosts, hosts_mode'],
-  ['reset_network', 'Back to full speed; the app stays watched', 'app, simulator'],
-  ['stop_watching', 'Turn the app’s rule off entirely', 'app, simulator'],
-  ['relaunch_app', 'Relaunch a simulator app with request monitoring', 'app, simulator'],
-  ['get_requests', 'The app’s recent HTTP requests, newest first', 'app, simulator, limit, filter (e.g. is:failed, status:5xx), include_bodies'],
-  ['fail_endpoint', 'Make one endpoint fail while the rest works', 'app, simulator, pattern, kind (offline, timeout, status, delay), value'],
-  ['mock_endpoint', 'Answer one endpoint with a made-up response', 'app, simulator, pattern, status, body, content_type, delay'],
-  ['clear_endpoints', 'Remove endpoint failures and mocks', 'app, simulator, pattern'],
+  ['list_targets', '正在运行的模拟器及其 App、正在运行的 Mac App、预设和当前规则', '无'],
+  ['status', '所有规则、它们正在做什么，以及代理是否在运行', '无'],
+  ['set_network', '为单个 App 的网络限速或制造故障', 'app、simulator；preset，或 down/up（kbps）、latency/jitter（ms）、loss（%）；failure（airplane、refuse、timeout、drop、outages）；hosts、hosts_mode'],
+  ['reset_network', '恢复全速；App 仍处于监视状态', 'app、simulator'],
+  ['stop_watching', '完全关闭该 App 的规则', 'app、simulator'],
+  ['relaunch_app', '在启用请求监控的情况下重新启动模拟器 App', 'app、simulator'],
+  ['get_requests', 'App 最近的 HTTP 请求，最新的在前', 'app、simulator、limit、filter（例如 is:failed、status:5xx）、include_bodies'],
+  ['fail_endpoint', '让一个端点失败，其余部分照常工作', 'app、simulator、pattern、kind（offline、timeout、status、delay）、value'],
+  ['mock_endpoint', '用虚构的响应应答一个端点', 'app、simulator、pattern、status、body、content_type、delay'],
+  ['clear_endpoints', '移除端点故障和模拟', 'app、simulator、pattern'],
 ];
 ---
-<Docs title="MCP for AI agents" description="Add Lagsmith’s MCP server to Claude Code with one command, or to Cursor, Codex, Claude Desktop and Windsurf, and test apps on slow and failing networks.">
-  <p>Lagsmith has an MCP server built in. AI coding agents that support MCP, including Claude Code, Cursor, Codex, Claude Desktop and Windsurf, can use it to:</p>
+<Docs title="面向 AI 智能体的 MCP" description="一条命令即可将 Lagsmith 的 MCP 服务器添加到 Claude Code，也可以添加到 Cursor、Codex、Claude Desktop 和 Windsurf，在慢速和故障网络下测试 App。">
+  <p>Lagsmith 内置 MCP 服务器。支持 MCP 的 AI 编程智能体（包括 Claude Code、Cursor、Codex、Claude Desktop 和 Windsurf）可以用它来：</p>
   <ul>
-    <li>list simulators and apps,</li>
-    <li>set and reset an app’s network,</li>
-    <li>relaunch an app with request monitoring,</li>
-    <li>read its requests,</li>
-    <li>fail or mock endpoints.</li>
+    <li>列出模拟器和 App；</li>
+    <li>设置和重置 App 的网络；</li>
+    <li>在启用请求监控的情况下重新启动 App；</li>
+    <li>读取它的请求；</li>
+    <li>让端点失败或模拟端点。</li>
   </ul>
-  <p>Because Lagsmith only slows down the app under test, the agent’s own connection stays at full speed.</p>
-  <div class="callout"><p>The MCP server ships inside the app at <code>{bin}</code>, so Lagsmith needs to be in your Applications folder. {SITE.beta ? 'Automation, including MCP, is free during the beta.' : 'Automation, including MCP, is part of Pro and included in the 14-day trial.'}</p></div>
+  <p>由于 Lagsmith 只为被测 App 限速，智能体自己的连接保持全速。</p>
+  <div class="callout"><p>MCP 服务器随 App 一起提供，位于 <code>{bin}</code>，所以 Lagsmith 需要放在“应用程序”文件夹中。{SITE.beta ? '自动化（包括 MCP）在测试版期间免费。' : '自动化（包括 MCP）属于 Pro 功能，14 天试用中已包含。'}</p></div>
 
   <h2>Claude Code</h2>
-  <p>Run this once in Terminal:</p>
+  <p>在终端中运行一次：</p>
   <CodeBlock code={claudeCode} />
-  <p><code>--scope user</code> makes Lagsmith available in every project. Start a new Claude Code session and run <code>/mcp</code> to check it’s connected.</p>
+  <p><code>--scope user</code> 让 Lagsmith 在所有项目中可用。开始一个新的 Claude Code 会话并运行 <code>/mcp</code>，检查它是否已连接。</p>
 
   <h2>Cursor</h2>
-  <p>Add this to <code>~/.cursor/mcp.json</code> (or <code>.cursor/mcp.json</code> in a project):</p>
+  <p>将以下内容添加到 <code>~/.cursor/mcp.json</code>（或项目中的 <code>.cursor/mcp.json</code>）：</p>
   <CodeBlock code={json} label="~/.cursor/mcp.json" />
 
   <h2>Codex</h2>
-  <p>Add this to <code>~/.codex/config.toml</code>:</p>
+  <p>将以下内容添加到 <code>~/.codex/config.toml</code>：</p>
   <CodeBlock code={toml} label="~/.codex/config.toml" />
 
   <h2>Claude Desktop</h2>
-  <p>In Claude Desktop, open Settings › Developer › Edit Config and add:</p>
+  <p>在 Claude Desktop 中，打开 Settings › Developer › Edit Config，然后添加：</p>
   <CodeBlock code={json} label="~/Library/Application Support/Claude/claude_desktop_config.json" />
-  <p>Then restart Claude Desktop.</p>
+  <p>然后重新启动 Claude Desktop。</p>
 
   <h2>Windsurf</h2>
-  <p>Add this to Windsurf’s MCP config:</p>
+  <p>将以下内容添加到 Windsurf 的 MCP 配置中：</p>
   <CodeBlock code={json} label="~/.codeium/windsurf/mcp_config.json" />
-  <p>If your config file already has other servers, add the <code>lagsmith</code> entry inside the existing <code>mcpServers</code> section rather than replacing the file.</p>
+  <p>如果你的配置文件中已有其他服务器，请将 <code>lagsmith</code> 条目添加到现有的 <code>mcpServers</code> 部分中，而不是替换整个文件。</p>
 
-  <h2>Tools</h2>
-  <p>Lagsmith’s MCP server gives agents {tools.length} tools:</p>
+  <h2>工具</h2>
+  <p>Lagsmith 的 MCP 服务器为智能体提供 {tools.length} 个工具：</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Tool</th><th>What it does</th><th>Main parameters</th></tr></thead>
+    <thead><tr><th>工具</th><th>作用</th><th>主要参数</th></tr></thead>
     <tbody>{tools.map(([t, d, p]) => <tr><td><code>{t}</code></td><td>{d}</td><td>{p}</td></tr>)}</tbody>
   </table></div>
 
-  <h2>What a session looks like</h2>
+  <h2>会话示例</h2>
   <AgentTerminal />
 
-  <h2>Example prompts</h2>
+  <h2>提示词示例</h2>
   <ul>
-    <li>“Relaunch the app on 3G with monitoring, sign in, and list requests slower than two seconds.”</li>
-    <li>“Put the app in Airplane Mode and check that the offline banner appears.”</li>
-    <li>“Make POST /v1/orders return 500 and check the app shows a retry button.”</li>
+    <li>“在 3G 下启用监控并重新启动 App，登录，然后列出耗时超过两秒的请求。”</li>
+    <li>“让 App 进入飞行模式，检查离线横幅是否出现。”</li>
+    <li>“让 POST /v1/orders 返回 500，检查 App 是否显示重试按钮。”</li>
   </ul>
 </Docs>

@@ -9,42 +9,42 @@ const lang: Lang = 'zh';
 const tr = ui(lang);
 
 const faq = [
-  { q: 'Do I need a proxy or certificate to mock an endpoint?', a: 'No. Lagsmith fails and mocks endpoints in simulator apps without proxy settings or certificates.' },
-  { q: 'What can I do to one endpoint?', a: 'Take it offline, time it out, return an HTTP status, add a delay, or replace the response with a mocked one.' },
-  { q: 'Can I start the mock from the real response?', a: 'Yes. Start from the real response and edit it, so the mock matches your API’s shape.' },
-  { q: 'Does this work for Mac apps?', a: 'Failing and mocking endpoints works for iOS Simulator apps.' },
+  { q: '模拟端点需要代理或证书吗？', a: '不需要。Lagsmith 无需代理设置或证书，就能让模拟器 App 中的端点失败或模拟它们。' },
+  { q: '可以对单个端点做什么？', a: '让它离线、让它超时、返回某个 HTTP 状态码、添加延迟，或用模拟响应替换真实响应。' },
+  { q: '可以基于真实响应来创建模拟响应吗？', a: '可以。从真实响应开始编辑，这样模拟数据就能与你的 API 结构保持一致。' },
+  { q: '这适用于 Mac App 吗？', a: '让端点失败和模拟端点适用于 iOS 模拟器 App。' },
 ];
 ---
 <Base
-  title="Mock or fail an API endpoint in the iOS Simulator"
-  description="Fail, delay or mock one API endpoint in an iOS Simulator app without a proxy or certificates. Return errors, time-outs or a made-up response while the rest of the app works."
-  breadcrumbs={[{ name: 'Mock an API in the iOS Simulator', href: '/zh/mock-api-ios-simulator' }]}
+  title="在 iOS 模拟器中 Mock API 或让接口失败"
+  description="无需代理或证书，在 iOS 模拟器 App 中让单个 API 端点失败、延迟或返回模拟数据，App 其余部分照常工作。"
+  breadcrumbs={[{ name: '在 iOS 模拟器中模拟 API', href: '/zh/mock-api-ios-simulator' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
       <div>
-        <h1>Mock or fail one API endpoint in the iOS Simulator</h1>
-        <p class="lead">What does your app do when <code>/login</code> returns a 503 but everything else works? Lagsmith lets you fail, delay or mock one API endpoint in an iOS Simulator app, with no proxy and no certificates.</p>
+        <h1>在 iOS 模拟器中模拟单个 API 端点或让它失败</h1>
+        <p class="lead">当 <code>/login</code> 返回 503 而其他一切正常时，你的 App 会怎么做？Lagsmith 可以让 iOS 模拟器 App 中的单个 API 端点失败、延迟或返回模拟数据，无需代理，也无需证书。</p>
         <div class="actions"><DownloadButton /></div>
       </div>
     </div>
   </section>
   <section class="section">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">Fail one request, keep the rest</h2>
-      <p>Pick an endpoint from the app’s requests and choose what happens to it:</p>
+      <h2 style="margin-top: 0">让一个请求失败，其余照常</h2>
+      <p>从 App 的请求中选择一个端点，然后决定如何处理它：</p>
       <ul>
-        <li><strong>Offline</strong>: the request fails as if there were no connection.</li>
-        <li><strong>Time-out</strong>: the request never answers.</li>
-        <li><strong>HTTP status</strong>: return a 401, 404, 500 or 503.</li>
-        <li><strong>Delay</strong>: respond, but slowly.</li>
-        <li><strong>Mock</strong>: return a made-up response, starting from the real one.</li>
+        <li><strong>离线</strong>：请求失败，就像没有网络连接一样。</li>
+        <li><strong>超时</strong>：请求永远得不到响应。</li>
+        <li><strong>HTTP 状态码</strong>：返回 401、404、500 或 503。</li>
+        <li><strong>延迟</strong>：会响应，但很慢。</li>
+        <li><strong>模拟</strong>：以真实响应为起点，返回虚构的响应。</li>
       </ul>
-      <h2>See the result</h2>
-      <p>Lagsmith’s request list shows every request with method, URL, status, timing, headers, bodies, a JSON tree and image previews. Filter with <code>status:4xx</code>, <code>method:POST</code>, <code>host:api</code>, <code>is:failed</code> or <code>-host:cdn</code>, and export to HAR.</p>
-      <h2>Why not a proxy?</h2>
-      <p>Proxies such as Charles and Proxyman can rewrite responses too, but need certificates installed to see HTTPS and route all traffic through the proxy. Lagsmith works without either. <a href="/zh/vs/charles-proxy">vs. Charles</a> · <a href="/zh/vs/proxyman">vs. Proxyman</a>.</p>
+      <h2>查看结果</h2>
+      <p>Lagsmith 的请求列表会显示每个请求的方法、URL、状态、耗时、标头、正文、JSON 树和图片预览。可以用 <code>status:4xx</code>、<code>method:POST</code>、<code>host:api</code>、<code>is:failed</code> 或 <code>-host:cdn</code> 过滤，还能导出为 HAR。</p>
+      <h2>为什么不用代理？</h2>
+      <p>Charles 和 Proxyman 等代理也能重写响应，但需要安装证书才能看到 HTTPS 流量，而且要让所有流量都经过代理。Lagsmith 两者都不需要。<a href="/zh/vs/charles-proxy">对比 Charles</a> · <a href="/zh/vs/proxyman">对比 Proxyman</a>。</p>
       <Faq items={faq} />
     </div>
   </section>

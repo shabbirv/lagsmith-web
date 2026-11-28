@@ -7,20 +7,20 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'zh';
 const tr = ui(lang);
 const faq = [
-  { q: 'Does Lagsmith slow down my whole Mac?', a: 'No. Only the apps you pick. Everything else stays at full speed.' },
-  { q: 'Does it work with the iOS Simulator?', a: 'Yes, per app and even per simulator device.' },
-  { q: 'Does it work on a physical iPhone?', a: 'No. Lagsmith works on Mac apps and iOS Simulator apps. On a physical device, use Network Link Conditioner in Settings › Developer.' },
-  { q: 'Do I need certificates or proxy settings?', a: 'No.' },
-  { q: 'Why does it need a network extension?', a: 'A network extension is how macOS lets an app control network traffic. macOS asks you to allow it once.' },
-  { q: 'Which macOS versions are supported?', a: `${tr.site.minMacOS}, on Apple silicon and Intel.` },
-  { q: 'Does Lagsmith send my data anywhere?', a: 'Your traffic never leaves your Mac, and there is no account. The app sends anonymous usage statistics, such as which features are used, and never hosts, URLs or request contents. <a href="/zh/privacy">Privacy</a>.' },
+  { q: 'Lagsmith 会拖慢我的整台 Mac 吗？', a: '不会。只有你选择的 App 会变慢，其他一切保持全速。' },
+  { q: '它支持 iOS 模拟器吗？', a: '支持，可以按 App 设置，甚至可以按模拟器设备设置。' },
+  { q: '它能用于真机 iPhone 吗？', a: '不能。Lagsmith 适用于 Mac App 和 iOS 模拟器 App。在真机上，请使用“设置”›“开发者”中的 Network Link Conditioner。' },
+  { q: '需要证书或代理设置吗？', a: '不需要。' },
+  { q: '为什么需要网络扩展？', a: 'macOS 正是通过网络扩展让 App 控制网络流量的。macOS 会请你允许一次。' },
+  { q: '支持哪些 macOS 版本？', a: `${tr.site.minMacOS}，支持 Apple 芯片和 Intel 处理器。` },
+  { q: 'Lagsmith 会把我的数据发送到别处吗？', a: '你的流量永远不会离开你的 Mac，也没有账户。App 会发送匿名使用统计信息，例如使用了哪些功能，但绝不会发送主机、URL 或请求内容。<a href="/zh/privacy">隐私</a>。' },
   SITE.beta
-    ? { q: 'Is Lagsmith free?', a: `Yes, during the beta, with everything unlocked. ${tr.site.betaPromise}` }
-    : { q: 'What does the free version include?', a: 'Watch any app, see its last 50 requests and its connections, and slow it down with the Edge preset.' },
-  ...(SITE.beta ? [] : [{ q: 'I used Lagsmith during the beta. Do I have to pay?', a: `No. ${tr.site.betaSupporters}` }]),
-  { q: 'Can I use Lagsmith alongside Network Link Conditioner?', a: 'Yes, but if Network Link Conditioner is on it slows down the whole Mac, including apps Lagsmith leaves alone.' },
+    ? { q: 'Lagsmith 免费吗？', a: `测试版期间免费，所有功能均已解锁。${tr.site.betaPromise}` }
+    : { q: '免费版包含哪些功能？', a: '监视任意 App，查看它最近的 50 个请求和连接，并用 Edge 预设为它限速。' },
+  ...(SITE.beta ? [] : [{ q: '我在测试版期间用过 Lagsmith，需要付费吗？', a: `不需要。${tr.site.betaSupporters}` }]),
+  { q: '可以同时使用 Lagsmith 和 Network Link Conditioner 吗？', a: '可以，但 Network Link Conditioner 开启时会拖慢整台 Mac，包括 Lagsmith 没有处理的 App。' },
 ];
 ---
-<Docs title="FAQ" description="Answers to common questions about Lagsmith." jsonLd={[faqSchema(faq)]}>
+<Docs title="常见问题" description="关于 Lagsmith 的常见问题解答。" jsonLd={[faqSchema(faq)]}>
   <Faq items={faq} title="" />
 </Docs>

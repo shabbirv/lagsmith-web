@@ -12,52 +12,52 @@ const lang: Lang = 'zh';
 const tr = ui(lang);
 
 const faq = [
-  { q: 'Which AI agents does Lagsmith work with?', a: 'Any agent that supports MCP, including Claude Code, Cursor, Codex, Claude Desktop and Windsurf.' },
-  { q: 'Will throttling the app slow down my agent?', a: 'No. Lagsmith only slows down the app under test. The agent’s own connection stays at full speed.' },
-  { q: 'Does the MCP server need a separate install?', a: 'No. It is built into the Lagsmith app.' },
+  { q: 'Lagsmith 支持哪些 AI 智能体？', a: '任何支持 MCP 的智能体，包括 Claude Code、Cursor、Codex、Claude Desktop 和 Windsurf。' },
+  { q: '为 App 限速会拖慢我的智能体吗？', a: '不会。Lagsmith 只为被测 App 限速，智能体自己的连接保持全速。' },
+  { q: 'MCP 服务器需要单独安装吗？', a: '不需要。它内置在 Lagsmith App 中。' },
   SITE.beta
-    ? { q: 'Is the MCP server free?', a: `Yes. Lagsmith is free during the beta, with everything unlocked, including MCP for AI agents. ${tr.site.betaPromise}` }
-    : { q: 'Is the MCP server included in the free version?', a: 'Automation, including MCP for AI agents, is part of Pro. Every install starts with a 14-day Pro trial.' },
+    ? { q: 'MCP 服务器免费吗？', a: `免费。Lagsmith 在测试版期间免费，所有功能均已解锁，包括面向 AI 智能体的 MCP。${tr.site.betaPromise}` }
+    : { q: '免费版包含 MCP 服务器吗？', a: '自动化（包括面向 AI 智能体的 MCP）属于 Pro 功能。每次安装都会先开始 14 天 Pro 试用。' },
 ];
 
 const tools = [
-  'List simulators and their apps',
-  'Set and reset an app’s network conditions',
-  'Relaunch an app with request monitoring',
-  'Read the app’s requests',
-  'Fail or mock endpoints',
+  '列出模拟器及其 App',
+  '设置和重置 App 的网络条件',
+  '在启用请求监控的情况下重新启动 App',
+  '读取 App 的请求',
+  '让端点失败或模拟端点',
 ];
 ---
 <Base
-  title="Network testing for AI coding agents with MCP"
-  description="Let Claude Code, Cursor and Codex test your app on bad networks. Lagsmith’s MCP server throttles the app under test without slowing down the AI agent."
-  breadcrumbs={[{ name: 'AI agents and MCP', href: '/zh/ai-agents-network-testing' }]}
+  title="用 MCP 让 AI 编程智能体做弱网测试"
+  description="让 Claude Code、Cursor 和 Codex 在弱网下测试你的 App。Lagsmith 的 MCP 服务器只为被测 App 限速，不拖慢 AI 智能体。"
+  breadcrumbs={[{ name: 'AI 智能体与 MCP', href: '/zh/ai-agents-network-testing' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Network testing for AI coding agents</h1>
-      <p class="lead">Run your end-to-end tests on 3G without your AI agent’s own connection slowing down. Lagsmith’s built-in MCP server lets Claude Code, Cursor, Codex, Claude Desktop and Windsurf control the network of the app under test.</p>
+      <h1>面向 AI 编程智能体的网络测试</h1>
+      <p class="lead">在 3G 下运行端到端测试，而 AI 智能体自己的连接不会变慢。借助 Lagsmith 内置的 MCP 服务器，Claude Code、Cursor、Codex、Claude Desktop 和 Windsurf 可以控制被测 App 的网络。</p>
       <div class="actions"><DownloadButton /></div>
     </div>
     <div class="wrap" style="max-width: 920px; margin-top: 24px"><AgentTerminal /></div>
   </section>
   <section class="section">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">The problem with throttling the whole Mac</h2>
-      <p>Your AI agent talks to its model over the network. Turn on a whole-Mac throttle like Network Link Conditioner and the agent slows to a crawl along with the app it is testing. Lagsmith slows down only the app under test.</p>
+      <h2 style="margin-top: 0">为整台 Mac 限速的问题</h2>
+      <p>AI 智能体要通过网络与它的模型通信。如果开启 Network Link Conditioner 这类作用于整台 Mac 的限速，智能体就会和它正在测试的 App 一起慢得像蜗牛。Lagsmith 只为被测 App 限速。</p>
 
-      <h2>What the agent can do</h2>
+      <h2>智能体能做什么</h2>
       <ul>{tools.map((t) => <li>{t}</li>)}</ul>
-      <p>So you can ask things like: <em>“Relaunch the app on 3G, log in, and tell me which requests took longer than two seconds,”</em> or <em>“Make /v1/feed return a 500 and check the app shows the error state.”</em></p>
+      <p>所以你可以这样提问：<em>“在 3G 下重新启动 App，登录，然后告诉我哪些请求超过了两秒”</em>，或者<em>“让 /v1/feed 返回 500，检查 App 是否显示错误状态。”</em></p>
 
-      <h2>Set it up</h2>
+      <h2>设置方法</h2>
       <ol class="steps">
-        <li><a href="/zh/download">Install Lagsmith</a> and allow its network extension.</li>
-        <li>Add Lagsmith’s MCP server to your agent. For Claude Code, run:
+        <li><a href="/zh/download">安装 Lagsmith</a>，并允许它的网络扩展。</li>
+        <li>将 Lagsmith 的 MCP 服务器添加到你的智能体。对于 Claude Code，运行：
           <CodeBlock code={'claude mcp add --scope user lagsmith -- "/Applications/Lagsmith.app/Contents/MacOS/lagsmith-mcp"'} />
-          Using Cursor, Codex, Claude Desktop or Windsurf? <a href="/zh/docs/mcp">See the setup for each</a>.</li>
-        <li>Ask your agent to run your tests on a slow or failing network.</li>
+          在用 Cursor、Codex、Claude Desktop 或 Windsurf？<a href="/zh/docs/mcp">查看各自的设置方法</a>。</li>
+        <li>让你的智能体在慢速或故障网络下运行测试。</li>
       </ol>
       <Faq items={faq} />
     </div>

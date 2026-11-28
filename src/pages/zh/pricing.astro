@@ -11,55 +11,55 @@ const lang: Lang = 'zh';
 const tr = ui(lang);
 
 const betaFaq = [
-  { q: 'Is it really free?', a: 'Yes. During the beta every feature is unlocked, with no account, no trial and no licence key.' },
-  { q: 'What happens when the beta ends?', a: `${tr.site.betaPromise} Lagsmith remembers that your Mac used it during the beta, so there’s nothing to sign up for or keep.` },
-  { q: 'Will there be paid plans?', a: 'Yes, later. We’ll announce prices before they start, and beta users keep Pro for free.' },
-  { q: 'How do I send feedback?', a: `Email <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>. Bug reports and feature requests shape what comes next.` },
+  { q: '真的免费吗？', a: '是的。测试版期间所有功能均已解锁，无需账户，没有试用期，也不需要许可证密钥。' },
+  { q: '测试版结束后会怎样？', a: `${tr.site.betaPromise}Lagsmith 会记住你的 Mac 在测试版期间使用过它，所以你无需注册，也不用保存任何东西。` },
+  { q: '以后会有付费方案吗？', a: '会，但要晚些时候。我们会在开始收费前公布价格，测试版用户可以继续免费使用 Pro。' },
+  { q: '如何发送反馈？', a: `请发送电子邮件至 <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>。你的错误报告和功能建议会决定接下来的开发方向。` },
 ];
 
 const paidFaq = [
-  { q: 'Is Lagsmith Pro a subscription?', a: 'No. It’s a one-time purchase that includes a year of updates.' },
-  { q: 'What happens after the year of updates?', a: 'Lagsmith keeps working with Pro unlocked, on the last version released during your year, for as long as it runs on your Mac. Buy again whenever you want another year of updates.' },
-  { q: 'How many Macs can I use it on?', a: 'A licence is for one person, on all the Macs they personally use, including CI machines running their own tests. Each person on a team needs their own licence.' },
-  { q: 'Can I get a refund?', a: `Yes. Full refund within ${SITE.legal.refundDays} days, no questions asked. See the <a href="/zh/refunds">refund policy</a>.` },
-  { q: 'How does the trial work?', a: 'A 14-day Pro trial starts the first time you open Lagsmith. No account and no card.' },
-  { q: 'What happens when the trial ends?', a: 'Lagsmith switches to the free version, which keeps working: watch any app, see its last 50 requests and its connections, and slow it down with the Edge preset.' },
-  { q: 'How do I activate Pro?', a: 'After buying, click Activate Lagsmith on the thank-you page or in the email, or paste your licence key in Lagsmith › Lagsmith Pro… › Enter Licence Key…' },
-  { q: 'I lost my licence key.', a: 'Use the <a href="/zh/lost-key">lost key page</a> to get it again.' },
-  { q: 'I used Lagsmith during the beta.', a: `Thank you! ${tr.site.betaSupporters}` },
+  { q: 'Lagsmith Pro 是订阅制吗？', a: '不是。它是一次性购买，含一年更新。' },
+  { q: '一年的更新期结束后会怎样？', a: 'Lagsmith 会继续保持 Pro 解锁，你可以一直使用这一年内发布的最后一个版本，只要它还能在你的 Mac 上运行。想要再获得一年更新时，随时可以再次购买。' },
+  { q: '可以在几台 Mac 上使用？', a: '一个许可证供一个人使用，可用于此人自己使用的所有 Mac，包括运行其自己测试的 CI 机器。团队中的每个人都需要各自的许可证。' },
+  { q: '可以退款吗？', a: `可以。${SITE.legal.refundDays} 天内全额退款，无需说明理由。请参阅<a href="/zh/refunds">退款政策</a>。` },
+  { q: '试用是怎么回事？', a: '首次打开 Lagsmith 时，14 天 Pro 试用就会开始。无需账户，无需银行卡。' },
+  { q: '试用结束后会怎样？', a: 'Lagsmith 会切换到免费版，并且可以继续使用：监视任意 App，查看它最近的 50 个请求和连接，并用 Edge 预设为它限速。' },
+  { q: '如何激活 Pro？', a: '购买后，在感谢页面或邮件中点按“激活 Lagsmith”，或在 Lagsmith ›“Lagsmith Pro…”›“输入许可证密钥…”中粘贴你的许可证密钥。' },
+  { q: '我的许可证密钥丢了。', a: '请使用<a href="/zh/lost-key">找回密钥页面</a>重新获取。' },
+  { q: '我在测试版期间用过 Lagsmith。', a: `谢谢你！${tr.site.betaSupporters}` },
 ];
 
 const faq = SITE.beta ? betaFaq : paidFaq;
 ---
 <Base
-  title="Pricing"
+  title="价格"
   description={SITE.beta
-    ? `Lagsmith is free during the beta, with every preset, failure mode, mocking and automation unlocked. ${tr.site.betaPromise}`
-    : 'Lagsmith is free to download with a 14-day Pro trial. The free version keeps working after the trial; Pro unlocks every preset, failure modes, mocking and automation.'}
-  breadcrumbs={[{ name: 'Pricing', href: '/zh/pricing' }]}
+    ? `Lagsmith 在测试版期间免费，所有预设、故障模式、模拟和自动化功能均已解锁。${tr.site.betaPromise}`
+    : 'Lagsmith 可免费下载，含 14 天 Pro 试用。试用结束后免费版仍可使用；Pro 解锁所有预设、故障模式、模拟和自动化。'}
+  breadcrumbs={[{ name: '价格', href: '/zh/pricing' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head center">
     <div class="wrap">
-      <h1>Pricing</h1>
-      <p class="lead">{SITE.beta ? 'Lagsmith is free during the beta. No account, no card.' : 'Start with 14 days of Pro, free. No account, no card.'}</p>
+      <h1>价格</h1>
+      <p class="lead">{SITE.beta ? 'Lagsmith 在测试版期间免费。无需账户，无需银行卡。' : '先免费使用 14 天 Pro。无需账户，无需银行卡。'}</p>
     </div>
   </section>
   <section class="section" style="padding-top: 0">
     {SITE.beta ? (
     <div class="wrap narrow">
       <div class="plan pro">
-        <h3>Beta</h3>
-        <p class="price">$0 <span class="muted" style="font-size: 1rem; font-weight: 500">during the beta</span></p>
-        <p class="muted" style="margin-top: 0">Everything is unlocked:</p>
+        <h3>测试版</h3>
+        <p class="price">$0 <span class="muted" style="font-size: 1rem; font-weight: 500">测试版期间</span></p>
+        <p class="muted" style="margin-top: 0">所有功能均已解锁：</p>
         <ul>
-          <li>Every preset per app, custom presets and changing conditions over time</li>
-          <li>Airplane Mode and failure modes</li>
-          <li>Fail and mock endpoints</li>
-          <li>Automation: UI test helper, command line, URL scheme, HTTP API</li>
-          <li>MCP server for AI agents</li>
-          <li>Unlimited request history, search filters, HAR export</li>
-          <li>Mini monitor</li>
+          <li>按 App 使用所有预设、自定预设和随时间变化的网络条件</li>
+          <li>飞行模式和故障模式</li>
+          <li>让端点失败和模拟端点</li>
+          <li>自动化：UI 测试辅助工具、命令行、URL scheme、HTTP API</li>
+          <li>面向 AI 智能体的 MCP 服务器</li>
+          <li>无限请求历史记录、搜索过滤器、HAR 导出</li>
+          <li>迷你监视器</li>
         </ul>
         <DownloadButton />
       </div>
@@ -69,12 +69,12 @@ const faq = SITE.beta ? betaFaq : paidFaq;
     <div class="wrap">
       <div class="plans">
         <div class="plan">
-          <h3>Free</h3>
+          <h3>免费版</h3>
           <p class="price">$0</p>
           <ul>
-            <li>Watch any app</li>
-            <li>See its last 50 requests and its connections</li>
-            <li>Slow it down with the Edge preset</li>
+            <li>监视任意 App</li>
+            <li>查看它最近的 50 个请求和连接</li>
+            <li>用 Edge 预设为它限速</li>
           </ul>
           <DownloadButton secondary />
         </div>
@@ -82,19 +82,19 @@ const faq = SITE.beta ? betaFaq : paidFaq;
           <h3>Pro</h3>
           <PriceTag />
           <ul>
-            <li>Every preset per app</li>
-            <li>Custom presets and changing conditions over time</li>
-            <li>Airplane Mode and failure modes</li>
-            <li>Fail and mock endpoints</li>
-            <li>Automation: UI test helper, command line, URL scheme, HTTP API</li>
-            <li>MCP server for AI agents</li>
-            <li>Unlimited request history, search filters, HAR export</li>
-            <li>Mini monitor</li>
+            <li>按 App 使用所有预设</li>
+            <li>自定预设和随时间变化的网络条件</li>
+            <li>飞行模式和故障模式</li>
+            <li>让端点失败和模拟端点</li>
+            <li>自动化：UI 测试辅助工具、命令行、URL scheme、HTTP API</li>
+            <li>面向 AI 智能体的 MCP 服务器</li>
+            <li>无限请求历史记录、搜索过滤器、HAR 导出</li>
+            <li>迷你监视器</li>
           </ul>
-          {checkoutEnabled() ? <a class="btn btn-primary" href="/zh/buy" data-umami-event="Buy click" data-umami-event-page="/zh/pricing">Buy Lagsmith Pro</a> : <DownloadButton label="Start the free trial" />}
+          {checkoutEnabled() ? <a class="btn btn-primary" href="/zh/buy" data-umami-event="Buy click" data-umami-event-page="/zh/pricing">购买 Lagsmith Pro</a> : <DownloadButton label="开始免费试用" />}
         </div>
       </div>
-      <p class="center muted">Prices in US dollars; checkout can show your local currency. Tax is calculated at checkout. Payments are handled by {reseller(lang).name}. <a href="/zh/refunds">{SITE.legal.refundDays}-day refunds</a>.</p>
+      <p class="center muted">价格以美元计；结账时可以显示你所在地区的货币。税费在结账时计算。付款由 {reseller(lang).name} 处理。<a href="/zh/refunds">{SITE.legal.refundDays} 天内可退款</a>。</p>
     </div>
     )}
     <div class="wrap narrow"><Faq items={faq} /></div>

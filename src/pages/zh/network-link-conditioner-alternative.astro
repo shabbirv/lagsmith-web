@@ -10,67 +10,67 @@ const lang: Lang = 'zh';
 const tr = ui(lang);
 
 const faq = [
-  { q: 'Is Lagsmith a replacement for Network Link Conditioner?', a: 'For per-app testing, yes. Lagsmith has the same presets by the same names, applied to one app instead of the whole Mac. If you want to slow down the entire Mac on purpose, Network Link Conditioner still does that well.' },
-  { q: 'Can I keep Network Link Conditioner installed?', a: 'Yes. They are separate tools. Just remember that if Network Link Conditioner is on, it slows down everything, including apps Lagsmith leaves alone.' },
-  { q: 'Can Network Link Conditioner throttle only the iOS Simulator?', a: 'No. Network Link Conditioner on the Mac applies to the whole Mac, so it slows down every simulator app and every other app at the same time. Lagsmith can throttle a single app in a single simulator device.' },
-  { q: 'Does Lagsmith work on a real iPhone?', a: 'Lagsmith works on Mac apps and apps in the iOS Simulator. On a physical iPhone, use Network Link Conditioner in Settings › Developer.' },
+  { q: 'Lagsmith 能取代 Network Link Conditioner 吗？', a: '对于按 App 测试来说，可以。Lagsmith 提供同名的相同预设，只是作用于单个 App 而不是整台 Mac。如果你就是想拖慢整台 Mac，Network Link Conditioner 依然能胜任。' },
+  { q: '可以继续保留 Network Link Conditioner 吗？', a: '可以。它们是相互独立的工具。只是要记住，Network Link Conditioner 开启时会拖慢所有东西，包括 Lagsmith 没有处理的 App。' },
+  { q: 'Network Link Conditioner 能只为 iOS 模拟器限速吗？', a: '不能。Mac 上的 Network Link Conditioner 作用于整台 Mac，所以会同时拖慢所有模拟器 App 和其他所有 App。Lagsmith 可以只为单台模拟器设备中的单个 App 限速。' },
+  { q: 'Lagsmith 能用于真机 iPhone 吗？', a: 'Lagsmith 适用于 Mac App 和 iOS 模拟器中的 App。在真机 iPhone 上，请使用“设置”›“开发者”中的 Network Link Conditioner。' },
 ];
 ---
 <Base
-  title="Network Link Conditioner alternative for Mac and iOS Simulator"
-  description="Looking for a Network Link Conditioner alternative? Lagsmith throttles one app at a time, including iOS Simulator apps, with Airplane Mode, failures, request monitoring and automation."
-  breadcrumbs={[{ name: 'Network Link Conditioner alternative', href: '/zh/network-link-conditioner-alternative' }]}
+  title="Network Link Conditioner 替代品：按 App 限速"
+  description="在找 Network Link Conditioner 替代品？Lagsmith 一次只为一个 App 限速，包括 iOS 模拟器 App，还支持飞行模式、故障模拟、请求监控和自动化。"
+  breadcrumbs={[{ name: 'Network Link Conditioner 替代品', href: '/zh/network-link-conditioner-alternative' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>A Network Link Conditioner alternative that works per app</h1>
-      <p class="lead">Apple’s Network Link Conditioner slows down your whole Mac. Lagsmith is a Network Link Conditioner alternative that slows down only the app you are testing, including a single app in the iOS Simulator, and adds the failures and visibility that bad-network testing needs.</p>
+      <h1>按 App 生效的 Network Link Conditioner 替代品</h1>
+      <p class="lead">Apple 的 Network Link Conditioner 会拖慢你的整台 Mac。Lagsmith 是一款 Network Link Conditioner 替代品，只为你正在测试的 App 限速（包括 iOS 模拟器中的单个 App），还提供了弱网测试所需的故障模拟和请求可见性。</p>
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2 style="margin-top: 0">Side by side</h2>
+      <h2 style="margin-top: 0">并列对比</h2>
       <NlcTable />
     </div>
   </section>
 
   <section class="section section-soft">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">When Network Link Conditioner is enough</h2>
-      <p>Network Link Conditioner is a good, free tool from Apple. It is the right choice when:</p>
+      <h2 style="margin-top: 0">什么时候 Network Link Conditioner 就够用了</h2>
+      <p>Network Link Conditioner 是 Apple 提供的一款优秀的免费工具。以下情况下它是正确的选择：</p>
       <ul>
-        <li>You want the whole Mac to be slow, for example to feel how a website loads on 3G.</li>
-        <li>You are testing on a physical iPhone or iPad, where it is built into Settings › Developer.</li>
-        <li>Bandwidth, latency and packet loss are all you need, and you don’t mind everything else slowing down while you test.</li>
+        <li>你想让整台 Mac 变慢，比如亲身感受一下网站在 3G 下的加载速度。</li>
+        <li>你在真机 iPhone 或 iPad 上测试，它就内置在“设置”›“开发者”中。</li>
+        <li>你只需要带宽、延迟和丢包，并且不介意测试时其他一切也跟着变慢。</li>
       </ul>
 
-      <h2>When you need Lagsmith</h2>
-      <h3>You want to keep working while you test</h3>
-      <p>With Network Link Conditioner on, your browser, Slack, Xcode downloads and your AI coding agent all crawl. Lagsmith throttles only the app you pick, so everything else stays at full speed.</p>
-      <h3>You test in the iOS Simulator</h3>
-      <p>Lagsmith throttles one simulator app, or even one app on one simulator device while the same app on another device runs normally. <a href="/zh/throttle-ios-simulator">How to throttle the iOS Simulator</a>.</p>
-      <h3>You need failures, not just slowness</h3>
-      <p>Airplane Mode for one app, refused connections, time-outs, dropped connections and outages that come and go. In the simulator, Airplane Mode behaves like a real device: requests fail with “The Internet connection appears to be offline” and NWPathMonitor reports no network. <a href="/zh/simulate-airplane-mode-ios-simulator">Airplane Mode in the iOS Simulator</a>.</p>
-      <h3>You need to break one endpoint</h3>
-      <p>Fail, delay or mock a single API endpoint while the rest of the app works. <a href="/zh/mock-api-ios-simulator">Mock an API in the iOS Simulator</a>.</p>
-      <h3>You want to see what the app is doing</h3>
-      <p>Lagsmith shows every request of a simulator app with headers, bodies, timing, a JSON tree and image previews, with no certificates or proxy settings.</p>
-      <h3>You want it in tests and CI</h3>
-      <p>Set the network from an XCTest UI test, the <code>lagsmith</code> command line tool, <code>lagsmith://</code> links, a local HTTP API or the MCP server for AI agents. <a href="/zh/docs/automation">Automation docs</a>.</p>
+      <h2>什么时候需要 Lagsmith</h2>
+      <h3>你想在测试的同时继续工作</h3>
+      <p>Network Link Conditioner 一开，浏览器、Slack、Xcode 下载和 AI 编程智能体全都慢如蜗牛。Lagsmith 只为你选择的 App 限速，其他一切保持全速。</p>
+      <h3>你在 iOS 模拟器中测试</h3>
+      <p>Lagsmith 可以只为一个模拟器 App 限速，甚至只为一台模拟器设备上的某个 App 限速，而另一台设备上的同一个 App 照常运行。<a href="/zh/throttle-ios-simulator">如何为 iOS 模拟器限速</a>。</p>
+      <h3>你需要的不只是慢，还有故障</h3>
+      <p>为单个 App 开启飞行模式、拒绝连接、超时、断开连接以及时断时续的中断。在模拟器中，飞行模式的表现和真机一样：请求会以“似乎已断开与互联网的连接。”失败，NWPathMonitor 也会报告没有网络。<a href="/zh/simulate-airplane-mode-ios-simulator">在 iOS 模拟器中开启飞行模式</a>。</p>
+      <h3>你需要让某一个端点失败</h3>
+      <p>让单个 API 端点失败、延迟或返回模拟数据，App 的其余部分照常工作。<a href="/zh/mock-api-ios-simulator">在 iOS 模拟器中模拟 API</a>。</p>
+      <h3>你想看到 App 在做什么</h3>
+      <p>Lagsmith 会显示模拟器 App 的每个请求，包括标头、正文、耗时、JSON 树和图片预览，无需证书或代理设置。</p>
+      <h3>你想在测试和 CI 中使用它</h3>
+      <p>可以通过 XCTest UI 测试、<code>lagsmith</code> 命令行工具、<code>lagsmith://</code> 链接、本地 HTTP API 或面向 AI 智能体的 MCP 服务器来设置网络。<a href="/zh/docs/automation">自动化文档</a>。</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">Moving from Network Link Conditioner</h2>
-      <p>Your Network Link Conditioner presets are all here, by the same names: Edge, 3G, DSL, LTE, WiFi, Very Bad Network and 100% Loss. Pick one for an app, or start from one and save your own custom preset with different bandwidth, latency, jitter or packet loss.</p>
+      <h2 style="margin-top: 0">从 Network Link Conditioner 迁移</h2>
+      <p>你在 Network Link Conditioner 中用过的预设这里都有，名称也相同：Edge、3G、DSL、LTE、WiFi、Very Bad Network 和 100% Loss。为某个 App 选择其中一个，或者以某个预设为基础，调整带宽、延迟、抖动或丢包率后存储为你自己的自定预设。</p>
       <ol class="steps">
-        <li>Turn Network Link Conditioner off in System Settings so it doesn’t slow down the whole Mac.</li>
-        <li><a href="/zh/download">Download Lagsmith</a> and allow its network extension when macOS asks. <a href="/zh/docs/getting-started">Getting started</a>.</li>
-        <li>Click the Lagsmith menu bar icon, pick the app you are testing, and choose the same preset you used before.</li>
+        <li>在“系统设置”中关闭 Network Link Conditioner，以免它拖慢整台 Mac。</li>
+        <li><a href="/zh/download">下载 Lagsmith</a>，并在 macOS 询问时允许它的网络扩展。<a href="/zh/docs/getting-started">快速入门</a>。</li>
+        <li>点按 Lagsmith 菜单栏图标，选择你要测试的 App，然后选取你之前用过的同一个预设。</li>
       </ol>
       <Faq items={faq} />
     </div>

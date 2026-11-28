@@ -8,24 +8,24 @@ const lang: Lang = 'zh';
 const tr = ui(lang);
 
 const rows = [
-  ['How it works', 'HTTP proxy: traffic is routed through Proxyman', 'Per-app network control, no proxy'],
-  ['Throttling', 'Throttles traffic going through the proxy', 'Throttles only the apps you choose'],
-  ['HTTPS', 'Install and trust Proxyman’s certificate to see HTTPS', 'Sees simulator requests with no certificate or proxy settings'],
-  ['Failures', 'Breakpoints, map local and scripting', 'Airplane Mode, refused connections, time-outs, dropped connections, outages that come and go, fail or mock one endpoint'],
-  ['Offline in the simulator', 'Not a device-like offline state', 'NWPathMonitor and SCNetworkReachability report no network'],
-  ['Physical devices', 'Yes, through the proxy', 'Mac apps and iOS Simulator apps'],
+  ['工作方式', 'HTTP 代理：流量经由 Proxyman 转发', '按 App 控制网络，无需代理'],
+  ['限速', '为经过代理的流量限速', '只为你选择的 App 限速'],
+  ['HTTPS', '需要安装并信任 Proxyman 的证书才能看到 HTTPS', '无需证书或代理设置即可看到模拟器请求'],
+  ['故障', '断点、Map Local 和脚本', '飞行模式、拒绝连接、超时、断开连接、时断时续的中断、让单个端点失败或模拟它'],
+  ['模拟器中的离线状态', '不是与真机一致的离线状态', 'NWPathMonitor 和 SCNetworkReachability 报告没有网络'],
+  ['真机', '支持，通过代理', 'Mac App 和 iOS 模拟器 App'],
 ];
 ---
 <Base
-  title="Proxyman throttling alternative for iOS Simulator and Mac"
-  description="Lagsmith vs. Proxyman for network throttling: slow down one app without a proxy or certificates, with Airplane Mode, failure modes and MCP for AI agents."
-  breadcrumbs={[{ name: 'Compare', href: '/zh/network-link-conditioner-alternative' }, { name: 'Lagsmith vs. Proxyman', href: '/zh/vs/proxyman' }]}
+  title="Proxyman 限速替代品：iOS 模拟器与 Mac"
+  description="Lagsmith 与 Proxyman 的网络限速对比：无需代理或证书即可为单个 App 限速，还支持飞行模式、故障模式和面向 AI 智能体的 MCP。"
+  breadcrumbs={[{ name: '对比', href: '/zh/network-link-conditioner-alternative' }, { name: 'Lagsmith 对比 Proxyman', href: '/zh/vs/proxyman' }]}
   jsonLd={[appSchema(lang)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Lagsmith vs. Proxyman for throttling</h1>
-      <p class="lead">Proxyman is a polished, modern HTTP debugging proxy for Mac. It can throttle, but through its proxy, and it needs a certificate to see HTTPS. Lagsmith focuses on network conditions: one app at a time, no proxy, no certificates.</p>
+      <h1>Lagsmith 与 Proxyman 限速对比</h1>
+      <p class="lead">Proxyman 是一款精致、现代的 Mac HTTP 调试代理。它可以限速，但要通过它的代理，而且需要证书才能看到 HTTPS。Lagsmith 专注于网络条件：一次一个 App，无需代理，无需证书。</p>
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
@@ -39,16 +39,16 @@ const rows = [
       </div>
     </div>
     <div class="wrap narrow">
-      <h2>When Proxyman is the better fit</h2>
-      <p>For full HTTP debugging, scripting and inspecting traffic from physical devices, Proxyman is excellent. Lagsmith exports HAR files that open in Proxyman, so the two work well together.</p>
-      <h2>When to use Lagsmith</h2>
+      <h2>什么时候 Proxyman 更合适</h2>
+      <p>在完整的 HTTP 调试、脚本以及检查来自真机的流量方面，Proxyman 非常出色。Lagsmith 导出的 HAR 文件可以在 Proxyman 中打开，所以两者可以很好地配合使用。</p>
+      <h2>什么时候用 Lagsmith</h2>
       <ul>
-        <li>You want to throttle or break one app’s network while everything else stays fast.</li>
-        <li>You want to skip installing certificates in each simulator.</li>
-        <li>You need device-like offline behaviour in the simulator.</li>
-        <li>You want UI tests or an AI agent to set network conditions.</li>
+        <li>你想为单个 App 的网络限速或制造故障，同时其他一切保持高速。</li>
+        <li>你不想在每台模拟器中安装证书。</li>
+        <li>你需要在模拟器中获得与真机一致的离线表现。</li>
+        <li>你想让 UI 测试或 AI 智能体来设置网络条件。</li>
       </ul>
-      <p>See also <a href="/zh/network-link-conditioner-alternative">Lagsmith vs. Network Link Conditioner</a> and <a href="/zh/vs/charles-proxy">Lagsmith vs. Charles Proxy</a>.</p>
+      <p>另请参阅 <a href="/zh/network-link-conditioner-alternative">Lagsmith 对比 Network Link Conditioner</a> 和 <a href="/zh/vs/charles-proxy">Lagsmith 对比 Charles Proxy</a>。</p>
     </div>
   </section>
   <Cta />

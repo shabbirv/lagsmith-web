@@ -2,6 +2,7 @@ import type { UI } from './en';
 
 const ptBr: UI = {
   languageMenuLabel: 'Idioma',
+  markdownVersion: 'Versão em Markdown',
   languageBanner: { text: 'Esta página também está disponível em português.', link: 'Ler em português', dismiss: 'Fechar' },
 
   site: {

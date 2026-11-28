@@ -56,6 +56,8 @@ function convert(source, depth) {
   // Checkout returns to this language's pages.
   s = s.replace(/fetch\('\/api\/checkout'/g, `fetch('/api/checkout?lang=${lang}'`);
   s = s.replace(/location\.href = `\/thanks/g, `location.href = \`${prefix}/thanks`);
+  const paddleLocale = { 'pt-br': 'pt', zh: 'zh-Hans' }[lang] ?? lang;
+  s = s.replace(/locale: 'en',/g, `locale: '${paddleLocale}',`);
 
   // Shared text in this language.
   s = s.replace(/\bSITE\.(minMacOS|betaPromise|betaSupporters|description|tagline)\b/g, 'tr.site.$1');

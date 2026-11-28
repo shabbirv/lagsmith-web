@@ -2,6 +2,7 @@ import type { UI } from './en';
 
 const ru: UI = {
   languageMenuLabel: 'Язык',
+  markdownVersion: 'Версия в Markdown',
   languageBanner: { text: 'Эта страница доступна и на русском языке.', link: 'Читать на русском', dismiss: 'Закрыть' },
 
   site: {

@@ -10,6 +10,8 @@
 const en = {
   // Shown in the language menu, and as the link text in the "available in your language" bar.
   languageMenuLabel: 'Language',
+  // Title of the link to the page's Markdown copy (for AI tools).
+  markdownVersion: 'Markdown version',
   languageBanner: { text: 'This page is also available in English.', link: 'Read it in English', dismiss: 'Dismiss' },
 
   site: {

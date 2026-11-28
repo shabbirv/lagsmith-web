@@ -2,6 +2,7 @@ import type { UI } from './en';
 
 const de: UI = {
   languageMenuLabel: 'Sprache',
+  markdownVersion: 'Markdown-Version',
   languageBanner: { text: 'Diese Seite gibt es auch auf Deutsch.', link: 'Auf Deutsch lesen', dismiss: 'Schließen' },
 
   site: {

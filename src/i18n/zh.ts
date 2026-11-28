@@ -2,6 +2,7 @@ import type { UI } from './en';
 
 const zh: UI = {
   languageMenuLabel: '语言',
+  markdownVersion: 'Markdown 版本',
   languageBanner: { text: '此页面也提供简体中文版。', link: '阅读中文版', dismiss: '关闭' },
 
   site: {

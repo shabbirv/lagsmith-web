@@ -4,19 +4,19 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'fr';
 const tr = ui(lang);
 ---
-<Docs title="Automation" description="Control Lagsmith from XCTest UI tests, the lagsmith command line tool, lagsmith:// links and a local HTTP API.">
-  <p>Everything you can do from the menu bar you can also do from tests and scripts, so slow-network and offline tests can run in CI.</p>
-  <h2>XCTest UI test helper</h2>
-  <p>Set an app’s network from a UI test before launching the app, so each test starts on the conditions it needs.</p>
-  <h2>Command line: <code>lagsmith</code></h2>
-  <p>The <code>lagsmith</code> command line tool controls Lagsmith from the terminal and from CI scripts.</p>
-  <p><code>lagsmith run</code> runs one command with its own network: only that command and the processes it starts are affected, and its rule is removed when it ends. It takes the same options as <code>lagsmith set</code>, without <code>--app</code>. <a href="/fr/throttle-python-script-mac">Slowing down a Python script</a>.</p>
+<Docs title="Automatisation" description="Pilotez Lagsmith depuis des tests d’interface XCTest, l’outil en ligne de commande lagsmith, des liens lagsmith:// et une API HTTP locale.">
+  <p>Tout ce que vous faites depuis la barre des menus est aussi possible depuis des tests et des scripts : les tests de réseau lent et hors ligne peuvent donc tourner en CI.</p>
+  <h2>Assistant pour tests d’interface XCTest</h2>
+  <p>Réglez le réseau d’une app depuis un test d’interface avant de la lancer, pour que chaque test démarre dans les conditions dont il a besoin.</p>
+  <h2>Ligne de commande : <code>lagsmith</code></h2>
+  <p>L’outil en ligne de commande <code>lagsmith</code> pilote Lagsmith depuis le terminal et les scripts de CI.</p>
+  <p><code>lagsmith run</code> exécute une commande avec son propre réseau : seuls cette commande et les processus qu’elle lance sont concernés, et sa règle est supprimée à la fin. Elle accepte les mêmes options que <code>lagsmith set</code>, sans <code>--app</code>. <a href="/fr/throttle-python-script-mac">Ralentir un script Python</a>.</p>
   <pre><code>lagsmith run --preset 3G -- python3 fetch.py
 lagsmith run --failure timeout --hosts api.example.com -- pytest</code></pre>
-  <h2>URL scheme: <code>lagsmith://</code></h2>
-  <p>Open <code>lagsmith://</code> links to control Lagsmith from anywhere that can open a URL.</p>
-  <h2>HTTP API</h2>
-  <p>Lagsmith serves a local HTTP API on <code>127.0.0.1</code>, only reachable from your Mac.</p>
-  <h2>AI agents</h2>
-  <p>AI coding agents can use the built-in MCP server. <a href="/fr/docs/mcp">MCP setup</a>.</p>
+  <h2>Schéma d’URL : <code>lagsmith://</code></h2>
+  <p>Ouvrez des liens <code>lagsmith://</code> pour piloter Lagsmith depuis tout ce qui peut ouvrir une URL.</p>
+  <h2>API HTTP</h2>
+  <p>Lagsmith expose une API HTTP locale sur <code>127.0.0.1</code>, accessible uniquement depuis votre Mac.</p>
+  <h2>Agents IA</h2>
+  <p>Les agents de code IA peuvent utiliser le serveur MCP intégré. <a href="/fr/docs/mcp">Configuration de MCP</a>.</p>
 </Docs>

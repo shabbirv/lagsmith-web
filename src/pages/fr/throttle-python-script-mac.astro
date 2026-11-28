@@ -11,85 +11,85 @@ const lang: Lang = 'fr';
 const tr = ui(lang);
 
 const steps = [
-  { name: 'Install Lagsmith and the command', text: 'Install Lagsmith and allow its network extension. Then turn on Allow Automation in its menu bar menu, and click Install Command Line Tool… in the Automation Guide.' },
-  { name: 'Put lagsmith run in front of the command', text: 'Run lagsmith run --preset 3G -- python3 your_script.py. Any command works: python3, uv run, poetry run, pytest or a shell script.' },
-  { name: 'Watch it cope', text: 'The script and everything it starts get the slow or broken network. Other Python processes, your terminal and the rest of your Mac stay at full speed.' },
-  { name: 'Done', text: 'When the command ends, its rule is removed and nothing stays throttled.' },
+  { name: 'Installez Lagsmith et la commande', text: 'Installez Lagsmith et autorisez son extension réseau. Activez ensuite Autoriser l’automatisation dans son menu de la barre des menus, puis cliquez sur Installer l’outil en ligne de commande… dans le Guide d’automatisation.' },
+  { name: 'Placez lagsmith run devant la commande', text: 'Exécutez lagsmith run --preset 3G -- python3 your_script.py. N’importe quelle commande fonctionne : python3, uv run, poetry run, pytest ou un script shell.' },
+  { name: 'Observez comment il s’en sort', text: 'Le script et tout ce qu’il lance subissent le réseau lent ou défaillant. Les autres processus Python, votre terminal et le reste de votre Mac gardent leur pleine vitesse.' },
+  { name: 'Terminé', text: 'À la fin de la commande, sa règle est supprimée et plus rien n’est limité.' },
 ];
 
 const faq = [
-  { q: 'How do I simulate a slow network for a Python script on Mac?', a: 'Run it under <code>lagsmith run</code>, for example <code>lagsmith run --preset 3G -- python3 fetch.py</code>. Only that script and the processes it starts are slowed down, and the network goes back to normal when it ends.' },
-  { q: 'Do I need to set HTTPS_PROXY or install a certificate?', a: 'No. Lagsmith slows down the script’s real connections with a macOS network extension, so there is no proxy to configure and nothing to add to certifi, <code>REQUESTS_CA_BUNDLE</code> or <code>SSL_CERT_FILE</code>. It works the same for requests, httpx, aiohttp, urllib and anything else that opens a socket.' },
-  { q: 'Does it work with uv, pyenv, conda and virtual environments?', a: 'Yes. <code>lagsmith run</code> follows the process it starts and its children, not a particular Python, so it doesn’t matter which interpreter runs the script or where it’s installed.' },
-  { q: 'Can I make only my API fail, or time out?', a: 'Yes. Add <code>--hosts api.example.com</code> to limit the rule to some hosts, and <code>--failure timeout</code>, <code>refuse</code>, <code>drop</code> or <code>outages</code> to break those connections instead of slowing them. <a href="/fr/docs/failures">Failure modes</a>.' },
-  { q: 'Will it slow down my AI coding agent or other Python tools?', a: 'No. Unlike Network Link Conditioner, which slows the whole Mac, only the command you run is affected. Jupyter, pip, language servers and the agent driving your tests keep their full speed.' },
-  { q: 'Is it free?', a: SITE.beta
-    ? 'Lagsmith is free during the beta, with everything unlocked.'
-    : '<code>lagsmith run</code> is part of Lagsmith Pro, which the 14-day trial includes. After the trial, the free version still slows down Mac apps with the Edge preset. <a href="/fr/pricing">Pricing</a>.' },
+  { q: 'Comment simuler un réseau lent pour un script Python sur Mac ?', a: 'Lancez-le via <code>lagsmith run</code>, par exemple <code>lagsmith run --preset 3G -- python3 fetch.py</code>. Seuls ce script et les processus qu’il lance sont ralentis, et le réseau redevient normal à la fin.' },
+  { q: 'Faut-il définir HTTPS_PROXY ou installer un certificat ?', a: 'Non. Lagsmith ralentit les vraies connexions du script grâce à une extension réseau macOS : aucun proxy à configurer et rien à ajouter à certifi, <code>REQUESTS_CA_BUNDLE</code> ou <code>SSL_CERT_FILE</code>. Cela fonctionne de la même façon pour requests, httpx, aiohttp, urllib et tout ce qui ouvre un socket.' },
+  { q: 'Cela fonctionne-t-il avec uv, pyenv, conda et les environnements virtuels ?', a: 'Oui. <code>lagsmith run</code> suit le processus qu’il lance et ses enfants, pas un Python en particulier : peu importe l’interpréteur qui exécute le script ou son emplacement.' },
+  { q: 'Peut-on faire échouer ou expirer uniquement son API ?', a: 'Oui. Ajoutez <code>--hosts api.example.com</code> pour limiter la règle à certains hôtes, et <code>--failure timeout</code>, <code>refuse</code>, <code>drop</code> ou <code>outages</code> pour casser ces connexions au lieu de les ralentir. <a href="/fr/docs/failures">Modes de défaillance</a>.' },
+  { q: 'Cela ralentira-t-il mon agent de code IA ou mes autres outils Python ?', a: 'Non. Contrairement à Network Link Conditioner, qui ralentit tout le Mac, seule la commande lancée est concernée. Jupyter, pip, les serveurs de langage et l’agent qui pilote vos tests gardent leur pleine vitesse.' },
+  { q: 'Est-ce gratuit ?', a: SITE.beta
+    ? 'Lagsmith est gratuit pendant la bêta, avec tout débloqué.'
+    : '<code>lagsmith run</code> fait partie de Lagsmith Pro, inclus dans l’essai de 14 jours. Après l’essai, la version gratuite ralentit toujours les apps Mac avec le préréglage Edge. <a href="/fr/pricing">Tarifs</a>.' },
 ];
 ---
 <Base
-  title="Simulate a slow network for a Python script on Mac"
-  description="Test how a Python script, API client or pytest suite copes with 3G, high latency, packet loss and timeouts on your Mac: one command, no proxy settings, no certificates."
-  breadcrumbs={[{ name: 'Throttle a Python script', href: '/fr/throttle-python-script-mac' }]}
+  title="Simuler un réseau lent pour un script Python sur Mac"
+  description="Testez un script Python, un client d’API ou une suite pytest face à la 3G, la latence, la perte de paquets et les timeouts sur Mac : une commande, sans proxy ni certificat."
+  breadcrumbs={[{ name: 'Limiter un script Python', href: '/fr/throttle-python-script-mac' }]}
   jsonLd={[
     appSchema(lang),
-    howToSchema('How to slow down a Python script on a Mac with Lagsmith', 'Give one script, and only that script, a slow or failing network.', steps),
+    howToSchema('Comment ralentir un script Python sur Mac avec Lagsmith', 'Donnez à un script, et à lui seul, un réseau lent ou défaillant.', steps),
     faqSchema(faq),
   ]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Slow down a Python script’s network on your Mac</h1>
-      <p class="lead">Your script talks to an API that answers in 40 ms on your desk. In production it runs over a flaky connection, an overloaded upstream or a VPN on the other side of the world. Run it on 3G, with packet loss or with timeouts, without touching its code and without slowing anything else on your Mac.</p>
-      <CodeBlock label="One script, on 3G" code="lagsmith run --preset 3G -- python3 fetch.py" />
+      <h1>Ralentir le réseau d’un script Python sur votre Mac</h1>
+      <p class="lead">Votre script interroge une API qui répond en 40 ms sur votre poste. En production, il tourne sur une connexion instable, derrière un service amont surchargé ou un VPN à l’autre bout du monde. Lancez-le en 3G, avec de la perte de paquets ou des timeouts, sans toucher à son code et sans rien ralentir d’autre sur votre Mac.</p>
+      <CodeBlock label="Un script, en 3G" code="lagsmith run --preset 3G -- python3 fetch.py" />
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
 
   <section class="section" style="padding-top: 24px">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">Why test a script on a bad network</h2>
-      <p>Code that calls the network is usually written and tested on a fast, reliable connection, so the slow paths never run. A bad network is where these show up:</p>
+      <h2 style="margin-top: 0">Pourquoi tester un script sur un mauvais réseau</h2>
+      <p>Le code qui utilise le réseau est généralement écrit et testé sur une connexion rapide et fiable : les chemins lents ne sont jamais exécutés. C’est sur un mauvais réseau que ces problèmes apparaissent :</p>
       <ul>
-        <li><strong>Missing timeouts.</strong> <code>requests</code> waits forever by default, so a script that never sets <code>timeout=</code> hangs instead of failing.</li>
-        <li><strong>Retries that don’t retry,</strong> or retry so fast that they give up before the network comes back.</li>
-        <li><strong>Timeouts that are too tight</strong> for a large upload on a slow link.</li>
-        <li><strong>Half-finished work</strong> when a connection drops in the middle of a download or a batch of writes.</li>
+        <li><strong>Timeouts manquants.</strong> Par défaut, <code>requests</code> attend indéfiniment : un script qui ne définit jamais <code>timeout=</code> reste bloqué au lieu d’échouer.</li>
+        <li><strong>Des nouvelles tentatives qui n’en sont pas,</strong> ou si rapides qu’elles abandonnent avant le retour du réseau.</li>
+        <li><strong>Des timeouts trop serrés</strong> pour un gros envoi sur un lien lent.</li>
+        <li><strong>Du travail à moitié fait</strong> quand une connexion se coupe au milieu d’un téléchargement ou d’une série d’écritures.</li>
       </ul>
 
-      <h2>The usual ways, and their catches</h2>
+      <h2>Les méthodes habituelles, et leurs pièges</h2>
       <ul>
-        <li><strong>Mocking in tests</strong> (<code>responses</code>, <code>respx</code>, <code>unittest.mock</code>) is fast and repeatable, but it fakes the library rather than the network, so real connection set-up, TLS and slow reads never happen.</li>
-        <li><strong>A proxy</strong> like mitmproxy, Charles or Proxyman can throttle, but the script has to be pointed at it with <code>HTTPS_PROXY</code>, and HTTPS needs the proxy’s certificate in certifi, <code>REQUESTS_CA_BUNDLE</code> or <code>SSL_CERT_FILE</code>. Libraries that ignore proxy settings aren’t covered at all.</li>
-        <li><strong>Toxiproxy</strong> is great between services you run yourself, but you change the address your code connects to, and it can’t sit in front of a third-party API over HTTPS without more set-up.</li>
-        <li><strong>Network Link Conditioner</strong> slows down the real network, but for the whole Mac: pip, Jupyter, your editor and the AI agent running your tests crawl too. <a href="/fr/network-link-conditioner">How it works</a>.</li>
+        <li><strong>Les mocks dans les tests</strong> (<code>responses</code>, <code>respx</code>, <code>unittest.mock</code>) sont rapides et reproductibles, mais ils simulent la bibliothèque plutôt que le réseau : l’établissement réel des connexions, le TLS et les lectures lentes n’ont jamais lieu.</li>
+        <li><strong>Un proxy</strong> comme mitmproxy, Charles ou Proxyman peut limiter le débit, mais il faut y diriger le script avec <code>HTTPS_PROXY</code>, et le HTTPS exige le certificat du proxy dans certifi, <code>REQUESTS_CA_BUNDLE</code> ou <code>SSL_CERT_FILE</code>. Les bibliothèques qui ignorent les réglages de proxy ne sont pas couvertes du tout.</li>
+        <li><strong>Toxiproxy</strong> est excellent entre des services que vous exécutez vous-même, mais il faut changer l’adresse à laquelle votre code se connecte, et il ne peut pas s’intercaler devant une API tierce en HTTPS sans configuration supplémentaire.</li>
+        <li><strong>Network Link Conditioner</strong> ralentit le vrai réseau, mais pour tout le Mac : pip, Jupyter, votre éditeur et l’agent IA qui exécute vos tests rament aussi. <a href="/fr/network-link-conditioner">Son fonctionnement</a>.</li>
       </ul>
 
-      <h2>One command, only that command</h2>
-      <p><code>lagsmith run</code> starts your command with its own network conditions. Lagsmith’s network extension sees which process opens each connection, so it slows down the command and the processes it starts, and nothing else.</p>
-      <CodeBlock label="Slow, lossy and far away" code="lagsmith run --down 256 --up 64 --latency 800 --loss 2 -- uv run sync.py" />
-      <CodeBlock label="Only your API times out; everything else works" code="lagsmith run --failure timeout --hosts api.example.com -- pytest tests/test_client.py" />
-      <CodeBlock label="Connections cut after 3 seconds, mid-download" code="lagsmith run --failure drop --after 3 -- python3 download.py" />
+      <h2>Une commande, et seulement elle</h2>
+      <p><code>lagsmith run</code> lance votre commande avec ses propres conditions réseau. L’extension réseau de Lagsmith sait quel processus ouvre chaque connexion : elle ralentit la commande et les processus qu’elle lance, et rien d’autre.</p>
+      <CodeBlock label="Lent, avec pertes et lointain" code="lagsmith run --down 256 --up 64 --latency 800 --loss 2 -- uv run sync.py" />
+      <CodeBlock label="Seule votre API expire ; tout le reste fonctionne" code="lagsmith run --failure timeout --hosts api.example.com -- pytest tests/test_client.py" />
+      <CodeBlock label="Connexions coupées après 3 secondes, en plein téléchargement" code="lagsmith run --failure drop --after 3 -- python3 download.py" />
       <ul>
-        <li><strong>Any Python:</strong> Homebrew, python.org, uv, pyenv, conda and virtual environments, because it follows the process, not the interpreter.</li>
-        <li><strong>Any library:</strong> requests, httpx, aiohttp, urllib, boto3 and gRPC all open ordinary connections, so there’s nothing to configure in code.</li>
-        <li><strong>No proxy settings, no certificates.</strong> HTTPS stays end to end.</li>
-        <li><strong>Back to normal when it ends.</strong> The rule is removed when the command exits, even after Ctrl-C, and the command’s exit code is passed through, so it fits test runs and CI.</li>
-        <li><strong>See what happened:</strong> the run shows up in Lagsmith’s window, with each connection the script made.</li>
+        <li><strong>N’importe quel Python :</strong> Homebrew, python.org, uv, pyenv, conda et environnements virtuels, car il suit le processus, pas l’interpréteur.</li>
+        <li><strong>N’importe quelle bibliothèque :</strong> requests, httpx, aiohttp, urllib, boto3 et gRPC ouvrent tous des connexions ordinaires : rien à configurer dans le code.</li>
+        <li><strong>Ni réglage de proxy, ni certificat.</strong> Le HTTPS reste de bout en bout.</li>
+        <li><strong>Retour à la normale à la fin.</strong> La règle est supprimée quand la commande se termine, même après Ctrl-C, et le code de sortie de la commande est transmis : idéal pour les tests et la CI.</li>
+        <li><strong>Voir ce qui s’est passé :</strong> l’exécution apparaît dans la fenêtre de Lagsmith, avec chaque connexion ouverte par le script.</li>
       </ul>
-      <p>Presets are Edge, 3G, DSL, LTE, WiFi, Very Bad Network and 100% Loss, or set <code>--down</code> and <code>--up</code> (kbps), <code>--latency</code> and <code>--jitter</code> (ms) and <code>--loss</code> (%). Failures are <code>timeout</code>, <code>refuse</code> (with <code>--percent</code>), <code>drop</code> (with <code>--after</code>) and <code>outages</code> (with <code>--online</code> and <code>--offline</code>). <a href="/fr/docs/automation">Every option</a>.</p>
+      <p>Les préréglages sont Edge, 3G, DSL, LTE, WiFi, Very Bad Network et 100% Loss ; vous pouvez aussi définir <code>--down</code> et <code>--up</code> (kbps), <code>--latency</code> et <code>--jitter</code> (ms) et <code>--loss</code> (%). Les défaillances sont <code>timeout</code>, <code>refuse</code> (avec <code>--percent</code>), <code>drop</code> (avec <code>--after</code>) et <code>outages</code> (avec <code>--online</code> et <code>--offline</code>). <a href="/fr/docs/automation">Toutes les options</a>.</p>
 
-      <h2>How to slow down a Python script with Lagsmith</h2>
+      <h2>Ralentir un script Python avec Lagsmith</h2>
       <ol class="steps">
         {steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}
       </ol>
-      <p>Processes that detach themselves to run in the background, like a daemon that forks away from the command, aren’t followed. For a long-running service, add its app or executable in Lagsmith’s window instead.</p>
+      <p>Les processus qui se détachent pour tourner en arrière-plan, comme un démon qui se sépare de la commande par fork, ne sont pas suivis. Pour un service de longue durée, ajoutez plutôt son app ou son exécutable dans la fenêtre de Lagsmith.</p>
 
-      <h2>In pytest and CI</h2>
-      <p>Wrap the whole run, or just the tests that talk to the network:</p>
-      <CodeBlock label="The network tests on a very bad network" code="lagsmith run --preset 'Very Bad Network' -- pytest -m network" />
-      <p>Because only the command is affected, the test runner’s own downloads, your dev server and any coding agent driving the tests stay at full speed. Agents like Claude Code, Cursor and Codex can run <code>lagsmith run</code> themselves, or use Lagsmith’s <a href="/fr/ai-agents-network-testing">MCP server</a>.</p>
+      <h2>Dans pytest et la CI</h2>
+      <p>Englobez toute l’exécution, ou seulement les tests qui utilisent le réseau :</p>
+      <CodeBlock label="Les tests réseau sur un très mauvais réseau" code="lagsmith run --preset 'Very Bad Network' -- pytest -m network" />
+      <p>Comme seule la commande est concernée, les téléchargements du lanceur de tests, votre serveur de développement et tout agent de code qui pilote les tests restent à pleine vitesse. Des agents comme Claude Code, Cursor et Codex peuvent lancer <code>lagsmith run</code> eux-mêmes, ou utiliser le <a href="/fr/ai-agents-network-testing">serveur MCP</a> de Lagsmith.</p>
 
       <Faq items={faq} />
     </div>

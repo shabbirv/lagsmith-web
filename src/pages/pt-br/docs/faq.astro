@@ -7,20 +7,20 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'pt-br';
 const tr = ui(lang);
 const faq = [
-  { q: 'Does Lagsmith slow down my whole Mac?', a: 'No. Only the apps you pick. Everything else stays at full speed.' },
-  { q: 'Does it work with the iOS Simulator?', a: 'Yes, per app and even per simulator device.' },
-  { q: 'Does it work on a physical iPhone?', a: 'No. Lagsmith works on Mac apps and iOS Simulator apps. On a physical device, use Network Link Conditioner in Settings › Developer.' },
-  { q: 'Do I need certificates or proxy settings?', a: 'No.' },
-  { q: 'Why does it need a network extension?', a: 'A network extension is how macOS lets an app control network traffic. macOS asks you to allow it once.' },
-  { q: 'Which macOS versions are supported?', a: `${tr.site.minMacOS}, on Apple silicon and Intel.` },
-  { q: 'Does Lagsmith send my data anywhere?', a: 'Your traffic never leaves your Mac, and there is no account. The app sends anonymous usage statistics, such as which features are used, and never hosts, URLs or request contents. <a href="/pt-br/privacy">Privacy</a>.' },
+  { q: 'O Lagsmith deixa o Mac inteiro lento?', a: 'Não. Só os apps que você escolher. Todo o resto continua na velocidade máxima.' },
+  { q: 'Funciona com o Simulador do iOS?', a: 'Sim, por app e até por dispositivo simulado.' },
+  { q: 'Funciona em um iPhone físico?', a: 'Não. O Lagsmith funciona em apps do Mac e apps do Simulador do iOS. Em um dispositivo físico, use o Network Link Conditioner em Ajustes › Desenvolvedor.' },
+  { q: 'Preciso de certificados ou de configurar proxy?', a: 'Não.' },
+  { q: 'Por que ele precisa de uma extensão de rede?', a: 'A extensão de rede é a forma como o macOS deixa um app controlar o tráfego de rede. O macOS pede que você a permita uma única vez.' },
+  { q: 'Quais versões do macOS são compatíveis?', a: `${tr.site.minMacOS}, em Apple silicon e Intel.` },
+  { q: 'O Lagsmith envia meus dados para algum lugar?', a: 'Seu tráfego nunca sai do seu Mac, e não há conta. O app envia estatísticas de uso anônimas, como quais recursos são usados, e nunca hosts, URLs nem o conteúdo das requisições. <a href="/pt-br/privacy">Privacidade</a>.' },
   SITE.beta
-    ? { q: 'Is Lagsmith free?', a: `Yes, during the beta, with everything unlocked. ${tr.site.betaPromise}` }
-    : { q: 'What does the free version include?', a: 'Watch any app, see its last 50 requests and its connections, and slow it down with the Edge preset.' },
-  ...(SITE.beta ? [] : [{ q: 'I used Lagsmith during the beta. Do I have to pay?', a: `No. ${tr.site.betaSupporters}` }]),
-  { q: 'Can I use Lagsmith alongside Network Link Conditioner?', a: 'Yes, but if Network Link Conditioner is on it slows down the whole Mac, including apps Lagsmith leaves alone.' },
+    ? { q: 'O Lagsmith é grátis?', a: `Sim, durante o beta, com tudo desbloqueado. ${tr.site.betaPromise}` }
+    : { q: 'O que a versão gratuita inclui?', a: 'Observar qualquer app, ver as últimas 50 requisições e as conexões dele, e deixá-lo lento com a predefinição Edge.' },
+  ...(SITE.beta ? [] : [{ q: 'Usei o Lagsmith durante o beta. Preciso pagar?', a: `Não. ${tr.site.betaSupporters}` }]),
+  { q: 'Posso usar o Lagsmith junto com o Network Link Conditioner?', a: 'Sim, mas se o Network Link Conditioner estiver ativado, ele deixa o Mac inteiro lento, incluindo os apps em que o Lagsmith não mexe.' },
 ];
 ---
-<Docs title="FAQ" description="Answers to common questions about Lagsmith." jsonLd={[faqSchema(faq)]}>
+<Docs title="Perguntas frequentes" description="Respostas às dúvidas mais comuns sobre o Lagsmith." jsonLd={[faqSchema(faq)]}>
   <Faq items={faq} title="" />
 </Docs>

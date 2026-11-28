@@ -6,29 +6,29 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'pt-br';
 const tr = ui(lang);
 const steps = [
-  { name: 'Download and install', text: 'Download Lagsmith, move it to Applications and open it. Its icon appears in the menu bar.' },
-  { name: 'Allow the network extension', text: 'macOS asks you to allow Lagsmith’s network extension. Open System Settings when prompted and allow it. You only do this once.' },
-  { name: 'Pick an app', text: 'Click the menu bar icon and pick a running Mac app or an app in a booted iOS Simulator.' },
-  { name: 'Choose conditions', text: 'Choose a preset such as 3G, or a failure mode such as Airplane Mode. Only that app is affected.' },
+  { name: 'Baixe e instale', text: 'Baixe o Lagsmith, mova-o para Aplicativos e abra-o. O ícone dele aparece na barra de menus.' },
+  { name: 'Permita a extensão de rede', text: 'O macOS pede que você permita a extensão de rede do Lagsmith. Abra os Ajustes do Sistema quando for solicitado e permita. Você só faz isso uma vez.' },
+  { name: 'Escolha um app', text: 'Clique no ícone da barra de menus e escolha um app do Mac em execução ou um app em um Simulador do iOS iniciado.' },
+  { name: 'Escolha as condições', text: 'Escolha uma predefinição como 3G, ou um modo de falha como o Modo Avião. Só aquele app é afetado.' },
 ];
 ---
-<Docs title="Getting started" description="Install Lagsmith, allow its network extension in System Settings, and slow down your first app." jsonLd={[howToSchema('Get started with Lagsmith', 'Install Lagsmith and slow down one app.', steps)]}>
-  <p>Lagsmith needs {tr.site.minMacOS}, on Apple silicon or Intel.</p>
+<Docs title="Primeiros passos" description="Instale o Lagsmith, permita a extensão de rede nos Ajustes do Sistema e deixe seu primeiro app lento." jsonLd={[howToSchema('Comece a usar o Lagsmith', 'Instale o Lagsmith e deixe um app lento.', steps)]}>
+  <p>O Lagsmith requer {tr.site.minMacOS}, em Apple silicon ou Intel.</p>
   <ol class="steps">{steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}</ol>
-  <h2>About the network extension</h2>
-  <p>To control one app’s network without touching the rest of the Mac, Lagsmith installs a network extension. This is the standard way macOS lets apps work with network traffic, and macOS always asks you to approve it. Lagsmith can’t throttle anything until it is allowed.</p>
-  <p>If you missed the prompt, see <a href="/pt-br/docs/troubleshooting">troubleshooting</a>.</p>
+  <h2>Sobre a extensão de rede</h2>
+  <p>Para controlar a rede de um app sem mexer no resto do Mac, o Lagsmith instala uma extensão de rede. É a forma padrão como o macOS deixa os apps trabalharem com tráfego de rede, e o macOS sempre pede a sua aprovação. O Lagsmith não consegue limitar nada até ela ser permitida.</p>
+  <p>Se você perdeu o aviso, veja a <a href="/pt-br/docs/troubleshooting">solução de problemas</a>.</p>
   {SITE.beta ? <>
-  <h2>The beta</h2>
-  <p>Lagsmith is free during the beta, with everything unlocked. {tr.site.betaPromise} <a href="/pt-br/pricing">About the beta</a>.</p>
+  <h2>O beta</h2>
+  <p>O Lagsmith é grátis durante o beta, com tudo desbloqueado. {tr.site.betaPromise} <a href="/pt-br/pricing">Sobre o beta</a>.</p>
   </> : <>
-  <h2>Your trial</h2>
-  <p>Every install starts with a 14-day Pro trial with everything unlocked. After that, the free version keeps working. <a href="/pt-br/pricing">Pricing</a>.</p>
+  <h2>Seu período de teste</h2>
+  <p>Toda instalação começa com um teste de 14 dias do Pro, com tudo desbloqueado. Depois disso, a versão gratuita continua funcionando. <a href="/pt-br/pricing">Preços</a>.</p>
   </>}
-  <h2>Next</h2>
+  <h2>Próximos passos</h2>
   <ul>
-    <li><a href="/pt-br/docs/conditions">Presets and custom conditions</a></li>
-    <li><a href="/pt-br/docs/failures">Failure modes</a></li>
-    <li><a href="/pt-br/docs/monitoring">Request monitoring</a></li>
+    <li><a href="/pt-br/docs/conditions">Predefinições e condições personalizadas</a></li>
+    <li><a href="/pt-br/docs/failures">Modos de falha</a></li>
+    <li><a href="/pt-br/docs/monitoring">Monitoramento de requisições</a></li>
   </ul>
 </Docs>

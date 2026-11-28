@@ -8,24 +8,24 @@ const lang: Lang = 'pt-br';
 const tr = ui(lang);
 
 const rows = [
-  ['How it works', 'HTTP proxy: traffic is routed through Charles', 'Per-app network control, no proxy'],
-  ['Throttling', 'Throttles everything going through the proxy', 'Throttles only the apps you choose'],
-  ['HTTPS', 'Install and trust Charles’s root certificate to see HTTPS', 'Sees simulator requests with no certificate or proxy settings'],
-  ['Failures', 'Rewrite, map and breakpoint requests', 'Airplane Mode, refused connections, time-outs, dropped connections, outages that come and go, fail or mock one endpoint'],
-  ['Offline in the simulator', 'Not a device-like offline state', 'NWPathMonitor and SCNetworkReachability report no network'],
-  ['Physical devices', 'Yes, by pointing the device at the proxy', 'Mac apps and iOS Simulator apps'],
+  ['Como funciona', 'Proxy HTTP: o tráfego passa pelo Charles', 'Controle de rede por app, sem proxy'],
+  ['Limitação de banda', 'Limita tudo o que passa pelo proxy', 'Limita só os apps que você escolher'],
+  ['HTTPS', 'É preciso instalar o certificado raiz do Charles e confiar nele para ver HTTPS', 'Vê as requisições do simulador sem certificado nem configuração de proxy'],
+  ['Falhas', 'Rewrite, map e breakpoints em requisições', 'Modo Avião, conexões recusadas, tempo esgotado, conexões interrompidas, quedas intermitentes, falha ou simulação de um endpoint'],
+  ['Offline no simulador', 'Não é um estado offline como o de um dispositivo', 'NWPathMonitor e SCNetworkReachability informam que não há rede'],
+  ['Dispositivos físicos', 'Sim, configurando o dispositivo para usar o proxy', 'Apps do Mac e apps do Simulador do iOS'],
 ];
 ---
 <Base
-  title="Charles Proxy throttling alternative for iOS Simulator and Mac"
-  description="Lagsmith vs. Charles Proxy for network throttling: throttle one app instead of everything through a proxy, without installing certificates, with Airplane Mode and failure modes."
-  breadcrumbs={[{ name: 'Compare', href: '/pt-br/network-link-conditioner-alternative' }, { name: 'Lagsmith vs. Charles Proxy', href: '/pt-br/vs/charles-proxy' }]}
+  title="Alternativa ao Charles Proxy para limitar a rede no iOS e no Mac"
+  description="Lagsmith vs. Charles Proxy para limitar a rede: limite um app em vez de tudo via proxy, sem instalar certificados, com Modo Avião e modos de falha."
+  breadcrumbs={[{ name: 'Comparar', href: '/pt-br/network-link-conditioner-alternative' }, { name: 'Lagsmith vs. Charles Proxy', href: '/pt-br/vs/charles-proxy' }]}
   jsonLd={[appSchema(lang)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Lagsmith vs. Charles Proxy for throttling</h1>
-      <p class="lead">Charles Proxy is a long-standing HTTP debugging proxy, and its throttling is popular with iOS developers. If throttling is what you mostly use Charles for, Lagsmith is a simpler Charles Proxy throttling alternative: per app, no proxy and no certificates.</p>
+      <h1>Lagsmith vs. Charles Proxy para limitar a rede</h1>
+      <p class="lead">O Charles Proxy é um proxy de depuração HTTP veterano, e o recurso de limitar a rede dele é popular entre desenvolvedores iOS. Se você usa o Charles principalmente para limitar a rede, o Lagsmith é uma alternativa mais simples: por app, sem proxy e sem certificados.</p>
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
@@ -39,16 +39,16 @@ const rows = [
       </div>
     </div>
     <div class="wrap narrow">
-      <h2>When Charles is the better fit</h2>
-      <p>Charles is great for deep HTTP debugging: breakpoints, rewriting, mapping requests to local files, and inspecting traffic from physical devices. Many developers use both.</p>
-      <h2>When to use Lagsmith</h2>
+      <h2>Quando o Charles é a melhor opção</h2>
+      <p>O Charles é ótimo para depuração HTTP a fundo: breakpoints, reescrita, mapeamento de requisições para arquivos locais e inspeção do tráfego de dispositivos físicos. Muitos desenvolvedores usam os dois.</p>
+      <h2>Quando usar o Lagsmith</h2>
       <ul>
-        <li>You want to slow down one app, not everything going through a proxy.</li>
-        <li>You don’t want to install and trust a root certificate in each simulator.</li>
-        <li>You need real offline behaviour, time-outs and dropped connections, not only slow responses.</li>
-        <li>You want an AI agent or UI test to control the network.</li>
+        <li>Você quer deixar lento um app, não tudo o que passa por um proxy.</li>
+        <li>Você não quer instalar e confiar em um certificado raiz em cada simulador.</li>
+        <li>Você precisa de comportamento offline real, tempo esgotado e conexões interrompidas, não só respostas lentas.</li>
+        <li>Você quer que um agente de IA ou um teste de UI controle a rede.</li>
       </ul>
-      <p>Lagsmith exports requests as HAR, which opens in Charles. See also <a href="/pt-br/network-link-conditioner-alternative">Lagsmith vs. Network Link Conditioner</a> and <a href="/pt-br/vs/proxyman">Lagsmith vs. Proxyman</a>.</p>
+      <p>O Lagsmith exporta as requisições como HAR, que abre no Charles. Veja também <a href="/pt-br/network-link-conditioner-alternative">Lagsmith vs. Network Link Conditioner</a> e <a href="/pt-br/vs/proxyman">Lagsmith vs. Proxyman</a>.</p>
     </div>
   </section>
   <Cta />

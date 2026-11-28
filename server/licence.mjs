@@ -218,7 +218,12 @@ async function launchCouponValid() {
   return couponCache.valid;
 }
 
-async function createCheckout() {
+// Site languages with their own pages (/de/thanks). Keep in step with src/i18n/locales.ts.
+const SITE_LANGS = ['de', 'es', 'fr', 'ja', 'ko', 'pt-br', 'ru', 'zh'];
+
+/** Creates a Stripe Checkout Session that returns to the buyer's language's pages. */
+async function createCheckout(lang = '') {
+  const prefix = SITE_LANGS.includes(lang) ? `/${lang}` : '';
   const launch = launchOfferRunning() && (await launchCouponValid());
   const session = await stripe('POST', '/checkout/sessions', {
     mode: 'payment',
@@ -227,8 +232,8 @@ async function createCheckout() {
     ...(launch ? { discounts: [{ coupon: env.STRIPE_LAUNCH_COUPON }] } : { allow_promotion_codes: true }),
     metadata: { lagsmith: 'pro' },
     payment_intent_data: { metadata: { lagsmith: 'pro' } },
-    success_url: `${SITE}/thanks?session={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${SITE}/pricing`,
+    success_url: `${SITE}${prefix}/thanks?session={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${SITE}${prefix}/pricing`,
   });
   return session.url;
 }
@@ -510,7 +515,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && url.pathname === '/api/checkout') {
       if (!stripeEnabled()) return json(res, 503, { error: 'checkout unavailable' });
       if (limited(`checkout:${clientIp(req)}`, 20, 3600_000)) return json(res, 429, { error: 'too many requests' });
-      return json(res, 200, { url: await createCheckout() });
+      return json(res, 200, { url: await createCheckout(url.searchParams.get('lang') ?? '') });
     }
 
     if (req.method === 'GET' && url.pathname === '/api/licence') {

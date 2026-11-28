@@ -192,7 +192,13 @@ ol.steps > li::before { content: counter(step); position: absolute; left: 0; top
 .lang-menu summary { list-style: none; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; color: var(--muted); font-size: 0.85rem; font-weight: 600; padding: 4px 2px; border-radius: 6px; }
 .lang-menu summary::-webkit-details-marker { display: none; }
 .lang-menu summary:hover, .lang-menu[open] summary { color: var(--text); }
-.lang-menu svg { fill: none; stroke: currentColor; stroke-width: 1.3; }
+.lang-menu svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+/* Phones: the globe alone, so the header fits. */
+@media (max-width: 480px) {
+  .lang-menu .lang-code { display: none; }
+  /* The logo alone, so translated menu labels fit beside it. */
+  .site-header .brand-name { display: none; }
+}
 .lang-menu ul { position: absolute; right: 0; top: calc(100% + 8px); margin: 0; padding: 6px; list-style: none; min-width: 190px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 12px 32px -12px rgba(15, 26, 43, 0.25); z-index: 20; }
 .lang-menu li a { display: block; padding: 6px 10px; border-radius: 5px; color: var(--text); }
 .lang-menu li a:hover { background: var(--bg-soft); }

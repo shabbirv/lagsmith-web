@@ -118,7 +118,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href={home}><img src="/icon-256.png" alt="" width="38" height="38" />Lagsmith</a>
+        <a class="brand" href={home} aria-label="Lagsmith"><img src="/icon-256.png" alt="" width="38" height="38" /><span class="brand-name">Lagsmith</span></a>
         <nav class="nav" aria-label={t.nav.mainLabel}>
           {nav.map((n) => (
             <a href={n.href} class={n.cls} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>

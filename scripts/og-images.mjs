@@ -34,7 +34,7 @@ async function htmlFiles(dir) {
 
 // DejaVu covers Latin and Cyrillic; CJK titles need their own font (regular weight only).
 const FONTS = {
-  ja: '/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf',
+  ja: '/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf',
   cjk: '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc',
 };
 function titleFont(title, lang) {
@@ -49,6 +49,8 @@ function draw(title, out, font = 'DejaVu-Sans-Bold') {
     '(', icon, '-resize', '220x220', ')', '-geometry', '+90+205', '-composite',
     '-font', 'DejaVu-Sans-Bold', '-fill', '#5CE6FF', '-pointsize', '30', '-annotate', '+380+150', 'Lagsmith',
     '(', '-size', '720x300', '-background', 'none', '-fill', 'white', '-font', font,
+    // The CJK fonts have no bold; a thin outline gives them about the same weight.
+    ...(font === 'DejaVu-Sans-Bold' ? [] : ['-stroke', 'white', '-strokewidth', '1.5']),
     '-pointsize', '56', '-interline-spacing', '6', '-gravity', 'West', `caption:${title}`, ')',
     '-gravity', 'NorthWest', '-geometry', '+380+175', '-composite',
     '-font', 'DejaVu-Sans', '-fill', '#9FB0C6', '-pointsize', '24', '-annotate', '+380+540', 'lagsmith.com',

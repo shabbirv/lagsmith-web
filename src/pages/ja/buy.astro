@@ -23,28 +23,28 @@ const checkout = {
   discountId: launch.regularLabel ? SITE.paddle.launchDiscountId : null,
 };
 ---
-<Base title={SITE.beta ? 'Lagsmith is free during the beta' : 'Buy Lagsmith Pro'} description="Buy Lagsmith Pro." noindex>
+<Base title={SITE.beta ? 'Lagsmithはベータ期間中は無料です' : 'Lagsmith Proを購入'} description="Lagsmith Proを購入します。" noindex>
   <section class="page-head center">
     <div class="wrap narrow">
-      <h1>{SITE.beta ? 'Lagsmith is free during the beta' : 'Buy Lagsmith Pro'}</h1>
+      <h1>{SITE.beta ? 'Lagsmithはベータ期間中は無料です' : 'Lagsmith Proを購入'}</h1>
       <p class="lead" hidden={SITE.beta}>
         {launch.regularLabel
-          ? <><s class="muted">{launch.regularLabel}</s> <strong>{launch.label}</strong> launch price until {launch.launchEndsLabel}. One-time purchase with a year of updates.</>
-          : <><strong>{launch.label}</strong>, one-time purchase with a year of updates.</>}
+          ? <><s class="muted">{launch.regularLabel}</s> {launch.launchEndsLabel}までのローンチ価格<strong>{launch.label}</strong>。1年間のアップデート付きの買い切りです。</>
+          : <><strong>{launch.label}</strong>、1年間のアップデート付きの買い切りです。</>}
       </p>
 
       <div id="checkout-ready" hidden>
-        <div class="actions"><button class="btn btn-primary" id="open-checkout" type="button">Continue to checkout</button></div>
-        <p id="checkout-error" class="muted" role="alert" hidden>We couldn’t open checkout. Please try again, or email <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>.</p>
-        <p class="muted" style="font-size: 0.9rem">Payments are handled by {reseller(lang).name}, our reseller. Tax is calculated at checkout. <a href="/ja/refunds">{SITE.legal.refundDays}-day refunds</a>, no questions asked.</p>
+        <div class="actions"><button class="btn btn-primary" id="open-checkout" type="button">購入手続きに進む</button></div>
+        <p id="checkout-error" class="muted" role="alert" hidden>購入手続きを開けませんでした。もう一度お試しいただくか、<a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>までメールでお問い合わせください。</p>
+        <p class="muted" style="font-size: 0.9rem">お支払いは販売代理店の{reseller(lang).name}が処理します。税金は購入手続き時に計算されます。理由を問わず<a href="/ja/refunds">{SITE.legal.refundDays}日以内なら返金</a>できます。</p>
       </div>
 
       <div id="checkout-off">
         {SITE.beta
-          ? <p>There’s nothing to buy: everything is unlocked, with no account or licence key. {tr.site.betaPromise}</p>
-          : <p>Lagsmith Pro purchases open soon. In the meantime, every install includes a 14-day Pro trial.</p>}
+          ? <p>購入の必要はありません。アカウントもライセンスキーもなしで、すべての機能がロック解除されています。{tr.site.betaPromise}</p>
+          : <p>Lagsmith Proの販売はまもなく開始します。それまでの間も、インストールすると14日間のProトライアルをお使いいただけます。</p>}
         <div class="actions"><DownloadButton /></div>
-        <p class="muted">Questions? <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
+        <p class="muted">ご質問は<a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>まで</p>
       </div>
     </div>
   </section>
@@ -61,7 +61,7 @@ const checkout = {
 
         const open = async () => {
           button.disabled = true;
-          button.textContent = 'Opening checkout…';
+          button.textContent = '購入手続きを開いています…';
           error.hidden = true;
           try {
             const res = await fetch('/api/checkout?lang=ja', { method: 'POST' });
@@ -74,7 +74,7 @@ const checkout = {
             location.replace(url);
           } catch {
             button.disabled = false;
-            button.textContent = 'Continue to checkout';
+            button.textContent = '購入手続きに進む';
             error.hidden = false;
           }
         };

@@ -6,29 +6,29 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'ja';
 const tr = ui(lang);
 const steps = [
-  { name: 'Download and install', text: 'Download Lagsmith, move it to Applications and open it. Its icon appears in the menu bar.' },
-  { name: 'Allow the network extension', text: 'macOS asks you to allow Lagsmith’s network extension. Open System Settings when prompted and allow it. You only do this once.' },
-  { name: 'Pick an app', text: 'Click the menu bar icon and pick a running Mac app or an app in a booted iOS Simulator.' },
-  { name: 'Choose conditions', text: 'Choose a preset such as 3G, or a failure mode such as Airplane Mode. Only that app is affected.' },
+  { name: 'ダウンロードしてインストールする', text: 'Lagsmithをダウンロードし、「アプリケーション」フォルダに移動して開きます。メニューバーにアイコンが表示されます。' },
+  { name: 'ネットワーク機能拡張を許可する', text: 'macOSからLagsmithのネットワーク機能拡張の許可を求められます。表示されたらシステム設定を開いて許可してください。これは一度だけ行います。' },
+  { name: 'アプリを選ぶ', text: 'メニューバーアイコンをクリックし、実行中のMacアプリか、起動中のiOSシミュレータ内のアプリを選びます。' },
+  { name: '条件を選ぶ', text: '3Gなどのプリセット、または機内モードなどの失敗モードを選びます。影響を受けるのはそのアプリだけです。' },
 ];
 ---
-<Docs title="Getting started" description="Install Lagsmith, allow its network extension in System Settings, and slow down your first app." jsonLd={[howToSchema('Get started with Lagsmith', 'Install Lagsmith and slow down one app.', steps)]}>
-  <p>Lagsmith needs {tr.site.minMacOS}, on Apple silicon or Intel.</p>
-  <ol class="steps">{steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}</ol>
-  <h2>About the network extension</h2>
-  <p>To control one app’s network without touching the rest of the Mac, Lagsmith installs a network extension. This is the standard way macOS lets apps work with network traffic, and macOS always asks you to approve it. Lagsmith can’t throttle anything until it is allowed.</p>
-  <p>If you missed the prompt, see <a href="/ja/docs/troubleshooting">troubleshooting</a>.</p>
+<Docs title="はじめに" description="Lagsmithをインストールし、システム設定でネットワーク機能拡張を許可して、最初のアプリを遅くしてみましょう。" jsonLd={[howToSchema('Lagsmithを使い始める', 'Lagsmithをインストールし、1つのアプリを遅くします。', steps)]}>
+  <p>Lagsmithには{tr.site.minMacOS}が必要です。Appleシリコン搭載MacとIntel搭載Macに対応しています。</p>
+  <ol class="steps">{steps.map((s) => <li><strong>{s.name}。</strong>{s.text}</li>)}</ol>
+  <h2>ネットワーク機能拡張について</h2>
+  <p>Macのほかの部分に影響を与えずに1つのアプリのネットワークを制御するため、Lagsmithはネットワーク機能拡張をインストールします。これはmacOSでアプリがネットワーク通信を扱うための標準的な方法で、macOSは必ず承認を求めます。許可されるまで、Lagsmithは何も通信制限できません。</p>
+  <p>許可を求める表示を見逃した場合は、<a href="/ja/docs/troubleshooting">トラブルシューティング</a>をご覧ください。</p>
   {SITE.beta ? <>
-  <h2>The beta</h2>
-  <p>Lagsmith is free during the beta, with everything unlocked. {tr.site.betaPromise} <a href="/ja/pricing">About the beta</a>.</p>
+  <h2>ベータ版</h2>
+  <p>Lagsmithはベータ期間中は無料で、すべての機能を使えます。{tr.site.betaPromise}<a href="/ja/pricing">ベータ版について</a>。</p>
   </> : <>
-  <h2>Your trial</h2>
-  <p>Every install starts with a 14-day Pro trial with everything unlocked. After that, the free version keeps working. <a href="/ja/pricing">Pricing</a>.</p>
+  <h2>トライアル</h2>
+  <p>インストールすると、すべての機能がロック解除された14日間のProトライアルが始まります。その後も無料版は使い続けられます。<a href="/ja/pricing">価格</a>。</p>
   </>}
-  <h2>Next</h2>
+  <h2>次のステップ</h2>
   <ul>
-    <li><a href="/ja/docs/conditions">Presets and custom conditions</a></li>
-    <li><a href="/ja/docs/failures">Failure modes</a></li>
-    <li><a href="/ja/docs/monitoring">Request monitoring</a></li>
+    <li><a href="/ja/docs/conditions">プリセットとカスタム条件</a></li>
+    <li><a href="/ja/docs/failures">失敗モード</a></li>
+    <li><a href="/ja/docs/monitoring">リクエストモニタリング</a></li>
   </ul>
 </Docs>

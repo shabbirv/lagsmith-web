@@ -8,24 +8,24 @@ const lang: Lang = 'ja';
 const tr = ui(lang);
 
 const rows = [
-  ['How it works', 'HTTP proxy: traffic is routed through Proxyman', 'Per-app network control, no proxy'],
-  ['Throttling', 'Throttles traffic going through the proxy', 'Throttles only the apps you choose'],
-  ['HTTPS', 'Install and trust Proxyman’s certificate to see HTTPS', 'Sees simulator requests with no certificate or proxy settings'],
-  ['Failures', 'Breakpoints, map local and scripting', 'Airplane Mode, refused connections, time-outs, dropped connections, outages that come and go, fail or mock one endpoint'],
-  ['Offline in the simulator', 'Not a device-like offline state', 'NWPathMonitor and SCNetworkReachability report no network'],
-  ['Physical devices', 'Yes, through the proxy', 'Mac apps and iOS Simulator apps'],
+  ['仕組み', 'HTTPプロキシ: 通信はProxymanを経由する', 'アプリ単位のネットワーク制御、プロキシ不要'],
+  ['通信制限', 'プロキシを経由する通信を制限', '選んだアプリだけを制限'],
+  ['HTTPS', 'HTTPSを見るにはProxymanの証明書をインストールして信頼する必要がある', '証明書やプロキシ設定なしでシミュレータのリクエストを確認'],
+  ['失敗', 'ブレークポイント、Map Local、スクリプト', '機内モード、接続の拒否、タイムアウト、接続の切断、断続的な切断、1つのエンドポイントの失敗・モック'],
+  ['シミュレータでのオフライン', '実機のようなオフライン状態にはならない', 'NWPathMonitorとSCNetworkReachabilityがネットワークなしと報告'],
+  ['実機', '対応（プロキシ経由）', 'MacアプリとiOSシミュレータアプリ'],
 ];
 ---
 <Base
-  title="Proxyman throttling alternative for iOS Simulator and Mac"
-  description="Lagsmith vs. Proxyman for network throttling: slow down one app without a proxy or certificates, with Airplane Mode, failure modes and MCP for AI agents."
-  breadcrumbs={[{ name: 'Compare', href: '/ja/network-link-conditioner-alternative' }, { name: 'Lagsmith vs. Proxyman', href: '/ja/vs/proxyman' }]}
+  title="Proxymanの通信制限の代替（iOSシミュレータ・Mac）"
+  description="通信制限でLagsmithとProxymanを比較。プロキシも証明書もなしで1つのアプリだけを遅くし、機内モード、失敗モード、AIエージェント向けMCPにも対応。"
+  breadcrumbs={[{ name: '比較', href: '/ja/network-link-conditioner-alternative' }, { name: 'LagsmithとProxymanの比較', href: '/ja/vs/proxyman' }]}
   jsonLd={[appSchema(lang)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Lagsmith vs. Proxyman for throttling</h1>
-      <p class="lead">Proxyman is a polished, modern HTTP debugging proxy for Mac. It can throttle, but through its proxy, and it needs a certificate to see HTTPS. Lagsmith focuses on network conditions: one app at a time, no proxy, no certificates.</p>
+      <h1>通信制限ならLagsmithとProxymanのどちらか</h1>
+      <p class="lead">Proxymanは洗練されたモダンなMac用HTTPデバッグプロキシです。通信制限もできますが、プロキシを経由する必要があり、HTTPSを見るには証明書が必要です。Lagsmithはネットワーク条件に特化しています。アプリを1つずつ、プロキシも証明書もなしで扱えます。</p>
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
@@ -39,16 +39,16 @@ const rows = [
       </div>
     </div>
     <div class="wrap narrow">
-      <h2>When Proxyman is the better fit</h2>
-      <p>For full HTTP debugging, scripting and inspecting traffic from physical devices, Proxyman is excellent. Lagsmith exports HAR files that open in Proxyman, so the two work well together.</p>
-      <h2>When to use Lagsmith</h2>
+      <h2>Proxymanのほうが適している場合</h2>
+      <p>本格的なHTTPデバッグ、スクリプト、実機からの通信の確認には、Proxymanが優れています。Lagsmithが書き出すHARファイルはProxymanで開けるので、両者を組み合わせてうまく使えます。</p>
+      <h2>Lagsmithを使うべき場合</h2>
       <ul>
-        <li>You want to throttle or break one app’s network while everything else stays fast.</li>
-        <li>You want to skip installing certificates in each simulator.</li>
-        <li>You need device-like offline behaviour in the simulator.</li>
-        <li>You want UI tests or an AI agent to set network conditions.</li>
+        <li>ほかはすべて速いまま、1つのアプリのネットワークを制限したり切断したりしたい。</li>
+        <li>シミュレータごとに証明書をインストールする手間を省きたい。</li>
+        <li>シミュレータで実機のようなオフライン動作が必要。</li>
+        <li>UIテストやAIエージェントからネットワーク条件を設定したい。</li>
       </ul>
-      <p>See also <a href="/ja/network-link-conditioner-alternative">Lagsmith vs. Network Link Conditioner</a> and <a href="/ja/vs/charles-proxy">Lagsmith vs. Charles Proxy</a>.</p>
+      <p><a href="/ja/network-link-conditioner-alternative">LagsmithとNetwork Link Conditionerの比較</a>、<a href="/ja/vs/charles-proxy">LagsmithとCharles Proxyの比較</a>もご覧ください。</p>
     </div>
   </section>
   <Cta />

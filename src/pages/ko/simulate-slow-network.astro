@@ -9,47 +9,47 @@ const lang: Lang = 'ko';
 const tr = ui(lang);
 
 const faq = [
-  { q: 'How do I simulate 3G on a Mac?', a: 'Pick the app in Lagsmith and choose the 3G preset (780 kbps down, 200 ms latency). Only that app slows down.' },
-  { q: 'Can I add jitter and packet loss?', a: 'Yes. Custom conditions include download and upload bandwidth, latency, jitter and packet loss.' },
-  { q: 'Can conditions change during a test?', a: 'Yes. Profiles change conditions over time instead of holding one fixed speed.' },
-  { q: 'Can I run slow-network tests in CI?', a: 'Yes. Use the XCTest UI test helper, the lagsmith command line tool or the local HTTP API. <a href="/ko/docs/automation">Automation docs</a>.' },
+  { q: 'Mac에서 3G를 시뮬레이션하려면 어떻게 하나요?', a: 'Lagsmith에서 앱을 선택하고 3G 프리셋(다운로드 780 kbps, 지연 시간 200 ms)을 고르십시오. 해당 앱만 느려집니다.' },
+  { q: '지터와 패킷 손실도 추가할 수 있나요?', a: '네. 사용자 지정 조건에는 다운로드·업로드 대역폭, 지연 시간, 지터, 패킷 손실이 포함됩니다.' },
+  { q: '테스트 중에 조건이 바뀌게 할 수 있나요?', a: '네. 프로파일은 고정된 속도 하나를 유지하는 대신 시간에 따라 조건을 바꿉니다.' },
+  { q: '느린 네트워크 테스트를 CI에서 실행할 수 있나요?', a: '네. XCTest UI 테스트 헬퍼, lagsmith 명령어 라인 도구 또는 로컬 HTTP API를 사용하십시오. <a href="/ko/docs/automation">자동화 문서</a>.' },
 ];
 ---
 <Base
-  title="Simulate a slow network for iOS and Mac apps"
-  description="Simulate slow networks for one app: 3G, Edge, high latency, jitter and packet loss. Test loading states, retries and timeouts in iOS Simulator and Mac apps."
-  breadcrumbs={[{ name: 'Simulate a slow network', href: '/ko/simulate-slow-network' }]}
+  title="iOS·Mac 앱용 느린 네트워크 시뮬레이션"
+  description="앱 하나에 3G, Edge, 높은 지연 시간, 지터, 패킷 손실을 적용해 느린 네트워크를 시뮬레이션하고 로딩 상태, 재시도, 타임아웃을 테스트합니다."
+  breadcrumbs={[{ name: '느린 네트워크 시뮬레이션', href: '/ko/simulate-slow-network' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Simulate a slow network and test your app on bad connections</h1>
-      <p class="lead">Loading states, retries, timeouts and offline handling only get tested if you simulate a slow network. Lagsmith does it for one app at a time, with presets in real numbers and conditions that change over time.</p>
+      <h1>느린 네트워크를 시뮬레이션해 열악한 연결에서 앱 테스트하기</h1>
+      <p class="lead">로딩 상태, 재시도, 타임아웃, 오프라인 처리는 느린 네트워크를 시뮬레이션해야만 제대로 테스트할 수 있습니다. Lagsmith는 실제 수치로 된 프리셋과 시간에 따라 바뀌는 조건으로 한 번에 앱 하나씩 이를 수행합니다.</p>
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
   <section class="section">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">What to test on a slow network</h2>
+      <h2 style="margin-top: 0">느린 네트워크에서 테스트할 것</h2>
       <ul>
-        <li><strong>Loading states</strong>: does a spinner or skeleton appear, or a blank screen?</li>
-        <li><strong>Timeouts</strong>: what happens when a request takes 30 seconds?</li>
-        <li><strong>Retries</strong>: does the app retry, and does it give up sensibly?</li>
-        <li><strong>Double submits</strong>: can the user tap Pay twice while the first request is slow?</li>
-        <li><strong>Images and large downloads</strong> on Edge and 3G.</li>
-        <li><strong>Going offline</strong> mid-request. <a href="/ko/simulate-airplane-mode-ios-simulator">Airplane Mode for one app</a>.</li>
+        <li><strong>로딩 상태</strong>: 스피너나 스켈레톤이 나타나나요, 아니면 빈 화면이 나오나요?</li>
+        <li><strong>타임아웃</strong>: 요청이 30초 걸리면 어떻게 되나요?</li>
+        <li><strong>재시도</strong>: 앱이 재시도하나요? 적절한 시점에 포기하나요?</li>
+        <li><strong>중복 제출</strong>: 첫 요청이 느린 동안 사용자가 결제 버튼을 두 번 누를 수 있나요?</li>
+        <li>Edge와 3G에서의 <strong>이미지와 대용량 다운로드</strong>.</li>
+        <li>요청 중 <strong>오프라인 전환</strong>. <a href="/ko/simulate-airplane-mode-ios-simulator">앱 하나만 에어플레인 모드</a>.</li>
       </ul>
-      <h2>Slow networks, in numbers</h2>
-      <p>Lagsmith includes Edge, 3G, DSL, LTE, WiFi, Very Bad Network and 100% Loss, by the same names as Apple’s Network Link Conditioner. For example, 3G is 780 kbps down with 200 ms latency. Or set your own:</p>
+      <h2>수치로 보는 느린 네트워크</h2>
+      <p>Lagsmith에는 Apple의 Network Link Conditioner와 같은 이름의 Edge, 3G, DSL, LTE, WiFi, Very Bad Network, 100% Loss가 들어 있습니다. 예를 들어 3G는 다운로드 780 kbps, 지연 시간 200 ms입니다. 또는 직접 설정할 수 있습니다.</p>
       <ul>
-        <li>download and upload bandwidth,</li>
-        <li>latency and jitter,</li>
-        <li>packet loss,</li>
-        <li>which hosts it applies to.</li>
+        <li>다운로드·업로드 대역폭,</li>
+        <li>지연 시간과 지터,</li>
+        <li>패킷 손실,</li>
+        <li>적용할 호스트.</li>
       </ul>
-      <p>Profiles change conditions over time, so you can test a connection that gets worse and recovers.</p>
-      <h2>Without slowing down your Mac</h2>
-      <p>Only the app you pick is slowed down. <a href="/ko/network-link-conditioner-alternative">How this compares with Network Link Conditioner</a>.</p>
+      <p>프로파일은 시간에 따라 조건을 바꾸므로, 점점 나빠졌다가 회복되는 연결을 테스트할 수 있습니다.</p>
+      <h2>Mac은 느려지지 않습니다</h2>
+      <p>선택한 앱만 느려집니다. <a href="/ko/network-link-conditioner-alternative">Network Link Conditioner와 비교</a>.</p>
       <Faq items={faq} />
     </div>
   </section>

@@ -8,11 +8,11 @@ const lang: Lang = 'ko';
 const tr = ui(lang);
 
 const installSteps = [
-  { name: 'Find your Xcode version', text: 'Open Xcode and choose Xcode › About Xcode to see the version number.' },
-  { name: 'Download Additional Tools for Xcode', text: 'Sign in at developer.apple.com/download/all with your Apple ID, search for “Additional Tools for Xcode”, and download the version that matches your Xcode.' },
-  { name: 'Open the disk image', text: 'Open the downloaded .dmg file and then the Hardware folder.' },
-  { name: 'Install the preference pane', text: 'Double-click Network Link Conditioner.prefPane and confirm the installation. It appears at the bottom of the System Settings sidebar.' },
-  { name: 'Turn it on', text: 'Open Network Link Conditioner in System Settings, choose a profile such as 3G, and switch it on. It now applies to the whole Mac.' },
+  { name: 'Xcode 버전 확인', text: 'Xcode를 열고 Xcode › Xcode에 관하여를 선택해 버전 번호를 확인합니다.' },
+  { name: 'Additional Tools for Xcode 다운로드', text: 'developer.apple.com/download/all에 Apple ID로 로그인하고 “Additional Tools for Xcode”를 검색한 다음, 사용 중인 Xcode와 맞는 버전을 다운로드합니다.' },
+  { name: '디스크 이미지 열기', text: '다운로드한 .dmg 파일을 열고 Hardware 폴더를 엽니다.' },
+  { name: '환경설정 패널 설치', text: 'Network Link Conditioner.prefPane을 더블 클릭하고 설치를 확인합니다. 시스템 설정 사이드바 맨 아래에 나타납니다.' },
+  { name: '켜기', text: '시스템 설정에서 Network Link Conditioner를 열고 3G 같은 프로파일을 선택한 다음 스위치를 켭니다. 이제 Mac 전체에 적용됩니다.' },
 ];
 
 const presets = [
@@ -26,84 +26,84 @@ const presets = [
 ];
 
 const faq = [
-  { q: 'Where do I download Network Link Conditioner?', a: 'It is part of “Additional Tools for Xcode”, a free download at developer.apple.com/download/all. Sign in with your Apple ID and pick the version that matches your Xcode.' },
-  { q: 'Do I need a paid Apple Developer account to download it?', a: 'No. A free Apple ID is enough to sign in to developer.apple.com and download Additional Tools for Xcode.' },
-  { q: 'Is Network Link Conditioner included with Xcode?', a: 'No. Since Xcode 4.3 it has been part of the separate Additional Tools for Xcode download.' },
-  { q: 'Does Network Link Conditioner affect the iOS Simulator?', a: 'Yes, because it slows down the whole Mac. The simulator, and every app in it, uses the Mac’s network, so they are all slowed down together, along with everything else on the Mac.' },
-  { q: 'Can I throttle only one app with Network Link Conditioner?', a: 'No. It applies to the whole Mac (or the whole iPhone). To slow down one app at a time, use a per-app tool such as <a href="/ko/network-link-conditioner-alternative">Lagsmith</a>.' },
-  { q: 'How do I enable Network Link Conditioner on an iPhone?', a: 'Connect the iPhone to a Mac with Xcode and turn on Developer Mode. Then open Settings › Developer › Network Link Conditioner, choose a profile and switch it on.' },
-  { q: 'Why doesn’t Network Link Conditioner seem to do anything?', a: 'Check that the switch is on, not just a profile selected, and that you downloaded the Additional Tools version that matches your Xcode. Changes apply to new connections, so restart the app you are testing.' },
+  { q: 'Network Link Conditioner는 어디서 다운로드하나요?', a: 'developer.apple.com/download/all에서 무료로 받을 수 있는 “Additional Tools for Xcode”에 포함되어 있습니다. Apple ID로 로그인하고 사용 중인 Xcode와 맞는 버전을 고르십시오.' },
+  { q: '다운로드하려면 유료 Apple Developer 계정이 필요한가요?', a: '아닙니다. 무료 Apple ID만 있으면 developer.apple.com에 로그인해 Additional Tools for Xcode를 다운로드할 수 있습니다.' },
+  { q: 'Network Link Conditioner는 Xcode에 포함되어 있나요?', a: '아닙니다. Xcode 4.3부터 별도의 Additional Tools for Xcode 다운로드에 포함되어 있습니다.' },
+  { q: 'Network Link Conditioner는 iOS 시뮬레이터에도 영향을 주나요?', a: '네. Mac 전체를 느리게 하기 때문입니다. 시뮬레이터와 그 안의 모든 앱은 Mac의 네트워크를 사용하므로 Mac의 다른 모든 것과 함께 느려집니다.' },
+  { q: 'Network Link Conditioner로 앱 하나만 속도를 제한할 수 있나요?', a: '아닙니다. Mac 전체(또는 iPhone 전체)에 적용됩니다. 한 번에 앱 하나만 느리게 하려면 <a href="/ko/network-link-conditioner-alternative">Lagsmith</a> 같은 앱별 도구를 사용하십시오.' },
+  { q: 'iPhone에서 Network Link Conditioner를 켜려면 어떻게 하나요?', a: 'iPhone을 Xcode가 설치된 Mac에 연결하고 개발자 모드를 켭니다. 그런 다음 설정 › 개발자 › Network Link Conditioner를 열고 프로파일을 선택해 켭니다.' },
+  { q: 'Network Link Conditioner가 아무 효과도 없는 것 같습니다. 왜 그런가요?', a: '프로파일만 선택한 것이 아니라 스위치가 켜져 있는지, 사용 중인 Xcode와 맞는 Additional Tools 버전을 다운로드했는지 확인하십시오. 변경 사항은 새 연결에 적용되므로 테스트 중인 앱을 재시작하십시오.' },
 ];
 ---
 <Base
-  title="Download Network Link Conditioner for Mac (Additional Tools for Xcode)"
-  description="Network Link Conditioner isn’t in Xcode. How to download it from Apple’s Additional Tools for Xcode, install it on macOS, turn it on for iPhone, fix it when it doesn’t show up, and what each preset means."
-  breadcrumbs={[{ name: 'Network Link Conditioner guide', href: '/ko/network-link-conditioner' }]}
+  title="Network Link Conditioner 다운로드 및 사용법 (Mac·iPhone)"
+  description="Network Link Conditioner는 Xcode에 없습니다. Additional Tools for Xcode에서 다운로드해 macOS에 설치하는 방법, iPhone에서 켜는 법, 프리셋별 수치."
+  breadcrumbs={[{ name: 'Network Link Conditioner 가이드', href: '/ko/network-link-conditioner' }]}
   jsonLd={[
-    howToSchema('How to install Network Link Conditioner on a Mac', 'Install Apple’s Network Link Conditioner from Additional Tools for Xcode.', installSteps),
+    howToSchema('Mac에 Network Link Conditioner 설치하는 방법', 'Additional Tools for Xcode에서 Apple의 Network Link Conditioner를 설치합니다.', installSteps),
     faqSchema(faq),
   ]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Network Link Conditioner: a practical guide</h1>
-      <p class="lead">Network Link Conditioner is Apple’s free tool for simulating slow networks on a Mac or an iPhone. This guide shows how to download and install it, what each preset means in numbers, and where its limits are.</p>
+      <h1>Network Link Conditioner 실전 가이드</h1>
+      <p class="lead">Network Link Conditioner는 Mac이나 iPhone에서 느린 네트워크를 시뮬레이션하는 Apple의 무료 도구입니다. 이 가이드에서는 다운로드와 설치 방법, 각 프리셋의 실제 수치, 그리고 한계를 설명합니다.</p>
     </div>
   </section>
 
   <section class="section" style="padding-top: 24px">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">What Network Link Conditioner does</h2>
-      <p>Network Link Conditioner limits bandwidth, adds latency and drops packets for all network traffic on the device. On a Mac it is a pane in System Settings; on an iPhone or iPad it is in Settings › Developer. Developers use it to see how an app behaves on Edge, 3G or a lossy connection.</p>
+      <h2 style="margin-top: 0">Network Link Conditioner의 기능</h2>
+      <p>Network Link Conditioner는 기기의 모든 네트워크 트래픽에 대해 대역폭을 제한하고, 지연을 추가하고, 패킷을 버립니다. Mac에서는 시스템 설정의 패널이며, iPhone이나 iPad에서는 설정 › 개발자에 있습니다. 개발자는 Edge, 3G, 손실이 많은 연결에서 앱이 어떻게 동작하는지 확인하는 데 사용합니다.</p>
 
-      <h2>How to download and install Network Link Conditioner on macOS</h2>
-      <p>Network Link Conditioner isn’t part of Xcode itself. It comes in a separate download called Additional Tools for Xcode.</p>
+      <h2>macOS에 Network Link Conditioner 다운로드 및 설치하기</h2>
+      <p>Network Link Conditioner는 Xcode 자체에 포함되어 있지 않습니다. Additional Tools for Xcode라는 별도 다운로드에 들어 있습니다.</p>
       <ol class="steps">
         {installSteps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}
       </ol>
-      <div class="callout"><p>Use the Additional Tools version that matches your Xcode. Mismatched versions are the most common reason it fails to install or doesn’t take effect.</p></div>
+      <div class="callout"><p>사용 중인 Xcode와 맞는 Additional Tools 버전을 사용하십시오. 버전이 맞지 않는 것이 설치에 실패하거나 효과가 없는 가장 흔한 원인입니다.</p></div>
 
-      <h2>What’s in Additional Tools for Xcode</h2>
-      <p>Additional Tools for Xcode is a disk image of extra developer utilities Apple doesn’t ship inside Xcode. Network Link Conditioner is in its Hardware folder; the other folders hold tools for accessibility, audio and graphics. For network testing, the preference pane is the only part you need, and you can install it without Xcode.</p>
+      <h2>Additional Tools for Xcode에 들어 있는 것</h2>
+      <p>Additional Tools for Xcode는 Apple이 Xcode에 포함하지 않는 추가 개발자 유틸리티를 담은 디스크 이미지입니다. Network Link Conditioner는 Hardware 폴더에 있고, 다른 폴더에는 손쉬운 사용, 오디오, 그래픽용 도구가 들어 있습니다. 네트워크 테스트에는 환경설정 패널만 있으면 되며, Xcode 없이도 설치할 수 있습니다.</p>
 
-      <h2>Network Link Conditioner not showing up?</h2>
+      <h2>Network Link Conditioner가 보이지 않나요?</h2>
       <ul>
-        <li><strong>Scroll to the bottom of System Settings.</strong> Panes from outside Apple’s own set are listed below everything else in the sidebar.</li>
-        <li><strong>Install a recent version.</strong> Very old Additional Tools downloads may not load on current macOS; get the one that matches your Xcode.</li>
-        <li><strong>The switch won’t stay on, or it does nothing.</strong> Control-click Network Link Conditioner in System Settings, remove it, and install it again from a current download. Then restart the app you’re testing, because changes apply to new connections.</li>
-        <li><strong>On an iPhone,</strong> the Developer menu only appears once the phone has been connected to Xcode with Developer Mode on.</li>
+        <li><strong>시스템 설정 맨 아래로 스크롤하십시오.</strong> Apple 기본 패널이 아닌 패널은 사이드바에서 다른 모든 항목 아래에 표시됩니다.</li>
+        <li><strong>최신 버전을 설치하십시오.</strong> 아주 오래된 Additional Tools는 현재 macOS에서 로드되지 않을 수 있습니다. 사용 중인 Xcode와 맞는 버전을 받으십시오.</li>
+        <li><strong>스위치가 켜진 상태로 유지되지 않거나 아무 효과가 없다면,</strong> 시스템 설정에서 Network Link Conditioner를 Control-클릭해 제거한 다음 최신 다운로드로 다시 설치하십시오. 변경 사항은 새 연결에 적용되므로 테스트 중인 앱도 재시작하십시오.</li>
+        <li><strong>iPhone에서는</strong> 개발자 모드를 켠 상태로 Xcode에 연결한 적이 있어야 개발자 메뉴가 나타납니다.</li>
       </ul>
 
-      <h2>How to use Network Link Conditioner on an iPhone</h2>
+      <h2>iPhone에서 Network Link Conditioner 사용하기</h2>
       <ol class="steps">
-        <li>Connect the iPhone to a Mac with Xcode and turn on Developer Mode in Settings › Privacy &amp; Security.</li>
-        <li>Open Settings › Developer › Network Link Conditioner.</li>
-        <li>Choose a profile and switch Enable on. Remember to turn it off afterwards: it slows down every app on the phone.</li>
+        <li>iPhone을 Xcode가 설치된 Mac에 연결하고 설정 › 개인정보 보호 및 보안에서 개발자 모드를 켭니다.</li>
+        <li>설정 › 개발자 › Network Link Conditioner를 엽니다.</li>
+        <li>프로파일을 선택하고 활성화 스위치를 켭니다. 테스트가 끝나면 꼭 끄십시오. 휴대폰의 모든 앱이 느려집니다.</li>
       </ol>
 
-      <h2>Network Link Conditioner presets in numbers</h2>
-      <p>These are the built-in profiles. Delay is added in each direction, so the round-trip latency is about double.</p>
+      <h2>Network Link Conditioner 프리셋 수치</h2>
+      <p>기본 제공 프로파일은 다음과 같습니다. 지연은 각 방향에 추가되므로 왕복 지연 시간은 약 두 배가 됩니다.</p>
     </div>
     <div class="wrap narrow">
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Preset</th><th>Download</th><th>Down delay</th><th>Upload</th><th>Up delay</th><th>Packet loss</th></tr></thead>
+          <thead><tr><th>프리셋</th><th>다운로드</th><th>다운로드 지연</th><th>업로드</th><th>업로드 지연</th><th>패킷 손실</th></tr></thead>
           <tbody>{presets.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
         </table>
       </div>
-      <p class="muted">You can also create custom profiles with your own bandwidth, delay and packet loss, and limit DNS delay separately.</p>
+      <p class="muted">대역폭, 지연, 패킷 손실을 직접 정한 사용자 지정 프로파일을 만들 수도 있고, DNS 지연을 따로 설정할 수도 있습니다.</p>
 
-      <h2>Limits of Network Link Conditioner</h2>
+      <h2>Network Link Conditioner의 한계</h2>
       <ul>
-        <li><strong>It slows down the whole Mac.</strong> Your browser, Slack, Xcode downloads and your AI coding agent all slow down with the app you are testing.</li>
-        <li><strong>No per-app or per-simulator control.</strong> Every iOS Simulator app is throttled at once.</li>
-        <li><strong>Only slowness and packet loss.</strong> No Airplane Mode for one app, refused connections, time-outs or failing a single endpoint.</li>
-        <li><strong>No visibility.</strong> It doesn’t show which requests were slow or failed.</li>
-        <li><strong>No automation.</strong> No command line or API to switch profiles from a UI test or CI.</li>
+        <li><strong>Mac 전체가 느려집니다.</strong> 브라우저, Slack, Xcode 다운로드, AI 코딩 에이전트까지 테스트 중인 앱과 함께 느려집니다.</li>
+        <li><strong>앱별, 시뮬레이터별 제어가 없습니다.</strong> 모든 iOS 시뮬레이터 앱이 한꺼번에 제한됩니다.</li>
+        <li><strong>느린 속도와 패킷 손실만 지원합니다.</strong> 앱 하나만 에어플레인 모드, 연결 거부, 시간 초과, 엔드포인트 하나만 실패시키기는 할 수 없습니다.</li>
+        <li><strong>가시성이 없습니다.</strong> 어떤 요청이 느렸거나 실패했는지 보여 주지 않습니다.</li>
+        <li><strong>자동화가 없습니다.</strong> UI 테스트나 CI에서 프로파일을 전환할 명령어 라인이나 API가 없습니다.</li>
       </ul>
 
-      <h2>Where Lagsmith fits</h2>
-      <p>Lagsmith uses the same preset names but applies them to one app at a time, including a single app in the iOS Simulator, and adds failure modes, request monitoring and automation. Keep Network Link Conditioner for testing on a physical iPhone or slowing down the whole Mac; use Lagsmith when you need it per app. <a href="/ko/network-link-conditioner-alternative">Compare them side by side</a>.</p>
+      <h2>Lagsmith의 역할</h2>
+      <p>Lagsmith는 같은 프리셋 이름을 쓰지만 iOS 시뮬레이터의 앱 하나를 포함해 한 번에 앱 하나에만 적용하며, 실패 모드, 요청 모니터링, 자동화를 더합니다. 실제 iPhone에서 테스트하거나 Mac 전체를 느리게 할 때는 Network Link Conditioner를, 앱별로 필요할 때는 Lagsmith를 사용하십시오. <a href="/ko/network-link-conditioner-alternative">나란히 비교하기</a>.</p>
 
       <Faq items={faq} />
     </div>

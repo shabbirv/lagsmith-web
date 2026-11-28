@@ -7,20 +7,20 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'ko';
 const tr = ui(lang);
 const faq = [
-  { q: 'Does Lagsmith slow down my whole Mac?', a: 'No. Only the apps you pick. Everything else stays at full speed.' },
-  { q: 'Does it work with the iOS Simulator?', a: 'Yes, per app and even per simulator device.' },
-  { q: 'Does it work on a physical iPhone?', a: 'No. Lagsmith works on Mac apps and iOS Simulator apps. On a physical device, use Network Link Conditioner in Settings › Developer.' },
-  { q: 'Do I need certificates or proxy settings?', a: 'No.' },
-  { q: 'Why does it need a network extension?', a: 'A network extension is how macOS lets an app control network traffic. macOS asks you to allow it once.' },
-  { q: 'Which macOS versions are supported?', a: `${tr.site.minMacOS}, on Apple silicon and Intel.` },
-  { q: 'Does Lagsmith send my data anywhere?', a: 'Your traffic never leaves your Mac, and there is no account. The app sends anonymous usage statistics, such as which features are used, and never hosts, URLs or request contents. <a href="/ko/privacy">Privacy</a>.' },
+  { q: 'Lagsmith를 쓰면 Mac 전체가 느려지나요?', a: '아닙니다. 선택한 앱만 느려집니다. 나머지는 모두 최고 속도를 유지합니다.' },
+  { q: 'iOS 시뮬레이터에서도 동작하나요?', a: '네. 앱별로, 시뮬레이터 기기별로도 설정할 수 있습니다.' },
+  { q: '실제 iPhone에서도 동작하나요?', a: '아닙니다. Lagsmith는 Mac 앱과 iOS 시뮬레이터 앱에서 동작합니다. 실제 기기에서는 설정 › 개발자의 Network Link Conditioner를 사용하십시오.' },
+  { q: '인증서나 프록시 설정이 필요한가요?', a: '필요 없습니다.' },
+  { q: '왜 네트워크 확장 프로그램이 필요한가요?', a: '네트워크 확장 프로그램은 macOS가 앱에 네트워크 트래픽 제어를 허용하는 방식입니다. macOS가 한 번만 허용 여부를 묻습니다.' },
+  { q: '어떤 macOS 버전을 지원하나요?', a: `Apple 실리콘과 Intel 기반의 ${tr.site.minMacOS}을(를) 지원합니다.` },
+  { q: 'Lagsmith가 제 데이터를 어딘가로 보내나요?', a: '트래픽은 Mac 밖으로 나가지 않으며 계정도 없습니다. 앱은 어떤 기능을 사용하는지 같은 익명 사용 통계를 보내지만, 호스트, URL, 요청 내용은 절대 보내지 않습니다. <a href="/ko/privacy">개인정보 처리방침</a>.' },
   SITE.beta
-    ? { q: 'Is Lagsmith free?', a: `Yes, during the beta, with everything unlocked. ${tr.site.betaPromise}` }
-    : { q: 'What does the free version include?', a: 'Watch any app, see its last 50 requests and its connections, and slow it down with the Edge preset.' },
-  ...(SITE.beta ? [] : [{ q: 'I used Lagsmith during the beta. Do I have to pay?', a: `No. ${tr.site.betaSupporters}` }]),
-  { q: 'Can I use Lagsmith alongside Network Link Conditioner?', a: 'Yes, but if Network Link Conditioner is on it slows down the whole Mac, including apps Lagsmith leaves alone.' },
+    ? { q: 'Lagsmith는 무료인가요?', a: `네. 베타 기간에는 모든 기능을 무료로 사용할 수 있습니다. ${tr.site.betaPromise}` }
+    : { q: '무료 버전에는 무엇이 포함되나요?', a: '모든 앱을 감시하고, 최근 요청 50개와 연결을 확인하고, Edge 프리셋으로 느리게 할 수 있습니다.' },
+  ...(SITE.beta ? [] : [{ q: '베타 기간에 Lagsmith를 사용했습니다. 비용을 내야 하나요?', a: `아닙니다. ${tr.site.betaSupporters}` }]),
+  { q: 'Network Link Conditioner와 함께 사용할 수 있나요?', a: '네. 다만 Network Link Conditioner가 켜져 있으면 Lagsmith가 건드리지 않는 앱을 포함해 Mac 전체가 느려집니다.' },
 ];
 ---
-<Docs title="FAQ" description="Answers to common questions about Lagsmith." jsonLd={[faqSchema(faq)]}>
+<Docs title="자주 묻는 질문" description="Lagsmith에 관해 자주 묻는 질문과 답변입니다." jsonLd={[faqSchema(faq)]}>
   <Faq items={faq} title="" />
 </Docs>

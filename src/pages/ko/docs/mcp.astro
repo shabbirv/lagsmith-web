@@ -13,67 +13,67 @@ const json = JSON.stringify({ mcpServers: { lagsmith: { command: bin } } }, null
 const toml = `[mcp_servers.lagsmith]\ncommand = "${bin}"`;
 
 const tools = [
-  ['list_targets', 'Running simulators and their apps, running Mac apps, presets and current rules', 'none'],
-  ['status', 'Every rule, what it’s doing, and whether the proxy is running', 'none'],
-  ['set_network', 'Slow down or break one app’s network', 'app, simulator; preset, or down/up (kbps), latency/jitter (ms), loss (%); failure (airplane, refuse, timeout, drop, outages); hosts, hosts_mode'],
-  ['reset_network', 'Back to full speed; the app stays watched', 'app, simulator'],
-  ['stop_watching', 'Turn the app’s rule off entirely', 'app, simulator'],
-  ['relaunch_app', 'Relaunch a simulator app with request monitoring', 'app, simulator'],
-  ['get_requests', 'The app’s recent HTTP requests, newest first', 'app, simulator, limit, filter (e.g. is:failed, status:5xx), include_bodies'],
-  ['fail_endpoint', 'Make one endpoint fail while the rest works', 'app, simulator, pattern, kind (offline, timeout, status, delay), value'],
-  ['mock_endpoint', 'Answer one endpoint with a made-up response', 'app, simulator, pattern, status, body, content_type, delay'],
-  ['clear_endpoints', 'Remove endpoint failures and mocks', 'app, simulator, pattern'],
+  ['list_targets', '실행 중인 시뮬레이터와 해당 앱, 실행 중인 Mac 앱, 프리셋, 현재 규칙', '없음'],
+  ['status', '모든 규칙과 각 규칙의 동작, 프록시 실행 여부', '없음'],
+  ['set_network', '앱 하나의 네트워크를 느리게 하거나 끊기', 'app, simulator; preset 또는 down/up (kbps), latency/jitter (ms), loss (%); failure (airplane, refuse, timeout, drop, outages); hosts, hosts_mode'],
+  ['reset_network', '최고 속도로 복원하고 앱 감시는 유지', 'app, simulator'],
+  ['stop_watching', '앱의 규칙을 완전히 끄기', 'app, simulator'],
+  ['relaunch_app', '시뮬레이터 앱을 요청 모니터링으로 다시 실행', 'app, simulator'],
+  ['get_requests', '앱의 최근 HTTP 요청(최신순)', 'app, simulator, limit, filter (예: is:failed, status:5xx), include_bodies'],
+  ['fail_endpoint', '나머지는 정상 동작하는 상태에서 엔드포인트 하나만 실패시키기', 'app, simulator, pattern, kind (offline, timeout, status, delay), value'],
+  ['mock_endpoint', '엔드포인트 하나에 가짜 응답 반환', 'app, simulator, pattern, status, body, content_type, delay'],
+  ['clear_endpoints', '엔드포인트 실패와 모의 응답 제거', 'app, simulator, pattern'],
 ];
 ---
-<Docs title="MCP for AI agents" description="Add Lagsmith’s MCP server to Claude Code with one command, or to Cursor, Codex, Claude Desktop and Windsurf, and test apps on slow and failing networks.">
-  <p>Lagsmith has an MCP server built in. AI coding agents that support MCP, including Claude Code, Cursor, Codex, Claude Desktop and Windsurf, can use it to:</p>
+<Docs title="AI 에이전트용 MCP" description="명령 하나로 Claude Code에, 또는 Cursor, Codex, Claude Desktop, Windsurf에 Lagsmith MCP 서버를 추가하고 느리거나 불안정한 네트워크에서 앱을 테스트합니다.">
+  <p>Lagsmith에는 MCP 서버가 내장되어 있습니다. Claude Code, Cursor, Codex, Claude Desktop, Windsurf 등 MCP를 지원하는 AI 코딩 에이전트는 이 서버로 다음 작업을 할 수 있습니다.</p>
   <ul>
-    <li>list simulators and apps,</li>
-    <li>set and reset an app’s network,</li>
-    <li>relaunch an app with request monitoring,</li>
-    <li>read its requests,</li>
-    <li>fail or mock endpoints.</li>
+    <li>시뮬레이터와 앱 목록 확인,</li>
+    <li>앱의 네트워크 설정 및 초기화,</li>
+    <li>요청 모니터링으로 앱 다시 실행,</li>
+    <li>앱의 요청 읽기,</li>
+    <li>엔드포인트 실패 또는 모의 응답 처리.</li>
   </ul>
-  <p>Because Lagsmith only slows down the app under test, the agent’s own connection stays at full speed.</p>
-  <div class="callout"><p>The MCP server ships inside the app at <code>{bin}</code>, so Lagsmith needs to be in your Applications folder. {SITE.beta ? 'Automation, including MCP, is free during the beta.' : 'Automation, including MCP, is part of Pro and included in the 14-day trial.'}</p></div>
+  <p>Lagsmith는 테스트 중인 앱만 느리게 하므로 에이전트 자체의 연결은 최고 속도를 유지합니다.</p>
+  <div class="callout"><p>MCP 서버는 앱 안의 <code>{bin}</code>에 포함되어 있으므로 Lagsmith가 응용 프로그램 폴더에 있어야 합니다. {SITE.beta ? 'MCP를 포함한 자동화 기능은 베타 기간에 무료입니다.' : 'MCP를 포함한 자동화 기능은 Pro에 포함되며 14일 체험판에서도 사용할 수 있습니다.'}</p></div>
 
   <h2>Claude Code</h2>
-  <p>Run this once in Terminal:</p>
+  <p>터미널에서 다음 명령을 한 번 실행합니다.</p>
   <CodeBlock code={claudeCode} />
-  <p><code>--scope user</code> makes Lagsmith available in every project. Start a new Claude Code session and run <code>/mcp</code> to check it’s connected.</p>
+  <p><code>--scope user</code>를 지정하면 모든 프로젝트에서 Lagsmith를 사용할 수 있습니다. 새 Claude Code 세션을 시작하고 <code>/mcp</code>를 실행해 연결되었는지 확인하십시오.</p>
 
   <h2>Cursor</h2>
-  <p>Add this to <code>~/.cursor/mcp.json</code> (or <code>.cursor/mcp.json</code> in a project):</p>
+  <p><code>~/.cursor/mcp.json</code>(또는 프로젝트의 <code>.cursor/mcp.json</code>)에 다음을 추가합니다.</p>
   <CodeBlock code={json} label="~/.cursor/mcp.json" />
 
   <h2>Codex</h2>
-  <p>Add this to <code>~/.codex/config.toml</code>:</p>
+  <p><code>~/.codex/config.toml</code>에 다음을 추가합니다.</p>
   <CodeBlock code={toml} label="~/.codex/config.toml" />
 
   <h2>Claude Desktop</h2>
-  <p>In Claude Desktop, open Settings › Developer › Edit Config and add:</p>
+  <p>Claude Desktop에서 Settings › Developer › Edit Config를 열고 다음을 추가합니다.</p>
   <CodeBlock code={json} label="~/Library/Application Support/Claude/claude_desktop_config.json" />
-  <p>Then restart Claude Desktop.</p>
+  <p>그런 다음 Claude Desktop을 재시작합니다.</p>
 
   <h2>Windsurf</h2>
-  <p>Add this to Windsurf’s MCP config:</p>
+  <p>Windsurf의 MCP 설정에 다음을 추가합니다.</p>
   <CodeBlock code={json} label="~/.codeium/windsurf/mcp_config.json" />
-  <p>If your config file already has other servers, add the <code>lagsmith</code> entry inside the existing <code>mcpServers</code> section rather than replacing the file.</p>
+  <p>설정 파일에 이미 다른 서버가 있다면 파일을 덮어쓰지 말고 기존 <code>mcpServers</code> 섹션 안에 <code>lagsmith</code> 항목을 추가하십시오.</p>
 
-  <h2>Tools</h2>
-  <p>Lagsmith’s MCP server gives agents {tools.length} tools:</p>
+  <h2>도구</h2>
+  <p>Lagsmith의 MCP 서버는 에이전트에 {tools.length}개의 도구를 제공합니다.</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Tool</th><th>What it does</th><th>Main parameters</th></tr></thead>
+    <thead><tr><th>도구</th><th>기능</th><th>주요 파라미터</th></tr></thead>
     <tbody>{tools.map(([t, d, p]) => <tr><td><code>{t}</code></td><td>{d}</td><td>{p}</td></tr>)}</tbody>
   </table></div>
 
-  <h2>What a session looks like</h2>
+  <h2>세션 예시</h2>
   <AgentTerminal />
 
-  <h2>Example prompts</h2>
+  <h2>프롬프트 예시</h2>
   <ul>
-    <li>“Relaunch the app on 3G with monitoring, sign in, and list requests slower than two seconds.”</li>
-    <li>“Put the app in Airplane Mode and check that the offline banner appears.”</li>
-    <li>“Make POST /v1/orders return 500 and check the app shows a retry button.”</li>
+    <li>“3G에서 모니터링을 켜고 앱을 다시 실행한 다음, 로그인해서 2초보다 오래 걸린 요청을 나열해 줘.”</li>
+    <li>“앱을 에어플레인 모드로 바꾸고 오프라인 배너가 나타나는지 확인해 줘.”</li>
+    <li>“POST /v1/orders가 500을 반환하게 하고, 앱에 재시도 버튼이 표시되는지 확인해 줘.”</li>
   </ul>
 </Docs>

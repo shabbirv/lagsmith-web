@@ -5,19 +5,19 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'ko';
 const tr = ui(lang);
 ---
-<Docs title="Troubleshooting" description="Fix common Lagsmith problems: allowing the network extension, an app not slowing down, and missing simulator requests.">
-  <h2>I missed the network extension prompt</h2>
-  <p>Open System Settings › Privacy &amp; Security and look for a message about Lagsmith’s extension, then click Allow. On newer versions of macOS, also check System Settings › General › Login Items &amp; Extensions. Then quit and reopen Lagsmith.</p>
-  <h2>The app isn’t slowing down</h2>
+<Docs title="문제 해결" description="네트워크 확장 프로그램 허용, 앱이 느려지지 않는 문제, 시뮬레이터 요청이 보이지 않는 문제 등 Lagsmith의 흔한 문제 해결 방법.">
+  <h2>네트워크 확장 프로그램 안내를 놓쳤습니다</h2>
+  <p>시스템 설정 › 개인정보 보호 및 보안을 열고 Lagsmith 확장 프로그램에 관한 메시지를 찾아 허용을 클릭하십시오. 최신 macOS에서는 시스템 설정 › 일반 › 로그인 항목 및 확장 프로그램도 확인하십시오. 그런 다음 Lagsmith를 종료했다가 다시 여십시오.</p>
+  <h2>앱이 느려지지 않습니다</h2>
   <ul>
-    <li>Check the network extension is allowed (above).</li>
-    <li>Conditions apply to new connections. Restart the app, or relaunch it from Lagsmith.</li>
-    <li>If you use a host rule, check the app’s requests go to a host the rule covers.</li>
+    <li>네트워크 확장 프로그램이 허용되어 있는지 확인하십시오(위 참고).</li>
+    <li>조건은 새 연결에 적용됩니다. 앱을 재시작하거나 Lagsmith에서 다시 실행하십시오.</li>
+    <li>호스트 규칙을 사용 중이라면 앱의 요청이 규칙에 포함된 호스트로 가는지 확인하십시오.</li>
   </ul>
-  <h2>Everything is slow, not just one app</h2>
-  <p>Check that Apple’s Network Link Conditioner is switched off in System Settings. It slows down the whole Mac.</p>
-  <h2>I don’t see a simulator app’s requests, or Airplane Mode doesn’t change NWPathMonitor</h2>
-  <p>Relaunch the app with request monitoring from Lagsmith.</p>
-  <h2>Still stuck?</h2>
-  <p>Email <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> with your macOS and Lagsmith versions.</p>
+  <h2>앱 하나가 아니라 전부 느립니다</h2>
+  <p>시스템 설정에서 Apple의 Network Link Conditioner가 꺼져 있는지 확인하십시오. 이 도구는 Mac 전체를 느리게 합니다.</p>
+  <h2>시뮬레이터 앱의 요청이 보이지 않거나, 에어플레인 모드에서 NWPathMonitor가 바뀌지 않습니다</h2>
+  <p>Lagsmith에서 요청 모니터링으로 앱을 다시 실행하십시오.</p>
+  <h2>그래도 해결되지 않나요?</h2>
+  <p>macOS와 Lagsmith 버전을 적어 <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>(으)로 이메일을 보내 주십시오.</p>
 </Docs>

@@ -7,75 +7,76 @@ const tr = ui(lang);
 const seller = reseller(lang);
 
 const { legal } = SITE;
-const updated = 'October 14, 2026';
+const updated = '2026년 10월 14일';
 ---
-<Base title="Terms" description={`Terms of use and licence for Lagsmith, made by ${legal.name}.`} breadcrumbs={[{ name: 'Terms', href: '/ko/terms' }]}>
+<Base title="이용약관" description={`${legal.name}이(가) 만든 Lagsmith의 이용약관 및 라이선스.`} breadcrumbs={[{ name: '이용약관', href: '/ko/terms' }]}>
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Terms</h1>
-      <p class="muted">Last updated {updated}</p>
+      <p class="muted legal-note">{tr.legalTranslationNote} <a href={'/terms'} hreflang="en">{tr.legalTranslationLink}</a></p>
+      <h1>이용약관</h1>
+      <p class="muted">최종 업데이트: {updated}</p>
 
-      <p>These terms cover your use of the Lagsmith app and the lagsmith.com website. Lagsmith is made by {legal.name}, a company based in {legal.location} (“we”, “us”). By downloading or using Lagsmith, you agree to these terms.</p>
+      <p>본 약관은 Lagsmith 앱과 lagsmith.com 웹사이트의 이용에 적용됩니다. Lagsmith는 {legal.location}에 소재한 회사인 {legal.name}(이하 “당사”)이(가) 만듭니다. Lagsmith를 다운로드하거나 사용하면 본 약관에 동의하는 것으로 간주됩니다.</p>
 
-      <h2>1. The free version and the trial</h2>
-      <p>Lagsmith is free to download. The first time you open it, a 14-day trial of Lagsmith Pro starts, with no account or payment needed. When the trial ends, Lagsmith keeps working as the free version, with fewer features. You may use the free version for as long as you like, subject to these terms.</p>
+      <h2>1. 무료 버전과 체험판</h2>
+      <p>Lagsmith는 무료로 다운로드할 수 있습니다. 처음 열면 계정이나 결제 없이 14일간의 Lagsmith Pro 체험판이 시작됩니다. 체험판이 끝나면 Lagsmith는 기능이 줄어든 무료 버전으로 계속 동작합니다. 본 약관을 따르는 한 무료 버전은 원하는 기간 동안 사용할 수 있습니다.</p>
 
-      <h2>2. Your Lagsmith Pro licence</h2>
-      <p>Lagsmith Pro is a one-time purchase. When you buy it, we grant you a personal, non-exclusive, non-transferable licence to use Lagsmith Pro, subject to these terms.</p>
+      <h2>2. Lagsmith Pro 라이선스</h2>
+      <p>Lagsmith Pro는 일회성 구매입니다. 구입하시면 당사는 본 약관에 따라 Lagsmith Pro를 사용할 수 있는 개인적, 비독점적, 양도 불가능한 라이선스를 부여합니다.</p>
       <ul>
-        <li><strong>One person, all their Macs.</strong> A licence is for one person. You may use it on any Macs you personally use, at work and at home.</li>
-        <li><strong>Teams.</strong> Each person who uses Lagsmith Pro needs their own licence. A company may buy licences for its employees; each licence is then assigned to one person.</li>
-        <li><strong>CI machines.</strong> You may use your licence on build or test machines that run your own automated tests.</li>
-        <li><strong>Keep your key to yourself.</strong> Don’t share, publish, resell or transfer your licence key.</li>
+        <li><strong>한 사람, 그 사람의 모든 Mac.</strong> 라이선스는 한 사람용입니다. 직장과 가정에서 본인이 직접 사용하는 모든 Mac에서 사용할 수 있습니다.</li>
+        <li><strong>팀.</strong> Lagsmith Pro를 사용하는 사람은 각자 라이선스가 필요합니다. 회사가 직원을 위해 라이선스를 구입할 수 있으며, 이 경우 각 라이선스는 한 사람에게 배정됩니다.</li>
+        <li><strong>CI 머신.</strong> 본인의 자동화 테스트를 실행하는 빌드 또는 테스트 머신에서 라이선스를 사용할 수 있습니다.</li>
+        <li><strong>키는 본인만 사용하십시오.</strong> 라이선스 키를 공유, 공개, 재판매 또는 양도하지 마십시오.</li>
       </ul>
 
-      <h2>3. Updates</h2>
-      <p>Your purchase includes all Lagsmith updates released within one year of the purchase date. After that year, the last version released within it keeps working with Pro unlocked, for as long as it runs on your Mac. Buying again gives you another year of updates. We may change, add or remove features in updates.</p>
-      <p>Lagsmith depends on macOS, Xcode and the iOS Simulator, which Apple changes regularly. We work to keep Lagsmith compatible, but we can’t promise that every version will work with every future version of Apple’s software.</p>
+      <h2>3. 업데이트</h2>
+      <p>구매에는 구입일로부터 1년 이내에 출시되는 모든 Lagsmith 업데이트가 포함됩니다. 1년이 지난 후에도 그 기간에 출시된 마지막 버전은 Mac에서 실행되는 한 Pro가 잠금 해제된 상태로 계속 동작합니다. 다시 구입하면 1년간 업데이트를 더 받을 수 있습니다. 당사는 업데이트에서 기능을 변경, 추가 또는 제거할 수 있습니다.</p>
+      <p>Lagsmith는 Apple이 정기적으로 변경하는 macOS, Xcode, iOS 시뮬레이터에 의존합니다. 당사는 Lagsmith의 호환성을 유지하기 위해 노력하지만, 모든 버전이 향후 모든 버전의 Apple 소프트웨어에서 동작한다고 약속할 수는 없습니다.</p>
 
-      <h2>4. Buying</h2>
-      <p>{seller.intro} See their <a href={seller.termsUrl} rel="noopener">terms</a>.</p>
-      <p>{seller.handles} Prices are set in US dollars and may be shown in your local currency at checkout. If we change our prices, the change doesn’t affect licences you have already bought. The charge appears on your statement as {seller.statement}.</p>
+      <h2>4. 구매</h2>
+      <p>{seller.intro} 해당 업체의 <a href={seller.termsUrl} rel="noopener">약관</a>을 참고하십시오.</p>
+      <p>{seller.handles} 가격은 미국 달러로 책정되며 결제 시 현지 통화로 표시될 수 있습니다. 당사가 가격을 변경하더라도 이미 구입한 라이선스에는 영향을 주지 않습니다. 청구 내역에는 {seller.statement}(으)로 표시됩니다.</p>
 
-      <h2>5. Refunds</h2>
-      <p>If Lagsmith Pro isn’t right for you, you can get a full refund within {legal.refundDays} days of purchase, for any reason. See our <a href="/ko/refunds">refund policy</a>. When a purchase is refunded, its licence ends.</p>
+      <h2>5. 환불</h2>
+      <p>Lagsmith Pro가 맞지 않는다면 이유와 관계없이 구입 후 {legal.refundDays}일 이내에 전액 환불받을 수 있습니다. <a href="/ko/refunds">환불 정책</a>을 참고하십시오. 구매가 환불되면 해당 라이선스는 종료됩니다.</p>
 
-      <h2>6. Using Lagsmith responsibly</h2>
-      <p>Lagsmith changes and inspects the network traffic of apps you choose on your Mac. You agree to:</p>
+      <h2>6. 책임 있는 사용</h2>
+      <p>Lagsmith는 Mac에서 선택한 앱의 네트워크 트래픽을 변경하고 검사합니다. 사용자는 다음 사항에 동의합니다.</p>
       <ul>
-        <li>use Lagsmith only on Macs you own or are allowed to configure, and on apps you are allowed to test,</li>
-        <li>use the request monitoring features in line with the law and any obligations you have to the people whose data your apps handle,</li>
-        <li>not use Lagsmith to disrupt networks or services you don’t own or have permission to test,</li>
-        <li>not remove, bypass or tamper with Lagsmith’s licence checks, or reverse-engineer the app except where the law allows it.</li>
+        <li>본인이 소유하거나 설정 권한이 있는 Mac, 그리고 테스트가 허용된 앱에서만 Lagsmith를 사용합니다.</li>
+        <li>요청 모니터링 기능을 법률 및 앱이 처리하는 데이터의 당사자에 대한 의무에 따라 사용합니다.</li>
+        <li>본인이 소유하지 않았거나 테스트 권한이 없는 네트워크나 서비스를 방해하는 데 Lagsmith를 사용하지 않습니다.</li>
+        <li>Lagsmith의 라이선스 확인을 제거, 우회 또는 변조하지 않으며, 법률이 허용하는 경우를 제외하고 앱을 리버스 엔지니어링하지 않습니다.</li>
       </ul>
-      <p>When you slow down or break an app’s network, that app may behave unexpectedly, fail requests, or lose unsaved data. That is the purpose of the tool; please don’t use it on apps where that would cause harm.</p>
+      <p>앱의 네트워크를 느리게 하거나 끊으면 해당 앱이 예기치 않게 동작하거나, 요청이 실패하거나, 저장하지 않은 데이터가 손실될 수 있습니다. 이것이 이 도구의 목적이므로, 그로 인해 피해가 생길 수 있는 앱에는 사용하지 마십시오.</p>
 
-      <h2>7. AI agents and automation</h2>
-      <p>Lagsmith can be controlled by tests, scripts and AI coding agents through its command line tool, URL scheme, local HTTP API and MCP server. You are responsible for the tools and agents you connect to Lagsmith and the actions they take with it. Third-party agents and services are governed by their own terms.</p>
+      <h2>7. AI 에이전트와 자동화</h2>
+      <p>Lagsmith는 명령어 라인 도구, URL 스킴, 로컬 HTTP API, MCP 서버를 통해 테스트, 스크립트, AI 코딩 에이전트로 제어할 수 있습니다. Lagsmith에 연결하는 도구와 에이전트, 그리고 그것들이 Lagsmith로 수행하는 작업에 대한 책임은 사용자에게 있습니다. 서드파티 에이전트와 서비스에는 각자의 약관이 적용됩니다.</p>
 
-      <h2>8. Privacy</h2>
-      <p>Lagsmith runs locally on your Mac and has no account. It sends anonymous usage statistics, which you can turn off. See our <a href="/ko/privacy">privacy policy</a> for what the app sends and what we collect when you buy Pro or visit this website.</p>
+      <h2>8. 개인정보</h2>
+      <p>Lagsmith는 Mac에서 로컬로 실행되며 계정이 없습니다. 익명 사용 통계를 보내며, 이는 끌 수 있습니다. 앱이 무엇을 보내는지, Pro 구입이나 웹사이트 방문 시 당사가 무엇을 수집하는지는 <a href="/ko/privacy">개인정보 처리방침</a>을 참고하십시오.</p>
 
-      <h2>9. Ownership</h2>
-      <p>Lagsmith, its code and its design, and the Lagsmith name and icon, belong to {legal.name}. Your licence lets you use the app; it doesn’t transfer any ownership. Apple, Mac, macOS, Xcode and iOS are trademarks of Apple Inc. Lagsmith is not affiliated with or endorsed by Apple.</p>
+      <h2>9. 소유권</h2>
+      <p>Lagsmith, 그 코드와 디자인, Lagsmith 이름과 아이콘은 {legal.name}에 귀속됩니다. 라이선스는 앱을 사용할 권리를 부여할 뿐 소유권을 이전하지 않습니다. Apple, Mac, macOS, Xcode 및 iOS는 Apple Inc.의 상표입니다. Lagsmith는 Apple과 제휴하거나 Apple의 보증을 받지 않았습니다.</p>
 
-      <h2>10. No warranty</h2>
-      <p>Lagsmith is provided “as is” and “as available”, without warranties of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement, to the fullest extent the law allows. We don’t promise that Lagsmith will be error-free or uninterrupted, or that its simulated network conditions will exactly match any real network.</p>
+      <h2>10. 보증의 부인</h2>
+      <p>Lagsmith는 법률이 허용하는 최대 범위에서 상품성, 특정 목적 적합성, 비침해에 대한 보증을 포함해 명시적이든 묵시적이든 어떠한 종류의 보증 없이 “있는 그대로” 및 “이용 가능한 상태로” 제공됩니다. 당사는 Lagsmith에 오류나 중단이 없을 것이라거나, 시뮬레이션한 네트워크 조건이 실제 네트워크와 정확히 일치할 것이라고 약속하지 않습니다.</p>
 
-      <h2>11. Limitation of liability</h2>
-      <p>To the fullest extent the law allows, {legal.name} will not be liable for any indirect, incidental, special, consequential or punitive damages, or for lost profits, revenue or data, arising from your use of Lagsmith. Our total liability for any claim relating to Lagsmith is limited to the amount you paid us for Lagsmith in the 12 months before the claim, or US$50 if you haven’t paid anything.</p>
-      <p>Some places don’t allow these exclusions or limits, so they may not apply to you. Nothing in these terms limits rights you have under consumer protection laws that can’t be waived.</p>
+      <h2>11. 책임의 제한</h2>
+      <p>법률이 허용하는 최대 범위에서 {legal.name}은(는) Lagsmith 사용으로 인해 발생하는 간접적, 부수적, 특별, 결과적 또는 징벌적 손해, 또는 이익, 수익, 데이터의 손실에 대해 책임지지 않습니다. Lagsmith와 관련된 모든 청구에 대한 당사의 총 책임은 청구 전 12개월 동안 사용자가 Lagsmith에 대해 당사에 지불한 금액, 또는 지불한 금액이 없다면 US$50로 제한됩니다.</p>
+      <p>일부 지역에서는 이러한 배제나 제한을 허용하지 않으므로 사용자에게 적용되지 않을 수 있습니다. 본 약관의 어떤 내용도 포기할 수 없는 소비자 보호법상의 권리를 제한하지 않습니다.</p>
 
-      <h2>12. Ending these terms</h2>
-      <p>You can stop using Lagsmith at any time by deleting it. If you seriously or repeatedly break these terms, we may end your licence; we will tell you by email first where we reasonably can. Sections 9 to 13 continue to apply after these terms end.</p>
+      <h2>12. 약관의 종료</h2>
+      <p>Lagsmith를 삭제하면 언제든지 사용을 중단할 수 있습니다. 사용자가 본 약관을 중대하게 또는 반복적으로 위반하는 경우 당사는 라이선스를 종료할 수 있으며, 합리적으로 가능한 경우 먼저 이메일로 알립니다. 제9조부터 제13조까지는 본 약관이 종료된 후에도 계속 적용됩니다.</p>
 
-      <h2>13. Governing law</h2>
-      <p>These terms are governed by the laws of {legal.governingLaw}, United States, without regard to its conflict-of-law rules. Any dispute will be handled by the state or federal courts located in California, unless the consumer protection laws of your country give you the right to bring a claim where you live.</p>
+      <h2>13. 준거법</h2>
+      <p>본 약관은 법 충돌 원칙과 관계없이 {legal.governingLaw}(미국)의 법률을 준거법으로 합니다. 거주 국가의 소비자 보호법이 거주지에서 청구를 제기할 권리를 부여하지 않는 한, 모든 분쟁은 캘리포니아에 소재한 주 법원 또는 연방 법원에서 처리됩니다.</p>
 
-      <h2>14. Changes to these terms</h2>
-      <p>We may update these terms, for example when we add features or change how we sell Lagsmith. We will post the new terms here with a new date. Changes won’t take away rights you already have under a licence you have bought.</p>
+      <h2>14. 약관의 변경</h2>
+      <p>당사는 기능을 추가하거나 Lagsmith 판매 방식을 변경하는 경우 등에 본 약관을 업데이트할 수 있습니다. 새 약관은 새 날짜와 함께 여기에 게시합니다. 변경 사항은 이미 구입한 라이선스에 따라 사용자가 가진 권리를 빼앗지 않습니다.</p>
 
-      <h2>Contact</h2>
+      <h2>연락처</h2>
       <p>{legal.name}<br /><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
     </div>
   </section>

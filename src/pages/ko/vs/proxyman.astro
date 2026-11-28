@@ -8,24 +8,24 @@ const lang: Lang = 'ko';
 const tr = ui(lang);
 
 const rows = [
-  ['How it works', 'HTTP proxy: traffic is routed through Proxyman', 'Per-app network control, no proxy'],
-  ['Throttling', 'Throttles traffic going through the proxy', 'Throttles only the apps you choose'],
-  ['HTTPS', 'Install and trust Proxyman’s certificate to see HTTPS', 'Sees simulator requests with no certificate or proxy settings'],
-  ['Failures', 'Breakpoints, map local and scripting', 'Airplane Mode, refused connections, time-outs, dropped connections, outages that come and go, fail or mock one endpoint'],
-  ['Offline in the simulator', 'Not a device-like offline state', 'NWPathMonitor and SCNetworkReachability report no network'],
-  ['Physical devices', 'Yes, through the proxy', 'Mac apps and iOS Simulator apps'],
+  ['동작 방식', 'HTTP 프록시: 트래픽이 Proxyman을 거쳐 전달됨', '앱별 네트워크 제어, 프록시 없음'],
+  ['속도 제한', '프록시를 거치는 트래픽을 제한', '선택한 앱만 제한'],
+  ['HTTPS', 'HTTPS를 보려면 Proxyman의 인증서를 설치하고 신뢰해야 함', '인증서나 프록시 설정 없이 시뮬레이터 요청 확인'],
+  ['실패', '브레이크포인트, Map Local, 스크립팅', '에어플레인 모드, 연결 거부, 시간 초과, 연결 끊기, 간헐적 끊김, 엔드포인트 하나만 실패 또는 모의 응답'],
+  ['시뮬레이터에서 오프라인', '기기와 같은 오프라인 상태는 아님', 'NWPathMonitor와 SCNetworkReachability가 네트워크 없음을 보고'],
+  ['실제 기기', '가능(프록시를 통해)', 'Mac 앱과 iOS 시뮬레이터 앱'],
 ];
 ---
 <Base
-  title="Proxyman throttling alternative for iOS Simulator and Mac"
-  description="Lagsmith vs. Proxyman for network throttling: slow down one app without a proxy or certificates, with Airplane Mode, failure modes and MCP for AI agents."
-  breadcrumbs={[{ name: 'Compare', href: '/ko/network-link-conditioner-alternative' }, { name: 'Lagsmith vs. Proxyman', href: '/ko/vs/proxyman' }]}
+  title="Proxyman 대역폭 제한 대안: iOS 시뮬레이터와 Mac"
+  description="네트워크 속도 제한에서 Lagsmith와 Proxyman 비교: 프록시나 인증서 없이 앱 하나만 느리게 하고, 에어플레인 모드, 실패 모드, AI 에이전트용 MCP를 사용합니다."
+  breadcrumbs={[{ name: '비교', href: '/ko/network-link-conditioner-alternative' }, { name: 'Lagsmith와 Proxyman 비교', href: '/ko/vs/proxyman' }]}
   jsonLd={[appSchema(lang)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Lagsmith vs. Proxyman for throttling</h1>
-      <p class="lead">Proxyman is a polished, modern HTTP debugging proxy for Mac. It can throttle, but through its proxy, and it needs a certificate to see HTTPS. Lagsmith focuses on network conditions: one app at a time, no proxy, no certificates.</p>
+      <h1>속도 제한 도구로서 Lagsmith와 Proxyman 비교</h1>
+      <p class="lead">Proxyman은 잘 다듬어진 최신 Mac용 HTTP 디버깅 프록시입니다. 속도 제한도 할 수 있지만 프록시를 통해서이며, HTTPS를 보려면 인증서가 필요합니다. Lagsmith는 네트워크 조건에 집중합니다. 한 번에 앱 하나, 프록시도 인증서도 없습니다.</p>
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
@@ -39,16 +39,16 @@ const rows = [
       </div>
     </div>
     <div class="wrap narrow">
-      <h2>When Proxyman is the better fit</h2>
-      <p>For full HTTP debugging, scripting and inspecting traffic from physical devices, Proxyman is excellent. Lagsmith exports HAR files that open in Proxyman, so the two work well together.</p>
-      <h2>When to use Lagsmith</h2>
+      <h2>Proxyman이 더 적합한 경우</h2>
+      <p>본격적인 HTTP 디버깅, 스크립팅, 실제 기기의 트래픽 검사에는 Proxyman이 탁월합니다. Lagsmith는 Proxyman에서 열 수 있는 HAR 파일을 내보내므로 두 도구를 함께 쓰기 좋습니다.</p>
+      <h2>Lagsmith를 써야 하는 경우</h2>
       <ul>
-        <li>You want to throttle or break one app’s network while everything else stays fast.</li>
-        <li>You want to skip installing certificates in each simulator.</li>
-        <li>You need device-like offline behaviour in the simulator.</li>
-        <li>You want UI tests or an AI agent to set network conditions.</li>
+        <li>나머지는 빠르게 유지하면서 앱 하나의 네트워크만 제한하거나 끊고 싶을 때.</li>
+        <li>시뮬레이터마다 인증서를 설치하는 과정을 건너뛰고 싶을 때.</li>
+        <li>시뮬레이터에서 실제 기기와 같은 오프라인 동작이 필요할 때.</li>
+        <li>UI 테스트나 AI 에이전트가 네트워크 조건을 설정하게 하고 싶을 때.</li>
       </ul>
-      <p>See also <a href="/ko/network-link-conditioner-alternative">Lagsmith vs. Network Link Conditioner</a> and <a href="/ko/vs/charles-proxy">Lagsmith vs. Charles Proxy</a>.</p>
+      <p><a href="/ko/network-link-conditioner-alternative">Lagsmith와 Network Link Conditioner 비교</a>와 <a href="/ko/vs/charles-proxy">Lagsmith와 Charles Proxy 비교</a>도 참고하십시오.</p>
     </div>
   </section>
   <Cta />

@@ -11,55 +11,55 @@ const lang: Lang = 'ko';
 const tr = ui(lang);
 
 const betaFaq = [
-  { q: 'Is it really free?', a: 'Yes. During the beta every feature is unlocked, with no account, no trial and no licence key.' },
-  { q: 'What happens when the beta ends?', a: `${tr.site.betaPromise} Lagsmith remembers that your Mac used it during the beta, so there’s nothing to sign up for or keep.` },
-  { q: 'Will there be paid plans?', a: 'Yes, later. We’ll announce prices before they start, and beta users keep Pro for free.' },
-  { q: 'How do I send feedback?', a: `Email <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>. Bug reports and feature requests shape what comes next.` },
+  { q: '정말 무료인가요?', a: '네. 베타 기간에는 계정, 체험판, 라이선스 키 없이 모든 기능이 잠금 해제됩니다.' },
+  { q: '베타가 끝나면 어떻게 되나요?', a: `${tr.site.betaPromise} Lagsmith가 베타 기간에 해당 Mac에서 사용되었다는 것을 기억하므로, 따로 가입하거나 보관할 것이 없습니다.` },
+  { q: '유료 요금제가 생기나요?', a: '네, 나중에 생깁니다. 시작하기 전에 가격을 미리 알려 드리며, 베타 사용자는 Pro를 무료로 계속 사용합니다.' },
+  { q: '피드백은 어떻게 보내나요?', a: `<a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>(으)로 이메일을 보내 주십시오. 버그 리포트와 기능 요청은 앞으로의 개발 방향을 정하는 데 반영됩니다.` },
 ];
 
 const paidFaq = [
-  { q: 'Is Lagsmith Pro a subscription?', a: 'No. It’s a one-time purchase that includes a year of updates.' },
-  { q: 'What happens after the year of updates?', a: 'Lagsmith keeps working with Pro unlocked, on the last version released during your year, for as long as it runs on your Mac. Buy again whenever you want another year of updates.' },
-  { q: 'How many Macs can I use it on?', a: 'A licence is for one person, on all the Macs they personally use, including CI machines running their own tests. Each person on a team needs their own licence.' },
-  { q: 'Can I get a refund?', a: `Yes. Full refund within ${SITE.legal.refundDays} days, no questions asked. See the <a href="/ko/refunds">refund policy</a>.` },
-  { q: 'How does the trial work?', a: 'A 14-day Pro trial starts the first time you open Lagsmith. No account and no card.' },
-  { q: 'What happens when the trial ends?', a: 'Lagsmith switches to the free version, which keeps working: watch any app, see its last 50 requests and its connections, and slow it down with the Edge preset.' },
-  { q: 'How do I activate Pro?', a: 'After buying, click Activate Lagsmith on the thank-you page or in the email, or paste your licence key in Lagsmith › Lagsmith Pro… › Enter Licence Key…' },
-  { q: 'I lost my licence key.', a: 'Use the <a href="/ko/lost-key">lost key page</a> to get it again.' },
-  { q: 'I used Lagsmith during the beta.', a: `Thank you! ${tr.site.betaSupporters}` },
+  { q: 'Lagsmith Pro는 구독형인가요?', a: '아닙니다. 1년간 업데이트가 포함된 일회성 구매입니다.' },
+  { q: '1년의 업데이트 기간이 끝나면 어떻게 되나요?', a: '해당 1년 동안 출시된 마지막 버전에서 Pro가 잠금 해제된 상태로, Mac에서 실행되는 한 계속 사용할 수 있습니다. 1년간의 업데이트를 더 원하시면 언제든 다시 구입하십시오.' },
+  { q: '몇 대의 Mac에서 사용할 수 있나요?', a: '라이선스는 한 사람용이며, 본인의 테스트를 실행하는 CI 머신을 포함해 그 사람이 직접 사용하는 모든 Mac에서 쓸 수 있습니다. 팀원은 각자 라이선스가 필요합니다.' },
+  { q: '환불받을 수 있나요?', a: `네. ${SITE.legal.refundDays}일 이내라면 이유를 묻지 않고 전액 환불해 드립니다. <a href="/ko/refunds">환불 정책</a>을 참고하십시오.` },
+  { q: '체험판은 어떻게 동작하나요?', a: 'Lagsmith를 처음 열면 14일 Pro 체험판이 시작됩니다. 계정도 카드도 필요 없습니다.' },
+  { q: '체험판이 끝나면 어떻게 되나요?', a: 'Lagsmith가 무료 버전으로 전환되며 계속 사용할 수 있습니다. 모든 앱을 감시하고, 최근 요청 50개와 연결을 확인하고, Edge 프리셋으로 느리게 할 수 있습니다.' },
+  { q: 'Pro는 어떻게 활성화하나요?', a: '구입 후 감사 페이지나 이메일에서 Lagsmith 활성화(Activate Lagsmith) 버튼을 클릭하거나, Lagsmith › Lagsmith Pro… › 라이선스 키 입력…에 라이선스 키를 붙여넣으십시오.' },
+  { q: '라이선스 키를 잃어버렸습니다.', a: '<a href="/ko/lost-key">키 분실 페이지</a>에서 다시 받으십시오.' },
+  { q: '베타 기간에 Lagsmith를 사용했습니다.', a: `감사합니다! ${tr.site.betaSupporters}` },
 ];
 
 const faq = SITE.beta ? betaFaq : paidFaq;
 ---
 <Base
-  title="Pricing"
+  title="가격"
   description={SITE.beta
-    ? `Lagsmith is free during the beta, with every preset, failure mode, mocking and automation unlocked. ${tr.site.betaPromise}`
-    : 'Lagsmith is free to download with a 14-day Pro trial. The free version keeps working after the trial; Pro unlocks every preset, failure modes, mocking and automation.'}
-  breadcrumbs={[{ name: 'Pricing', href: '/ko/pricing' }]}
+    ? `Lagsmith는 베타 기간 무료이며, 모든 프리셋, 실패 모드, 모의 응답, 자동화가 잠금 해제됩니다. ${tr.site.betaPromise}`
+    : 'Lagsmith는 14일 Pro 체험판과 함께 무료로 다운로드할 수 있습니다. 체험판 후에도 무료 버전은 계속 동작하며, Pro는 모든 프리셋, 실패 모드, 모의 응답, 자동화를 잠금 해제합니다.'}
+  breadcrumbs={[{ name: '가격', href: '/ko/pricing' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head center">
     <div class="wrap">
-      <h1>Pricing</h1>
-      <p class="lead">{SITE.beta ? 'Lagsmith is free during the beta. No account, no card.' : 'Start with 14 days of Pro, free. No account, no card.'}</p>
+      <h1>가격</h1>
+      <p class="lead">{SITE.beta ? 'Lagsmith는 베타 기간 무료입니다. 계정도 카드도 필요 없습니다.' : '14일간 Pro를 무료로 시작하십시오. 계정도 카드도 필요 없습니다.'}</p>
     </div>
   </section>
   <section class="section" style="padding-top: 0">
     {SITE.beta ? (
     <div class="wrap narrow">
       <div class="plan pro">
-        <h3>Beta</h3>
-        <p class="price">$0 <span class="muted" style="font-size: 1rem; font-weight: 500">during the beta</span></p>
-        <p class="muted" style="margin-top: 0">Everything is unlocked:</p>
+        <h3>베타</h3>
+        <p class="price">$0 <span class="muted" style="font-size: 1rem; font-weight: 500">베타 기간</span></p>
+        <p class="muted" style="margin-top: 0">모든 기능이 잠금 해제됩니다.</p>
         <ul>
-          <li>Every preset per app, custom presets and changing conditions over time</li>
-          <li>Airplane Mode and failure modes</li>
-          <li>Fail and mock endpoints</li>
-          <li>Automation: UI test helper, command line, URL scheme, HTTP API</li>
-          <li>MCP server for AI agents</li>
-          <li>Unlimited request history, search filters, HAR export</li>
-          <li>Mini monitor</li>
+          <li>앱별 모든 프리셋, 사용자 지정 프리셋, 시간에 따라 바뀌는 조건</li>
+          <li>에어플레인 모드와 실패 모드</li>
+          <li>엔드포인트 실패와 모의 응답</li>
+          <li>자동화: UI 테스트 헬퍼, 명령어 라인, URL 스킴, HTTP API</li>
+          <li>AI 에이전트용 MCP 서버</li>
+          <li>무제한 요청 기록, 검색 필터, HAR 내보내기</li>
+          <li>미니 모니터</li>
         </ul>
         <DownloadButton />
       </div>
@@ -69,12 +69,12 @@ const faq = SITE.beta ? betaFaq : paidFaq;
     <div class="wrap">
       <div class="plans">
         <div class="plan">
-          <h3>Free</h3>
+          <h3>무료</h3>
           <p class="price">$0</p>
           <ul>
-            <li>Watch any app</li>
-            <li>See its last 50 requests and its connections</li>
-            <li>Slow it down with the Edge preset</li>
+            <li>모든 앱 감시</li>
+            <li>최근 요청 50개와 연결 확인</li>
+            <li>Edge 프리셋으로 속도 제한</li>
           </ul>
           <DownloadButton secondary />
         </div>
@@ -82,19 +82,19 @@ const faq = SITE.beta ? betaFaq : paidFaq;
           <h3>Pro</h3>
           <PriceTag />
           <ul>
-            <li>Every preset per app</li>
-            <li>Custom presets and changing conditions over time</li>
-            <li>Airplane Mode and failure modes</li>
-            <li>Fail and mock endpoints</li>
-            <li>Automation: UI test helper, command line, URL scheme, HTTP API</li>
-            <li>MCP server for AI agents</li>
-            <li>Unlimited request history, search filters, HAR export</li>
-            <li>Mini monitor</li>
+            <li>앱별 모든 프리셋</li>
+            <li>사용자 지정 프리셋과 시간에 따라 바뀌는 조건</li>
+            <li>에어플레인 모드와 실패 모드</li>
+            <li>엔드포인트 실패와 모의 응답</li>
+            <li>자동화: UI 테스트 헬퍼, 명령어 라인, URL 스킴, HTTP API</li>
+            <li>AI 에이전트용 MCP 서버</li>
+            <li>무제한 요청 기록, 검색 필터, HAR 내보내기</li>
+            <li>미니 모니터</li>
           </ul>
-          {checkoutEnabled() ? <a class="btn btn-primary" href="/ko/buy" data-umami-event="Buy click" data-umami-event-page="/ko/pricing">Buy Lagsmith Pro</a> : <DownloadButton label="Start the free trial" />}
+          {checkoutEnabled() ? <a class="btn btn-primary" href="/ko/buy" data-umami-event="Buy click" data-umami-event-page="/ko/pricing">Lagsmith Pro 구입</a> : <DownloadButton label="무료 체험 시작" />}
         </div>
       </div>
-      <p class="center muted">Prices in US dollars; checkout can show your local currency. Tax is calculated at checkout. Payments are handled by {reseller(lang).name}. <a href="/ko/refunds">{SITE.legal.refundDays}-day refunds</a>.</p>
+      <p class="center muted">가격은 미국 달러 기준이며, 결제 화면에서 현지 통화로 표시될 수 있습니다. 세금은 결제 시 계산됩니다. 결제는 {reseller(lang).name}이(가) 처리합니다. <a href="/ko/refunds">{SITE.legal.refundDays}일 환불</a>.</p>
     </div>
     )}
     <div class="wrap narrow"><Faq items={faq} /></div>

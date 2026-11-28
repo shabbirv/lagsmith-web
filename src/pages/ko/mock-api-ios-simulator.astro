@@ -9,42 +9,42 @@ const lang: Lang = 'ko';
 const tr = ui(lang);
 
 const faq = [
-  { q: 'Do I need a proxy or certificate to mock an endpoint?', a: 'No. Lagsmith fails and mocks endpoints in simulator apps without proxy settings or certificates.' },
-  { q: 'What can I do to one endpoint?', a: 'Take it offline, time it out, return an HTTP status, add a delay, or replace the response with a mocked one.' },
-  { q: 'Can I start the mock from the real response?', a: 'Yes. Start from the real response and edit it, so the mock matches your API’s shape.' },
-  { q: 'Does this work for Mac apps?', a: 'Failing and mocking endpoints works for iOS Simulator apps.' },
+  { q: '엔드포인트를 모의 응답 처리하려면 프록시나 인증서가 필요한가요?', a: '아닙니다. Lagsmith는 프록시 설정이나 인증서 없이 시뮬레이터 앱의 엔드포인트를 실패시키거나 모의 응답으로 바꿉니다.' },
+  { q: '엔드포인트 하나에 무엇을 할 수 있나요?', a: '오프라인으로 만들거나, 시간 초과시키거나, HTTP 상태를 반환하거나, 지연을 추가하거나, 응답을 모의 응답으로 바꿀 수 있습니다.' },
+  { q: '실제 응답을 바탕으로 모의 응답을 만들 수 있나요?', a: '네. 실제 응답에서 시작해 편집하므로 모의 응답이 API의 구조와 일치합니다.' },
+  { q: 'Mac 앱에서도 동작하나요?', a: '엔드포인트 실패와 모의 응답은 iOS 시뮬레이터 앱에서 동작합니다.' },
 ];
 ---
 <Base
-  title="Mock or fail an API endpoint in the iOS Simulator"
-  description="Fail, delay or mock one API endpoint in an iOS Simulator app without a proxy or certificates. Return errors, time-outs or a made-up response while the rest of the app works."
-  breadcrumbs={[{ name: 'Mock an API in the iOS Simulator', href: '/ko/mock-api-ios-simulator' }]}
+  title="iOS 시뮬레이터에서 API 목업과 엔드포인트 실패 테스트"
+  description="프록시나 인증서 없이 iOS 시뮬레이터 앱의 API 엔드포인트 하나만 실패, 지연, 모의 응답 처리합니다. 앱의 나머지는 정상 동작합니다."
+  breadcrumbs={[{ name: 'iOS 시뮬레이터에서 API 모의 응답', href: '/ko/mock-api-ios-simulator' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
       <div>
-        <h1>Mock or fail one API endpoint in the iOS Simulator</h1>
-        <p class="lead">What does your app do when <code>/login</code> returns a 503 but everything else works? Lagsmith lets you fail, delay or mock one API endpoint in an iOS Simulator app, with no proxy and no certificates.</p>
+        <h1>iOS 시뮬레이터에서 API 엔드포인트 하나만 모의 응답 또는 실패 처리</h1>
+        <p class="lead">다른 건 모두 정상인데 <code>/login</code>만 503을 반환하면 앱은 어떻게 동작할까요? Lagsmith를 사용하면 프록시나 인증서 없이 iOS 시뮬레이터 앱의 API 엔드포인트 하나만 실패, 지연 또는 모의 응답 처리할 수 있습니다.</p>
         <div class="actions"><DownloadButton /></div>
       </div>
     </div>
   </section>
   <section class="section">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">Fail one request, keep the rest</h2>
-      <p>Pick an endpoint from the app’s requests and choose what happens to it:</p>
+      <h2 style="margin-top: 0">요청 하나만 실패시키고 나머지는 그대로</h2>
+      <p>앱의 요청 중에서 엔드포인트를 고르고 어떻게 처리할지 선택합니다.</p>
       <ul>
-        <li><strong>Offline</strong>: the request fails as if there were no connection.</li>
-        <li><strong>Time-out</strong>: the request never answers.</li>
-        <li><strong>HTTP status</strong>: return a 401, 404, 500 or 503.</li>
-        <li><strong>Delay</strong>: respond, but slowly.</li>
-        <li><strong>Mock</strong>: return a made-up response, starting from the real one.</li>
+        <li><strong>오프라인</strong>: 연결이 없는 것처럼 요청이 실패합니다.</li>
+        <li><strong>시간 초과</strong>: 요청에 끝내 응답하지 않습니다.</li>
+        <li><strong>HTTP 상태</strong>: 401, 404, 500 또는 503을 반환합니다.</li>
+        <li><strong>지연</strong>: 응답은 하지만 느리게 합니다.</li>
+        <li><strong>모의 응답</strong>: 실제 응답을 바탕으로 만든 가짜 응답을 반환합니다.</li>
       </ul>
-      <h2>See the result</h2>
-      <p>Lagsmith’s request list shows every request with method, URL, status, timing, headers, bodies, a JSON tree and image previews. Filter with <code>status:4xx</code>, <code>method:POST</code>, <code>host:api</code>, <code>is:failed</code> or <code>-host:cdn</code>, and export to HAR.</p>
-      <h2>Why not a proxy?</h2>
-      <p>Proxies such as Charles and Proxyman can rewrite responses too, but need certificates installed to see HTTPS and route all traffic through the proxy. Lagsmith works without either. <a href="/ko/vs/charles-proxy">vs. Charles</a> · <a href="/ko/vs/proxyman">vs. Proxyman</a>.</p>
+      <h2>결과 확인</h2>
+      <p>Lagsmith의 요청 목록에는 모든 요청의 메서드, URL, 상태, 타이밍, 헤더, 본문, JSON 트리, 이미지 미리보기가 표시됩니다. <code>status:4xx</code>, <code>method:POST</code>, <code>host:api</code>, <code>is:failed</code>, <code>-host:cdn</code>으로 필터링하고 HAR로 내보낼 수 있습니다.</p>
+      <h2>왜 프록시가 아닌가요?</h2>
+      <p>Charles나 Proxyman 같은 프록시도 응답을 재작성할 수 있지만, HTTPS를 보려면 인증서를 설치해야 하고 모든 트래픽이 프록시를 거쳐야 합니다. Lagsmith는 둘 다 필요 없습니다. <a href="/ko/vs/charles-proxy">Charles와 비교</a> · <a href="/ko/vs/proxyman">Proxyman과 비교</a>.</p>
       <Faq items={faq} />
     </div>
   </section>

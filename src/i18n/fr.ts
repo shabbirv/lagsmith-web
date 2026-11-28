@@ -2,6 +2,7 @@ import type { UI } from './en';
 
 const fr: UI = {
   languageMenuLabel: 'Langue',
+  markdownVersion: 'Version Markdown',
   languageBanner: { text: 'Cette page existe aussi en français.', link: 'Lire en français', dismiss: 'Fermer' },
 
   site: {

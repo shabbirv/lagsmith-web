@@ -11,96 +11,96 @@ const lang: Lang = 'es';
 const tr = ui(lang);
 
 const devtoolsSteps = [
-  { name: 'Open DevTools', text: 'Open your site in Chrome and press ⌥⌘I.' },
-  { name: 'Go to the Network panel', text: 'Click the Network tab at the top of DevTools.' },
-  { name: 'Pick a throttling preset', text: 'Open the throttling menu at the top of the panel (it says No throttling) and pick a slower preset, or Offline.' },
-  { name: 'Reload and keep DevTools open', text: 'Reload the page. Throttling only applies to this tab, and only while DevTools is open.' },
+  { name: 'Abre DevTools', text: 'Abre tu sitio en Chrome y pulsa ⌥⌘I.' },
+  { name: 'Ve al panel Red', text: 'Haz clic en la pestaña Red (Network) en la parte superior de DevTools.' },
+  { name: 'Elige un preajuste de limitación', text: 'Abre el menú de limitación en la parte superior del panel (pone Sin limitación) y elige un preajuste más lento, o Sin conexión.' },
+  { name: 'Recarga y deja DevTools abierto', text: 'Recarga la página. La limitación solo se aplica a esta pestaña y solo mientras DevTools está abierto.' },
 ];
 
 const lagsmithSteps = [
-  { name: 'Add Chrome', text: 'Click the Lagsmith menu bar icon and add Google Chrome.' },
-  { name: 'Pick a connection', text: 'Choose a preset like 3G, set your own bandwidth, latency and packet loss, or pick a failure like Airplane Mode.' },
-  { name: 'Reopen Chrome', text: 'Quit and reopen Chrome so it opens fresh connections. Connections it already had open keep their old speed.' },
-  { name: 'Load your site', text: 'Every tab and window is now on the slow connection. Switch presets or turn the rule off to compare.' },
+  { name: 'Añade Chrome', text: 'Haz clic en el icono de Lagsmith en la barra de menús y añade Google Chrome.' },
+  { name: 'Elige una conexión', text: 'Elige un preajuste como 3G, define tu propio ancho de banda, latencia y pérdida de paquetes, o elige un fallo como el Modo Avión.' },
+  { name: 'Vuelve a abrir Chrome', text: 'Cierra Chrome y vuelve a abrirlo para que abra conexiones nuevas. Las conexiones que ya tenía abiertas mantienen su velocidad anterior.' },
+  { name: 'Carga tu sitio', text: 'Ahora todas las pestañas y ventanas van por la conexión lenta. Cambia de preajuste o desactiva la regla para comparar.' },
 ];
 
 const faq = [
-  { q: 'How do I simulate a slow connection in Chrome?', a: 'Open DevTools (⌥⌘I), go to the Network panel and choose a preset from the throttling menu. It applies to that tab while DevTools is open. To slow down the whole browser, use a tool that throttles Chrome’s own traffic, such as Lagsmith.' },
-  { q: 'Why doesn’t Chrome’s network throttling seem to work?', a: 'Check that DevTools is open on the tab you are testing (throttling stops when you close it), that you reloaded after picking a preset, and that Disable cache is ticked if files load from the cache instead of the network.' },
-  { q: 'Can I throttle Chrome without slowing down my whole Mac?', a: 'Yes. Network Link Conditioner slows down every app. Lagsmith slows down only the apps you choose, so Chrome can be on 3G while everything else runs at full speed.' },
-  { q: 'Can I simulate packet loss or a flaky connection in Chrome?', a: 'Lagsmith adds packet loss and jitter to Chrome’s real connections, and can refuse connections, time them out, drop them after a few seconds or take the network down and up repeatedly. <a href="/es/docs/failures">Failure modes</a>.' },
-  { q: 'Can I throttle just one website?', a: 'Yes. Limit a Lagsmith rule to some hosts, such as your API’s domain, and the rest of Chrome’s requests go at full speed. <a href="/es/docs/conditions">Host rules</a>.' },
-  { q: 'Does this work with Safari, Firefox, Arc or Edge?', a: 'Yes, any Mac browser. Safari and other WebKit apps do their networking in a shared system process, so to slow down all of Safari’s traffic also add <code>com.apple.WebKit.Networking</code>, which slows down every app that uses WebKit.' },
-  { q: 'Is it free?', a: SITE.beta
-    ? 'Lagsmith is free during the beta, with everything unlocked.'
-    : 'Lagsmith is a free download with a 14-day trial of everything. After the trial, the free version can still slow down any app with the Edge preset; Pro adds the other presets, custom speeds, failures and automation. <a href="/es/pricing">Pricing</a>.' },
+  { q: '¿Cómo simulo una conexión lenta en Chrome?', a: 'Abre DevTools (⌥⌘I), ve al panel Red y elige un preajuste en el menú de limitación. Se aplica a esa pestaña mientras DevTools está abierto. Para ralentizar todo el navegador, usa una herramienta que limite el tráfico real de Chrome, como Lagsmith.' },
+  { q: '¿Por qué parece que la limitación de red de Chrome no funciona?', a: 'Comprueba que DevTools está abierto en la pestaña que pruebas (la limitación se detiene al cerrarlo), que recargaste después de elegir el preajuste y que tienes marcada la opción Inhabilitar caché si los archivos se cargan desde la caché en lugar de la red.' },
+  { q: '¿Puedo limitar Chrome sin ralentizar todo mi Mac?', a: 'Sí. Network Link Conditioner ralentiza todas las apps. Lagsmith ralentiza solo las apps que elijas, así que Chrome puede ir en 3G mientras todo lo demás va a toda velocidad.' },
+  { q: '¿Puedo simular pérdida de paquetes o una conexión inestable en Chrome?', a: 'Lagsmith añade pérdida de paquetes y jitter a las conexiones reales de Chrome, y puede rechazar conexiones, hacer que agoten el tiempo, cortarlas al cabo de unos segundos o tirar la red y recuperarla una y otra vez. <a href="/es/docs/failures">Modos de fallo</a>.' },
+  { q: '¿Puedo limitar un solo sitio web?', a: 'Sí. Limita una regla de Lagsmith a algunos hosts, como el dominio de tu API, y el resto de las solicitudes de Chrome irán a toda velocidad. <a href="/es/docs/conditions">Reglas por host</a>.' },
+  { q: '¿Funciona con Safari, Firefox, Arc o Edge?', a: 'Sí, con cualquier navegador de Mac. Safari y otras apps WebKit gestionan la red en un proceso compartido del sistema, así que para ralentizar todo el tráfico de Safari añade también <code>com.apple.WebKit.Networking</code>, lo que ralentiza todas las apps que usan WebKit.' },
+  { q: '¿Es gratis?', a: SITE.beta
+    ? 'Lagsmith es gratis durante la beta, con todo desbloqueado.'
+    : 'Lagsmith se descarga gratis con 14 días de prueba de todo. Después de la prueba, la versión gratuita puede seguir ralentizando cualquier app con el preajuste Edge; Pro añade los demás preajustes, velocidades personalizadas, fallos y automatización. <a href="/es/pricing">Precios</a>.' },
 ];
 ---
 <Base
-  title="Throttle Chrome on Mac: slow 3G, offline and packet loss"
-  description="Test your website on a slow or broken connection: throttle Chrome with DevTools, or slow down the whole browser on your Mac while every other app stays at full speed."
-  breadcrumbs={[{ name: 'Throttle Chrome on Mac', href: '/es/throttle-chrome-mac' }]}
+  title="Limitar Chrome en Mac: 3G lento, sin conexión y pérdidas"
+  description="Prueba tu web con una conexión lenta o rota: limita Chrome con DevTools, o ralentiza todo el navegador en tu Mac mientras las demás apps siguen a toda velocidad."
+  breadcrumbs={[{ name: 'Limitar Chrome en Mac', href: '/es/throttle-chrome-mac' }]}
   jsonLd={[
     appSchema(lang),
-    howToSchema('How to throttle Chrome on a Mac with Lagsmith', 'Slow down every tab in Chrome while the rest of the Mac stays at full speed.', lagsmithSteps),
+    howToSchema('Cómo limitar Chrome en un Mac con Lagsmith', 'Ralentiza todas las pestañas de Chrome mientras el resto del Mac sigue a toda velocidad.', lagsmithSteps),
     faqSchema(faq),
   ]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Throttle Chrome on your Mac and test your site on a bad connection</h1>
-      <p class="lead">Your site feels instant on office Wi-Fi. To see it the way people on a train, a weak café signal or a phone hotspot do, slow Chrome down: with DevTools for a quick look, or the whole browser while the rest of your Mac stays at full speed.</p>
+      <h1>Limita Chrome en tu Mac y prueba tu sitio con una mala conexión</h1>
+      <p class="lead">Tu sitio va al instante con la Wi-Fi de la oficina. Para verlo como lo ve alguien en un tren, con la señal floja de una cafetería o con la conexión compartida del móvil, ralentiza Chrome: con DevTools para echar un vistazo rápido, o todo el navegador mientras el resto de tu Mac sigue a toda velocidad.</p>
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
 
   <section class="section" style="padding-top: 24px">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">Two ways to slow Chrome down</h2>
+      <h2 style="margin-top: 0">Dos formas de ralentizar Chrome</h2>
       <ul>
-        <li><strong>Inside Chrome, with DevTools.</strong> Chrome slows down the requests of the tab you are inspecting. Free, built in, good for a quick check.</li>
-        <li><strong>Outside Chrome, at the network.</strong> A tool between Chrome and the internet slows down Chrome’s real connections: every tab and window, and the browser’s own background work.</li>
+        <li><strong>Dentro de Chrome, con DevTools.</strong> Chrome ralentiza las solicitudes de la pestaña que estás inspeccionando. Gratis, integrado y bueno para una comprobación rápida.</li>
+        <li><strong>Fuera de Chrome, en la red.</strong> Una herramienta entre Chrome e internet ralentiza las conexiones reales de Chrome: todas las pestañas y ventanas, y el trabajo en segundo plano del propio navegador.</li>
       </ul>
-      <p>Start with the first, and reach for the second when you need more realistic or more broken conditions.</p>
+      <p>Empieza por la primera y recurre a la segunda cuando necesites condiciones más realistas o más rotas.</p>
 
-      <h2>How to throttle Chrome with DevTools</h2>
+      <h2>Cómo limitar Chrome con DevTools</h2>
       <ol class="steps">
         {devtoolsSteps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}
       </ol>
-      <p>To make your own speed, choose <strong>Add…</strong> in the same menu and set download, upload and latency. The Performance panel can also slow down the CPU, which matters as much as the network on a cheap phone.</p>
+      <p>Para crear tu propia velocidad, elige <strong>Añadir…</strong> en el mismo menú y define la bajada, la subida y la latencia. El panel Rendimiento también puede ralentizar la CPU, que en un móvil barato importa tanto como la red.</p>
 
-      <h2>Limits of DevTools throttling</h2>
+      <h2>Límites de la limitación de DevTools</h2>
       <ul>
-        <li><strong>One tab at a time.</strong> Other tabs, windows and pop-ups run at full speed, and throttling stops when you close DevTools.</li>
-        <li><strong>Slow, but never broken.</strong> You get slower or offline. You don’t get connections that are refused, hang until they time out, drop halfway through a download, or come and go every few seconds, which is what real bad networks do.</li>
-        <li><strong>Simulated inside the browser.</strong> Chrome delays its own requests rather than slowing the connection underneath, so connection set-up and lost packets don’t behave as they do on a real slow link.</li>
-        <li><strong>Only from inside a test.</strong> Playwright and Puppeteer can set network conditions through Chrome, but only for Chromium and only from the test’s own code.</li>
+        <li><strong>Una pestaña cada vez.</strong> Las demás pestañas, ventanas y ventanas emergentes van a toda velocidad, y la limitación se detiene al cerrar DevTools.</li>
+        <li><strong>Lenta, pero nunca rota.</strong> Tienes lento o sin conexión. No tienes conexiones rechazadas, que se quedan colgadas hasta agotar el tiempo, que se cortan a mitad de una descarga o que van y vienen cada pocos segundos, que es lo que hacen las redes malas de verdad.</li>
+        <li><strong>Simulada dentro del navegador.</strong> Chrome retrasa sus propias solicitudes en lugar de ralentizar la conexión subyacente, así que el establecimiento de la conexión y los paquetes perdidos no se comportan como en un enlace lento real.</li>
+        <li><strong>Solo desde dentro de una prueba.</strong> Playwright y Puppeteer pueden configurar las condiciones de red a través de Chrome, pero solo para Chromium y solo desde el código de la propia prueba.</li>
       </ul>
 
-      <h2>Throttle all of Chrome, and only Chrome</h2>
-      <p>Apple’s <a href="/es/network-link-conditioner">Network Link Conditioner</a> slows down Chrome’s real traffic, but for the whole Mac: Slack, your music, package downloads and the AI agent writing your tests crawl too. Proxies like Charles and Proxyman throttle what goes through them, which means pointing the browser at the proxy and installing a certificate for HTTPS.</p>
-      <p>Lagsmith slows down one app at a time. Pick Chrome and a connection, and every tab and window gets it while the rest of your Mac stays at full speed.</p>
+      <h2>Limita todo Chrome, y solo Chrome</h2>
+      <p>El <a href="/es/network-link-conditioner">Network Link Conditioner</a> de Apple ralentiza el tráfico real de Chrome, pero en todo el Mac: Slack, tu música, las descargas de paquetes y el agente de IA que escribe tus pruebas también se arrastran. Proxies como Charles y Proxyman limitan lo que pasa por ellos, lo que implica configurar el navegador para que use el proxy e instalar un certificado para HTTPS.</p>
+      <p>Lagsmith ralentiza una app cada vez. Elige Chrome y una conexión, y todas las pestañas y ventanas la usarán mientras el resto de tu Mac sigue a toda velocidad.</p>
       <ul>
-        <li><strong>Presets in real numbers:</strong> Edge, 3G, DSL, LTE, WiFi, Very Bad Network and 100% Loss, or your own download, upload, latency, jitter and packet loss.</li>
-        <li><strong>Real failures:</strong> take Chrome offline, refuse some of its connections, time them out, cut them after a few seconds, or bring the network down and up again.</li>
-        <li><strong>Only your site, if you like:</strong> limit a rule to some hosts (<code>api.mysite.com</code>) or to everything except a CDN, so the page loads normally and only your API is slow.</li>
-        <li><strong>See the connections:</strong> each connection Chrome makes, with DNS lookups and TLS details.</li>
-        <li><strong>No proxy settings, no certificates.</strong> Lagsmith uses a macOS network extension that you allow once in System Settings.</li>
+        <li><strong>Preajustes en cifras reales:</strong> Edge, 3G, DSL, LTE, WiFi, Very Bad Network y 100% Loss, o tu propia bajada, subida, latencia, jitter y pérdida de paquetes.</li>
+        <li><strong>Fallos reales:</strong> deja Chrome sin conexión, rechaza parte de sus conexiones, haz que agoten el tiempo, córtalas al cabo de unos segundos o tira la red y recupérala.</li>
+        <li><strong>Solo tu sitio, si quieres:</strong> limita una regla a algunos hosts (<code>api.mysite.com</code>) o a todo excepto una CDN, para que la página cargue con normalidad y solo tu API vaya lenta.</li>
+        <li><strong>Ve las conexiones:</strong> cada conexión que hace Chrome, con consultas DNS y detalles de TLS.</li>
+        <li><strong>Sin ajustes de proxy ni certificados.</strong> Lagsmith usa una extensión de red de macOS que permites una sola vez en Ajustes del Sistema.</li>
       </ul>
-      <p>Chrome’s helper processes, where its networking actually happens, are included automatically.</p>
+      <p>Los procesos auxiliares de Chrome, que son donde se gestiona realmente la red, se incluyen automáticamente.</p>
 
-      <h2>How to throttle Chrome with Lagsmith</h2>
+      <h2>Cómo limitar Chrome con Lagsmith</h2>
       <ol class="steps">
         {lagsmithSteps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}
       </ol>
 
-      <h2>Slow networks in Playwright, Cypress and CI</h2>
-      <p>The <code>lagsmith</code> command line tool sets the browser’s network before a test run and puts it back afterwards. Turn on <strong>Allow Automation</strong> in Lagsmith’s menu bar menu first.</p>
-      <CodeBlock label="Run the end-to-end tests on 3G" code={`lagsmith set --app com.google.Chrome --preset 3G
+      <h2>Redes lentas en Playwright, Cypress y la CI</h2>
+      <p>La herramienta de línea de comandos <code>lagsmith</code> configura la red del navegador antes de ejecutar las pruebas y la restablece después. Primero activa <strong>Permitir automatización</strong> en el menú de Lagsmith en la barra de menús.</p>
+      <CodeBlock label="Ejecutar las pruebas end-to-end en 3G" code={`lagsmith set --app com.google.Chrome --preset 3G
 npx playwright test
 lagsmith reset --app com.google.Chrome`} />
-      <CodeBlock label="Time out only your API" code="lagsmith set --app com.google.Chrome --hosts api.mysite.com --failure timeout" />
-      <p>Only the browser slows down, so the test runner, your dev server and any AI coding agent driving the tests stay at full speed. Agents like Claude Code, Cursor and Codex can also set the network themselves through Lagsmith’s <a href="/es/ai-agents-network-testing">MCP server</a>. <a href="/es/docs/automation">Automation docs</a>.</p>
+      <CodeBlock label="Hacer que solo tu API agote el tiempo" code="lagsmith set --app com.google.Chrome --hosts api.mysite.com --failure timeout" />
+      <p>Solo se ralentiza el navegador, así que el ejecutor de pruebas, tu servidor de desarrollo y cualquier agente de programación con IA que controle las pruebas siguen a toda velocidad. Agentes como Claude Code, Cursor y Codex también pueden configurar la red por sí mismos mediante el <a href="/es/ai-agents-network-testing">servidor MCP</a> de Lagsmith. <a href="/es/docs/automation">Documentación de automatización</a>.</p>
 
       <Faq items={faq} />
     </div>

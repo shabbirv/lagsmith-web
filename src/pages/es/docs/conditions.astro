@@ -4,18 +4,18 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'es';
 const tr = ui(lang);
 ---
-<Docs title="Presets and custom conditions" description="Lagsmith’s network presets (Edge, 3G, DSL, LTE, WiFi, Very Bad Network, 100% Loss), custom bandwidth, latency, jitter and packet loss, profiles and host rules.">
-  <h2>Presets</h2>
-  <p>Lagsmith includes the same presets as Apple’s Network Link Conditioner, by the same names:</p>
+<Docs title="Preajustes y condiciones personalizadas" description="Los preajustes de red de Lagsmith (Edge, 3G, DSL, LTE, WiFi, Very Bad Network, 100% Loss), ancho de banda, latencia, jitter y pérdida de paquetes personalizados, perfiles y reglas por host.">
+  <h2>Preajustes</h2>
+  <p>Lagsmith incluye los mismos preajustes que el Network Link Conditioner de Apple, con los mismos nombres:</p>
   <ul>
-    <li>Edge</li><li>3G (780 kbps down, 200 ms latency)</li><li>DSL</li><li>LTE</li><li>WiFi</li><li>Very Bad Network</li><li>100% Loss</li>
-    <li>No Throttling: watch the app without changing its network</li>
+    <li>Edge</li><li>3G (780 kbps de bajada, 200 ms de latencia)</li><li>DSL</li><li>LTE</li><li>WiFi</li><li>Very Bad Network</li><li>100% Loss</li>
+    <li>No Throttling: observa la app sin cambiar su red</li>
   </ul>
-  <p>Each app has its own setting. In the iOS Simulator, you can even set the same app differently on different simulator devices.</p>
-  <h2>Custom conditions</h2>
-  <p>Set download and upload bandwidth, latency, jitter and packet loss, and save them as your own presets.</p>
-  <h2>Profiles</h2>
-  <p>Profiles change conditions over time instead of holding one fixed speed, so you can test a connection that gets worse and recovers.</p>
-  <h2>Host rules</h2>
-  <p>Limit a rule to some hosts, such as only <code>api.example.com</code>, or everything except a CDN.</p>
+  <p>Cada app tiene su propio ajuste. En el Simulador de iOS, incluso puedes configurar la misma app de forma distinta en cada dispositivo simulado.</p>
+  <h2>Condiciones personalizadas</h2>
+  <p>Define el ancho de banda de bajada y de subida, la latencia, el jitter y la pérdida de paquetes, y guárdalos como tus propios preajustes.</p>
+  <h2>Perfiles</h2>
+  <p>Los perfiles cambian las condiciones con el tiempo en lugar de mantener una velocidad fija, para que puedas probar una conexión que empeora y se recupera.</p>
+  <h2>Reglas por host</h2>
+  <p>Limita una regla a algunos hosts, por ejemplo solo <code>api.example.com</code>, o a todo excepto una CDN.</p>
 </Docs>

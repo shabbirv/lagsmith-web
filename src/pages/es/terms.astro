@@ -7,75 +7,76 @@ const tr = ui(lang);
 const seller = reseller(lang);
 
 const { legal } = SITE;
-const updated = 'October 14, 2026';
+const updated = '14 de octubre de 2026';
 ---
-<Base title="Terms" description={`Terms of use and licence for Lagsmith, made by ${legal.name}.`} breadcrumbs={[{ name: 'Terms', href: '/es/terms' }]}>
+<Base title="Condiciones" description={`Condiciones de uso y licencia de Lagsmith, creado por ${legal.name}.`} breadcrumbs={[{ name: 'Condiciones', href: '/es/terms' }]}>
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Terms</h1>
-      <p class="muted">Last updated {updated}</p>
+      <p class="muted legal-note">{tr.legalTranslationNote} <a href={'/terms'} hreflang="en">{tr.legalTranslationLink}</a></p>
+      <h1>Condiciones</h1>
+      <p class="muted">Última actualización: {updated}</p>
 
-      <p>These terms cover your use of the Lagsmith app and the lagsmith.com website. Lagsmith is made by {legal.name}, a company based in {legal.location} (“we”, “us”). By downloading or using Lagsmith, you agree to these terms.</p>
+      <p>Estas condiciones regulan tu uso de la app Lagsmith y del sitio web lagsmith.com. Lagsmith lo crea {legal.name}, una empresa con sede en {legal.location} («nosotros»). Al descargar o usar Lagsmith, aceptas estas condiciones.</p>
 
-      <h2>1. The free version and the trial</h2>
-      <p>Lagsmith is free to download. The first time you open it, a 14-day trial of Lagsmith Pro starts, with no account or payment needed. When the trial ends, Lagsmith keeps working as the free version, with fewer features. You may use the free version for as long as you like, subject to these terms.</p>
+      <h2>1. La versión gratuita y la prueba</h2>
+      <p>Lagsmith se descarga gratis. La primera vez que lo abres empieza una prueba de 14 días de Lagsmith Pro, sin necesidad de cuenta ni pago. Cuando termina la prueba, Lagsmith sigue funcionando como versión gratuita, con menos funciones. Puedes usar la versión gratuita todo el tiempo que quieras, con sujeción a estas condiciones.</p>
 
-      <h2>2. Your Lagsmith Pro licence</h2>
-      <p>Lagsmith Pro is a one-time purchase. When you buy it, we grant you a personal, non-exclusive, non-transferable licence to use Lagsmith Pro, subject to these terms.</p>
+      <h2>2. Tu licencia de Lagsmith Pro</h2>
+      <p>Lagsmith Pro es un pago único. Al comprarlo, te concedemos una licencia personal, no exclusiva e intransferible para usar Lagsmith Pro, con sujeción a estas condiciones.</p>
       <ul>
-        <li><strong>One person, all their Macs.</strong> A licence is for one person. You may use it on any Macs you personally use, at work and at home.</li>
-        <li><strong>Teams.</strong> Each person who uses Lagsmith Pro needs their own licence. A company may buy licences for its employees; each licence is then assigned to one person.</li>
-        <li><strong>CI machines.</strong> You may use your licence on build or test machines that run your own automated tests.</li>
-        <li><strong>Keep your key to yourself.</strong> Don’t share, publish, resell or transfer your licence key.</li>
+        <li><strong>Una persona, todos sus Mac.</strong> Una licencia es para una persona. Puedes usarla en cualquier Mac que uses personalmente, en el trabajo y en casa.</li>
+        <li><strong>Equipos.</strong> Cada persona que use Lagsmith Pro necesita su propia licencia. Una empresa puede comprar licencias para sus empleados; cada licencia se asigna entonces a una persona.</li>
+        <li><strong>Máquinas de CI.</strong> Puedes usar tu licencia en máquinas de compilación o de pruebas que ejecuten tus propias pruebas automatizadas.</li>
+        <li><strong>Tu clave es solo tuya.</strong> No compartas, publiques, revendas ni transfieras tu clave de licencia.</li>
       </ul>
 
-      <h2>3. Updates</h2>
-      <p>Your purchase includes all Lagsmith updates released within one year of the purchase date. After that year, the last version released within it keeps working with Pro unlocked, for as long as it runs on your Mac. Buying again gives you another year of updates. We may change, add or remove features in updates.</p>
-      <p>Lagsmith depends on macOS, Xcode and the iOS Simulator, which Apple changes regularly. We work to keep Lagsmith compatible, but we can’t promise that every version will work with every future version of Apple’s software.</p>
+      <h2>3. Actualizaciones</h2>
+      <p>Tu compra incluye todas las actualizaciones de Lagsmith publicadas durante el año siguiente a la fecha de compra. Pasado ese año, la última versión publicada dentro de él sigue funcionando con Pro desbloqueado mientras funcione en tu Mac. Si vuelves a comprar, obtienes otro año de actualizaciones. Podemos cambiar, añadir o eliminar funciones en las actualizaciones.</p>
+      <p>Lagsmith depende de macOS, Xcode y el Simulador de iOS, que Apple cambia con regularidad. Trabajamos para mantener la compatibilidad de Lagsmith, pero no podemos prometer que cada versión funcione con todas las versiones futuras del software de Apple.</p>
 
-      <h2>4. Buying</h2>
-      <p>{seller.intro} See their <a href={seller.termsUrl} rel="noopener">terms</a>.</p>
-      <p>{seller.handles} Prices are set in US dollars and may be shown in your local currency at checkout. If we change our prices, the change doesn’t affect licences you have already bought. The charge appears on your statement as {seller.statement}.</p>
+      <h2>4. Compras</h2>
+      <p>{seller.intro} Consulta sus <a href={seller.termsUrl} rel="noopener">condiciones</a>.</p>
+      <p>{seller.handles} Los precios se fijan en dólares estadounidenses y pueden mostrarse en tu moneda local al pagar. Si cambiamos los precios, el cambio no afecta a las licencias que ya hayas comprado. El cargo aparece en tu extracto como {seller.statement}.</p>
 
-      <h2>5. Refunds</h2>
-      <p>If Lagsmith Pro isn’t right for you, you can get a full refund within {legal.refundDays} days of purchase, for any reason. See our <a href="/es/refunds">refund policy</a>. When a purchase is refunded, its licence ends.</p>
+      <h2>5. Reembolsos</h2>
+      <p>Si Lagsmith Pro no es lo que buscabas, puedes obtener un reembolso completo en los {legal.refundDays} días siguientes a la compra, por cualquier motivo. Consulta nuestra <a href="/es/refunds">política de reembolsos</a>. Cuando se reembolsa una compra, su licencia finaliza.</p>
 
-      <h2>6. Using Lagsmith responsibly</h2>
-      <p>Lagsmith changes and inspects the network traffic of apps you choose on your Mac. You agree to:</p>
+      <h2>6. Uso responsable de Lagsmith</h2>
+      <p>Lagsmith modifica e inspecciona el tráfico de red de las apps que elijas en tu Mac. Te comprometes a:</p>
       <ul>
-        <li>use Lagsmith only on Macs you own or are allowed to configure, and on apps you are allowed to test,</li>
-        <li>use the request monitoring features in line with the law and any obligations you have to the people whose data your apps handle,</li>
-        <li>not use Lagsmith to disrupt networks or services you don’t own or have permission to test,</li>
-        <li>not remove, bypass or tamper with Lagsmith’s licence checks, or reverse-engineer the app except where the law allows it.</li>
+        <li>usar Lagsmith solo en Mac que sean tuyos o que tengas permiso para configurar, y con apps que tengas permiso para probar,</li>
+        <li>usar las funciones de monitorización de solicitudes conforme a la ley y a cualquier obligación que tengas con las personas cuyos datos manejan tus apps,</li>
+        <li>no usar Lagsmith para alterar redes o servicios que no sean tuyos o que no tengas permiso para probar,</li>
+        <li>no eliminar, eludir ni manipular las comprobaciones de licencia de Lagsmith, ni aplicar ingeniería inversa a la app salvo cuando la ley lo permita.</li>
       </ul>
-      <p>When you slow down or break an app’s network, that app may behave unexpectedly, fail requests, or lose unsaved data. That is the purpose of the tool; please don’t use it on apps where that would cause harm.</p>
+      <p>Cuando ralentizas o rompes la red de una app, esa app puede comportarse de forma inesperada, fallar en sus solicitudes o perder datos no guardados. Ese es el propósito de la herramienta; no la uses con apps en las que eso pueda causar daños.</p>
 
-      <h2>7. AI agents and automation</h2>
-      <p>Lagsmith can be controlled by tests, scripts and AI coding agents through its command line tool, URL scheme, local HTTP API and MCP server. You are responsible for the tools and agents you connect to Lagsmith and the actions they take with it. Third-party agents and services are governed by their own terms.</p>
+      <h2>7. Agentes de IA y automatización</h2>
+      <p>Lagsmith puede controlarse mediante pruebas, scripts y agentes de programación con IA a través de su herramienta de línea de comandos, su esquema de URL, su API HTTP local y su servidor MCP. Eres responsable de las herramientas y agentes que conectes a Lagsmith y de las acciones que realicen con él. Los agentes y servicios de terceros se rigen por sus propias condiciones.</p>
 
-      <h2>8. Privacy</h2>
-      <p>Lagsmith runs locally on your Mac and has no account. It sends anonymous usage statistics, which you can turn off. See our <a href="/es/privacy">privacy policy</a> for what the app sends and what we collect when you buy Pro or visit this website.</p>
+      <h2>8. Privacidad</h2>
+      <p>Lagsmith funciona localmente en tu Mac y no tiene cuentas. Envía estadísticas de uso anónimas, que puedes desactivar. Consulta nuestra <a href="/es/privacy">política de privacidad</a> para saber qué envía la app y qué recopilamos cuando compras Pro o visitas este sitio web.</p>
 
-      <h2>9. Ownership</h2>
-      <p>Lagsmith, its code and its design, and the Lagsmith name and icon, belong to {legal.name}. Your licence lets you use the app; it doesn’t transfer any ownership. Apple, Mac, macOS, Xcode and iOS are trademarks of Apple Inc. Lagsmith is not affiliated with or endorsed by Apple.</p>
+      <h2>9. Propiedad</h2>
+      <p>Lagsmith, su código y su diseño, así como el nombre y el icono de Lagsmith, pertenecen a {legal.name}. Tu licencia te permite usar la app; no te transfiere ninguna propiedad. Apple, Mac, macOS, Xcode e iOS son marcas comerciales de Apple Inc. Lagsmith no está afiliado a Apple ni cuenta con su respaldo.</p>
 
-      <h2>10. No warranty</h2>
-      <p>Lagsmith is provided “as is” and “as available”, without warranties of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement, to the fullest extent the law allows. We don’t promise that Lagsmith will be error-free or uninterrupted, or that its simulated network conditions will exactly match any real network.</p>
+      <h2>10. Sin garantía</h2>
+      <p>Lagsmith se ofrece «tal cual» y «según disponibilidad», sin garantías de ningún tipo, expresas o implícitas, incluidas las garantías de comerciabilidad, idoneidad para un fin concreto y no infracción, en la máxima medida permitida por la ley. No prometemos que Lagsmith esté libre de errores o interrupciones, ni que las condiciones de red que simula coincidan exactamente con ninguna red real.</p>
 
-      <h2>11. Limitation of liability</h2>
-      <p>To the fullest extent the law allows, {legal.name} will not be liable for any indirect, incidental, special, consequential or punitive damages, or for lost profits, revenue or data, arising from your use of Lagsmith. Our total liability for any claim relating to Lagsmith is limited to the amount you paid us for Lagsmith in the 12 months before the claim, or US$50 if you haven’t paid anything.</p>
-      <p>Some places don’t allow these exclusions or limits, so they may not apply to you. Nothing in these terms limits rights you have under consumer protection laws that can’t be waived.</p>
+      <h2>11. Limitación de responsabilidad</h2>
+      <p>En la máxima medida permitida por la ley, {legal.name} no será responsable de ningún daño indirecto, incidental, especial, consecuente o punitivo, ni de la pérdida de beneficios, ingresos o datos, derivados de tu uso de Lagsmith. Nuestra responsabilidad total por cualquier reclamación relacionada con Lagsmith se limita al importe que nos pagaste por Lagsmith en los 12 meses anteriores a la reclamación, o a 50 US$ si no has pagado nada.</p>
+      <p>Algunos lugares no permiten estas exclusiones o limitaciones, por lo que es posible que no se te apliquen. Nada de lo dispuesto en estas condiciones limita los derechos que te otorguen las leyes de protección del consumidor y a los que no se pueda renunciar.</p>
 
-      <h2>12. Ending these terms</h2>
-      <p>You can stop using Lagsmith at any time by deleting it. If you seriously or repeatedly break these terms, we may end your licence; we will tell you by email first where we reasonably can. Sections 9 to 13 continue to apply after these terms end.</p>
+      <h2>12. Finalización de estas condiciones</h2>
+      <p>Puedes dejar de usar Lagsmith en cualquier momento eliminándolo. Si incumples estas condiciones de forma grave o reiterada, podemos poner fin a tu licencia; siempre que sea razonablemente posible, te avisaremos antes por correo electrónico. Las secciones 9 a 13 siguen aplicándose después de que finalicen estas condiciones.</p>
 
-      <h2>13. Governing law</h2>
-      <p>These terms are governed by the laws of {legal.governingLaw}, United States, without regard to its conflict-of-law rules. Any dispute will be handled by the state or federal courts located in California, unless the consumer protection laws of your country give you the right to bring a claim where you live.</p>
+      <h2>13. Legislación aplicable</h2>
+      <p>Estas condiciones se rigen por las leyes del estado de California (Estados Unidos), sin tener en cuenta sus normas sobre conflictos de leyes. Cualquier disputa se resolverá ante los tribunales estatales o federales con sede en California, salvo que las leyes de protección del consumidor de tu país te den derecho a presentar una reclamación donde vives.</p>
 
-      <h2>14. Changes to these terms</h2>
-      <p>We may update these terms, for example when we add features or change how we sell Lagsmith. We will post the new terms here with a new date. Changes won’t take away rights you already have under a licence you have bought.</p>
+      <h2>14. Cambios en estas condiciones</h2>
+      <p>Podemos actualizar estas condiciones, por ejemplo cuando añadamos funciones o cambiemos la forma de vender Lagsmith. Publicaremos las nuevas condiciones aquí con una nueva fecha. Los cambios no te quitarán los derechos que ya tengas con una licencia que hayas comprado.</p>
 
-      <h2>Contact</h2>
+      <h2>Contacto</h2>
       <p>{legal.name}<br /><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
     </div>
   </section>

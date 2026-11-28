@@ -8,24 +8,24 @@ const lang: Lang = 'es';
 const tr = ui(lang);
 
 const rows = [
-  ['How it works', 'HTTP proxy: traffic is routed through Proxyman', 'Per-app network control, no proxy'],
-  ['Throttling', 'Throttles traffic going through the proxy', 'Throttles only the apps you choose'],
-  ['HTTPS', 'Install and trust Proxyman’s certificate to see HTTPS', 'Sees simulator requests with no certificate or proxy settings'],
-  ['Failures', 'Breakpoints, map local and scripting', 'Airplane Mode, refused connections, time-outs, dropped connections, outages that come and go, fail or mock one endpoint'],
-  ['Offline in the simulator', 'Not a device-like offline state', 'NWPathMonitor and SCNetworkReachability report no network'],
-  ['Physical devices', 'Yes, through the proxy', 'Mac apps and iOS Simulator apps'],
+  ['Cómo funciona', 'Proxy HTTP: el tráfico pasa por Proxyman', 'Control de red por app, sin proxy'],
+  ['Limitación', 'Limita el tráfico que pasa por el proxy', 'Limita solo las apps que elijas'],
+  ['HTTPS', 'Hay que instalar el certificado de Proxyman y confiar en él para ver HTTPS', 'Ve las solicitudes del simulador sin certificados ni ajustes de proxy'],
+  ['Fallos', 'Puntos de interrupción, Map Local y scripts', 'Modo Avión, conexiones rechazadas, tiempos de espera agotados, conexiones cortadas, caídas intermitentes, hacer fallar o simular un endpoint'],
+  ['Sin conexión en el simulador', 'No es un estado sin conexión como el de un dispositivo', 'NWPathMonitor y SCNetworkReachability informan de que no hay red'],
+  ['Dispositivos físicos', 'Sí, a través del proxy', 'Apps de Mac y apps del Simulador de iOS'],
 ];
 ---
 <Base
-  title="Proxyman throttling alternative for iOS Simulator and Mac"
-  description="Lagsmith vs. Proxyman for network throttling: slow down one app without a proxy or certificates, with Airplane Mode, failure modes and MCP for AI agents."
-  breadcrumbs={[{ name: 'Compare', href: '/es/network-link-conditioner-alternative' }, { name: 'Lagsmith vs. Proxyman', href: '/es/vs/proxyman' }]}
+  title="Alternativa a Proxyman para limitar la red en Mac"
+  description="Lagsmith vs. Proxyman para limitar la red: ralentiza una sola app sin proxy ni certificados, con Modo Avión, modos de fallo y MCP para agentes de IA."
+  breadcrumbs={[{ name: 'Comparativas', href: '/es/network-link-conditioner-alternative' }, { name: 'Lagsmith vs. Proxyman', href: '/es/vs/proxyman' }]}
   jsonLd={[appSchema(lang)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Lagsmith vs. Proxyman for throttling</h1>
-      <p class="lead">Proxyman is a polished, modern HTTP debugging proxy for Mac. It can throttle, but through its proxy, and it needs a certificate to see HTTPS. Lagsmith focuses on network conditions: one app at a time, no proxy, no certificates.</p>
+      <h1>Lagsmith vs. Proxyman para limitar la red</h1>
+      <p class="lead">Proxyman es un proxy de depuración HTTP moderno y muy pulido para Mac. Puede limitar la red, pero a través de su proxy, y necesita un certificado para ver HTTPS. Lagsmith se centra en las condiciones de red: una app cada vez, sin proxy y sin certificados.</p>
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
@@ -39,16 +39,16 @@ const rows = [
       </div>
     </div>
     <div class="wrap narrow">
-      <h2>When Proxyman is the better fit</h2>
-      <p>For full HTTP debugging, scripting and inspecting traffic from physical devices, Proxyman is excellent. Lagsmith exports HAR files that open in Proxyman, so the two work well together.</p>
-      <h2>When to use Lagsmith</h2>
+      <h2>Cuándo encaja mejor Proxyman</h2>
+      <p>Para depuración HTTP completa, scripts e inspección del tráfico de dispositivos físicos, Proxyman es excelente. Lagsmith exporta archivos HAR que se abren en Proxyman, así que los dos se complementan bien.</p>
+      <h2>Cuándo usar Lagsmith</h2>
       <ul>
-        <li>You want to throttle or break one app’s network while everything else stays fast.</li>
-        <li>You want to skip installing certificates in each simulator.</li>
-        <li>You need device-like offline behaviour in the simulator.</li>
-        <li>You want UI tests or an AI agent to set network conditions.</li>
+        <li>Quieres limitar o romper la red de una app mientras todo lo demás sigue rápido.</li>
+        <li>Prefieres no instalar certificados en cada simulador.</li>
+        <li>Necesitas un comportamiento sin conexión como el de un dispositivo real en el simulador.</li>
+        <li>Quieres que las pruebas de UI o un agente de IA configuren las condiciones de red.</li>
       </ul>
-      <p>See also <a href="/es/network-link-conditioner-alternative">Lagsmith vs. Network Link Conditioner</a> and <a href="/es/vs/charles-proxy">Lagsmith vs. Charles Proxy</a>.</p>
+      <p>Consulta también <a href="/es/network-link-conditioner-alternative">Lagsmith vs. Network Link Conditioner</a> y <a href="/es/vs/charles-proxy">Lagsmith vs. Charles Proxy</a>.</p>
     </div>
   </section>
   <Cta />

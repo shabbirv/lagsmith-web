@@ -9,42 +9,42 @@ const lang: Lang = 'pt-br';
 const tr = ui(lang);
 
 const faq = [
-  { q: 'Do I need a proxy or certificate to mock an endpoint?', a: 'No. Lagsmith fails and mocks endpoints in simulator apps without proxy settings or certificates.' },
-  { q: 'What can I do to one endpoint?', a: 'Take it offline, time it out, return an HTTP status, add a delay, or replace the response with a mocked one.' },
-  { q: 'Can I start the mock from the real response?', a: 'Yes. Start from the real response and edit it, so the mock matches your API’s shape.' },
-  { q: 'Does this work for Mac apps?', a: 'Failing and mocking endpoints works for iOS Simulator apps.' },
+  { q: 'Preciso de proxy ou certificado para simular um endpoint?', a: 'Não. O Lagsmith faz endpoints falharem e os simula em apps do simulador sem configuração de proxy nem certificados.' },
+  { q: 'O que posso fazer com um endpoint?', a: 'Deixá-lo offline, fazê-lo esgotar o tempo, retornar um status HTTP, adicionar um atraso ou trocar a resposta por uma simulada.' },
+  { q: 'Posso criar o mock a partir da resposta real?', a: 'Sim. Comece pela resposta real e edite-a, para que o mock tenha o mesmo formato da sua API.' },
+  { q: 'Isso funciona em apps do Mac?', a: 'Fazer endpoints falharem e simulá-los funciona em apps do Simulador do iOS.' },
 ];
 ---
 <Base
-  title="Mock or fail an API endpoint in the iOS Simulator"
-  description="Fail, delay or mock one API endpoint in an iOS Simulator app without a proxy or certificates. Return errors, time-outs or a made-up response while the rest of the app works."
-  breadcrumbs={[{ name: 'Mock an API in the iOS Simulator', href: '/pt-br/mock-api-ios-simulator' }]}
+  title="Mock ou falha de endpoint de API no Simulador do iOS"
+  description="Faça falhar, atrase ou simule (mock) um endpoint de API em um app do Simulador do iOS, sem proxy nem certificados, enquanto o resto do app funciona."
+  breadcrumbs={[{ name: 'Simular uma API no Simulador do iOS', href: '/pt-br/mock-api-ios-simulator' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
       <div>
-        <h1>Mock or fail one API endpoint in the iOS Simulator</h1>
-        <p class="lead">What does your app do when <code>/login</code> returns a 503 but everything else works? Lagsmith lets you fail, delay or mock one API endpoint in an iOS Simulator app, with no proxy and no certificates.</p>
+        <h1>Simule ou faça falhar um endpoint de API no Simulador do iOS</h1>
+        <p class="lead">O que o seu app faz quando <code>/login</code> retorna 503 mas todo o resto funciona? Com o Lagsmith, você faz falhar, atrasa ou simula um endpoint de API em um app do Simulador do iOS, sem proxy e sem certificados.</p>
         <div class="actions"><DownloadButton /></div>
       </div>
     </div>
   </section>
   <section class="section">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">Fail one request, keep the rest</h2>
-      <p>Pick an endpoint from the app’s requests and choose what happens to it:</p>
+      <h2 style="margin-top: 0">Faça uma requisição falhar e mantenha o resto</h2>
+      <p>Escolha um endpoint nas requisições do app e defina o que acontece com ele:</p>
       <ul>
-        <li><strong>Offline</strong>: the request fails as if there were no connection.</li>
-        <li><strong>Time-out</strong>: the request never answers.</li>
-        <li><strong>HTTP status</strong>: return a 401, 404, 500 or 503.</li>
-        <li><strong>Delay</strong>: respond, but slowly.</li>
-        <li><strong>Mock</strong>: return a made-up response, starting from the real one.</li>
+        <li><strong>Offline</strong>: a requisição falha como se não houvesse conexão.</li>
+        <li><strong>Tempo esgotado</strong>: a requisição nunca responde.</li>
+        <li><strong>Status HTTP</strong>: retorna 401, 404, 500 ou 503.</li>
+        <li><strong>Atraso</strong>: responde, mas devagar.</li>
+        <li><strong>Simular</strong>: retorna uma resposta inventada, a partir da real.</li>
       </ul>
-      <h2>See the result</h2>
-      <p>Lagsmith’s request list shows every request with method, URL, status, timing, headers, bodies, a JSON tree and image previews. Filter with <code>status:4xx</code>, <code>method:POST</code>, <code>host:api</code>, <code>is:failed</code> or <code>-host:cdn</code>, and export to HAR.</p>
-      <h2>Why not a proxy?</h2>
-      <p>Proxies such as Charles and Proxyman can rewrite responses too, but need certificates installed to see HTTPS and route all traffic through the proxy. Lagsmith works without either. <a href="/pt-br/vs/charles-proxy">vs. Charles</a> · <a href="/pt-br/vs/proxyman">vs. Proxyman</a>.</p>
+      <h2>Veja o resultado</h2>
+      <p>A lista de requisições do Lagsmith mostra cada requisição com método, URL, status, tempos, cabeçalhos, corpos, árvore JSON e prévia de imagens. Filtre com <code>status:4xx</code>, <code>method:POST</code>, <code>host:api</code>, <code>is:failed</code> ou <code>-host:cdn</code>, e exporte para HAR.</p>
+      <h2>Por que não um proxy?</h2>
+      <p>Proxies como o Charles e o Proxyman também reescrevem respostas, mas precisam de certificados instalados para ver HTTPS e fazem todo o tráfego passar pelo proxy. O Lagsmith dispensa as duas coisas. <a href="/pt-br/vs/charles-proxy">vs. Charles</a> · <a href="/pt-br/vs/proxyman">vs. Proxyman</a>.</p>
       <Faq items={faq} />
     </div>
   </section>

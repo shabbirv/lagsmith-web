@@ -12,52 +12,52 @@ const lang: Lang = 'pt-br';
 const tr = ui(lang);
 
 const faq = [
-  { q: 'Which AI agents does Lagsmith work with?', a: 'Any agent that supports MCP, including Claude Code, Cursor, Codex, Claude Desktop and Windsurf.' },
-  { q: 'Will throttling the app slow down my agent?', a: 'No. Lagsmith only slows down the app under test. The agent’s own connection stays at full speed.' },
-  { q: 'Does the MCP server need a separate install?', a: 'No. It is built into the Lagsmith app.' },
+  { q: 'Com quais agentes de IA o Lagsmith funciona?', a: 'Qualquer agente compatível com MCP, como Claude Code, Cursor, Codex, Claude Desktop e Windsurf.' },
+  { q: 'Limitar o app vai deixar o meu agente lento?', a: 'Não. O Lagsmith só deixa lento o app em teste. A conexão do próprio agente continua na velocidade máxima.' },
+  { q: 'O servidor MCP precisa ser instalado à parte?', a: 'Não. Ele vem integrado ao app Lagsmith.' },
   SITE.beta
-    ? { q: 'Is the MCP server free?', a: `Yes. Lagsmith is free during the beta, with everything unlocked, including MCP for AI agents. ${tr.site.betaPromise}` }
-    : { q: 'Is the MCP server included in the free version?', a: 'Automation, including MCP for AI agents, is part of Pro. Every install starts with a 14-day Pro trial.' },
+    ? { q: 'O servidor MCP é grátis?', a: `Sim. O Lagsmith é grátis durante o beta, com tudo desbloqueado, incluindo o MCP para agentes de IA. ${tr.site.betaPromise}` }
+    : { q: 'O servidor MCP está incluído na versão gratuita?', a: 'A automação, incluindo o MCP para agentes de IA, faz parte do Pro. Toda instalação começa com um teste de 14 dias do Pro.' },
 ];
 
 const tools = [
-  'List simulators and their apps',
-  'Set and reset an app’s network conditions',
-  'Relaunch an app with request monitoring',
-  'Read the app’s requests',
-  'Fail or mock endpoints',
+  'Listar simuladores e seus apps',
+  'Definir e redefinir as condições de rede de um app',
+  'Reabrir um app com o monitoramento de requisições',
+  'Ler as requisições do app',
+  'Fazer endpoints falharem ou simulá-los',
 ];
 ---
 <Base
-  title="Network testing for AI coding agents with MCP"
-  description="Let Claude Code, Cursor and Codex test your app on bad networks. Lagsmith’s MCP server throttles the app under test without slowing down the AI agent."
-  breadcrumbs={[{ name: 'AI agents and MCP', href: '/pt-br/ai-agents-network-testing' }]}
+  title="Testes de rede para agentes de IA com MCP"
+  description="Deixe o Claude Code, o Cursor e o Codex testarem seu app em redes ruins. O servidor MCP do Lagsmith limita o app em teste sem deixar o agente de IA lento."
+  breadcrumbs={[{ name: 'Agentes de IA e MCP', href: '/pt-br/ai-agents-network-testing' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Network testing for AI coding agents</h1>
-      <p class="lead">Run your end-to-end tests on 3G without your AI agent’s own connection slowing down. Lagsmith’s built-in MCP server lets Claude Code, Cursor, Codex, Claude Desktop and Windsurf control the network of the app under test.</p>
+      <h1>Testes de rede para agentes de programação com IA</h1>
+      <p class="lead">Rode seus testes end-to-end em 3G sem que a conexão do seu agente de IA fique lenta. Com o servidor MCP integrado do Lagsmith, o Claude Code, o Cursor, o Codex, o Claude Desktop e o Windsurf controlam a rede do app em teste.</p>
       <div class="actions"><DownloadButton /></div>
     </div>
     <div class="wrap" style="max-width: 920px; margin-top: 24px"><AgentTerminal /></div>
   </section>
   <section class="section">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">The problem with throttling the whole Mac</h2>
-      <p>Your AI agent talks to its model over the network. Turn on a whole-Mac throttle like Network Link Conditioner and the agent slows to a crawl along with the app it is testing. Lagsmith slows down only the app under test.</p>
+      <h2 style="margin-top: 0">O problema de limitar o Mac inteiro</h2>
+      <p>O seu agente de IA conversa com o modelo pela rede. Ative uma limitação do Mac inteiro, como o Network Link Conditioner, e o agente fica lentíssimo junto com o app que está testando. O Lagsmith deixa lento só o app em teste.</p>
 
-      <h2>What the agent can do</h2>
+      <h2>O que o agente pode fazer</h2>
       <ul>{tools.map((t) => <li>{t}</li>)}</ul>
-      <p>So you can ask things like: <em>“Relaunch the app on 3G, log in, and tell me which requests took longer than two seconds,”</em> or <em>“Make /v1/feed return a 500 and check the app shows the error state.”</em></p>
+      <p>Assim, você pode pedir coisas como: <em>“Reabra o app em 3G, faça login e me diga quais requisições levaram mais de dois segundos”</em> ou <em>“Faça /v1/feed retornar 500 e confira se o app mostra o estado de erro.”</em></p>
 
-      <h2>Set it up</h2>
+      <h2>Configure</h2>
       <ol class="steps">
-        <li><a href="/pt-br/download">Install Lagsmith</a> and allow its network extension.</li>
-        <li>Add Lagsmith’s MCP server to your agent. For Claude Code, run:
+        <li><a href="/pt-br/download">Instale o Lagsmith</a> e permita a extensão de rede dele.</li>
+        <li>Adicione o servidor MCP do Lagsmith ao seu agente. No Claude Code, execute:
           <CodeBlock code={'claude mcp add --scope user lagsmith -- "/Applications/Lagsmith.app/Contents/MacOS/lagsmith-mcp"'} />
-          Using Cursor, Codex, Claude Desktop or Windsurf? <a href="/pt-br/docs/mcp">See the setup for each</a>.</li>
-        <li>Ask your agent to run your tests on a slow or failing network.</li>
+          Usa Cursor, Codex, Claude Desktop ou Windsurf? <a href="/pt-br/docs/mcp">Veja a configuração de cada um</a>.</li>
+        <li>Peça ao seu agente para rodar os testes em uma rede lenta ou com falhas.</li>
       </ol>
       <Faq items={faq} />
     </div>

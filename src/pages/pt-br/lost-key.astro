@@ -5,22 +5,22 @@ import { ui, type Lang } from '../../i18n';
 const lang: Lang = 'pt-br';
 const tr = ui(lang);
 ---
-<Base title="Lost your licence key?" description="Get your Lagsmith Pro licence key emailed to you again." breadcrumbs={[{ name: 'Lost your key?', href: '/pt-br/lost-key' }]}>
+<Base title="Perdeu sua chave de licença?" description="Receba de novo por email a sua chave de licença do Lagsmith Pro." breadcrumbs={[{ name: 'Perdeu sua chave?', href: '/pt-br/lost-key' }]}>
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Lost your licence key?</h1>
-      <p class="lead">Enter the email address you bought Lagsmith Pro with, and we’ll send your key again.</p>
+      <h1>Perdeu sua chave de licença?</h1>
+      <p class="lead">Informe o endereço de email usado na compra do Lagsmith Pro, e enviaremos a sua chave de novo.</p>
 
       <form id="lost-key" class="lost-key-form">
-        <label for="email">Email address</label>
+        <label for="email">Endereço de email</label>
         <div class="lost-key-row">
-          <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
-          <button class="btn btn-primary" type="submit">Send my key</button>
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="voce@example.com" />
+          <button class="btn btn-primary" type="submit">Enviar minha chave</button>
         </div>
       </form>
       <p id="lost-key-result" role="status"></p>
 
-      <p class="muted">Bought with a different address, or nothing arrives? Email <a href={`mailto:${SITE.supportEmail}?subject=Lost%20licence%20key`}>{SITE.supportEmail}</a> with your order number from your receipt.</p>
+      <p class="muted">Comprou com outro endereço ou nada chegou? Escreva para <a href={`mailto:${SITE.supportEmail}?subject=Lost%20licence%20key`}>{SITE.supportEmail}</a> informando o número do pedido que está no recibo.</p>
     </div>
   </section>
 
@@ -40,11 +40,11 @@ const tr = ui(lang);
           body: JSON.stringify({ email }),
         });
         result.textContent =
-          res.status === 429 ? 'Too many requests. Please try again in an hour.'
-          : res.ok ? `If ${email} has bought Lagsmith Pro, its licence key is on its way. Check your spam folder if it doesn’t arrive in a few minutes.`
-          : 'That doesn’t look like a valid email address.';
+          res.status === 429 ? 'Solicitações demais. Tente de novo daqui a uma hora.'
+          : res.ok ? `Se ${email} comprou o Lagsmith Pro, a chave de licença está a caminho. Confira a pasta de spam se ela não chegar em alguns minutos.`
+          : 'Isso não parece um endereço de email válido.';
       } catch {
-        result.textContent = 'Something went wrong. Please try again, or email us.';
+        result.textContent = 'Algo deu errado. Tente de novo ou mande um email para nós.';
       } finally {
         button.disabled = false;
       }

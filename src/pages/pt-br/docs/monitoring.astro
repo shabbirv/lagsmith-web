@@ -6,28 +6,28 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'pt-br';
 const tr = ui(lang);
 ---
-<Docs title="Request monitoring" description="See every request of an iOS Simulator app with headers, bodies, timing and a JSON tree, search with filters, export HAR, and use the mini monitor.">
-  <h2>Simulator apps</h2>
-  <p>For apps in the iOS Simulator, Lagsmith shows each request’s method, URL, status, timing, headers, request and response bodies and query parameters, with a JSON tree view and image previews on hover. No certificates and no proxy settings.</p>
+<Docs title="Monitoramento de requisições" description="Veja todas as requisições de um app do Simulador do iOS com cabeçalhos, corpos, tempos e árvore JSON, busque com filtros, exporte HAR e use o minimonitor.">
+  <h2>Apps do simulador</h2>
+  <p>Para apps no Simulador do iOS, o Lagsmith mostra o método, a URL, o status, os tempos, os cabeçalhos, os corpos da requisição e da resposta e os parâmetros de consulta de cada requisição, com visualização em árvore do JSON e prévia de imagens ao passar o mouse. Sem certificados e sem configurar proxy.</p>
   <InspectorMock />
-  <h2>Mac apps</h2>
-  <p>For Mac apps, Lagsmith shows connections, DNS lookups and TLS details.</p>
-  <h2>Search filters</h2>
+  <h2>Apps do Mac</h2>
+  <p>Para apps do Mac, o Lagsmith mostra as conexões, as consultas DNS e os detalhes de TLS.</p>
+  <h2>Filtros de busca</h2>
   <div class="table-wrap"><table>
-    <thead><tr><th>Filter</th><th>Shows</th></tr></thead>
+    <thead><tr><th>Filtro</th><th>Mostra</th></tr></thead>
     <tbody>
-      <tr><td><code>status:4xx</code></td><td>Responses with a 4xx status</td></tr>
-      <tr><td><code>method:POST</code></td><td>POST requests</td></tr>
-      <tr><td><code>host:api</code></td><td>Hosts containing “api”</td></tr>
-      <tr><td><code>is:failed</code></td><td>Requests that failed</td></tr>
-      <tr><td><code>-host:cdn</code></td><td>Everything except hosts containing “cdn”</td></tr>
+      <tr><td><code>status:4xx</code></td><td>Respostas com status 4xx</td></tr>
+      <tr><td><code>method:POST</code></td><td>Requisições POST</td></tr>
+      <tr><td><code>host:api</code></td><td>Hosts que contêm “api”</td></tr>
+      <tr><td><code>is:failed</code></td><td>Requisições com falha</td></tr>
+      <tr><td><code>-host:cdn</code></td><td>Tudo exceto hosts que contêm “cdn”</td></tr>
     </tbody>
   </table></div>
-  <h2>HAR export</h2>
-  <p>Export requests as a HAR file, which opens in Proxyman, Charles and browser developer tools.</p>
-  <h2>Mini monitor</h2>
-  <p>A small floating window beside the simulator that shows the app’s network and its latest requests. Click it to open the full inspector.</p>
+  <h2>Exportação HAR</h2>
+  <p>Exporte as requisições como arquivo HAR, que abre no Proxyman, no Charles e nas ferramentas de desenvolvedor dos navegadores.</p>
+  <h2>Minimonitor</h2>
+  <p>Uma pequena janela flutuante ao lado do simulador que mostra a rede do app e as requisições mais recentes. Clique nela para abrir o inspetor completo.</p>
   <MiniMonitor />
-  <h2>Privacy</h2>
-  <p>Everything stays on your Mac.</p>
+  <h2>Privacidade</h2>
+  <p>Tudo fica no seu Mac.</p>
 </Docs>

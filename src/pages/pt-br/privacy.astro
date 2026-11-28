@@ -7,54 +7,55 @@ const tr = ui(lang);
 const seller = reseller(lang);
 
 const { legal } = SITE;
-const updated = 'November 23, 2026';
+const updated = '23 de novembro de 2026';
 ---
-<Base title="Privacy" description="Lagsmith runs locally with no account, and your traffic never leaves your Mac. The anonymous usage statistics the app sends, and what we collect when you buy Pro or visit lagsmith.com." breadcrumbs={[{ name: 'Privacy', href: '/pt-br/privacy' }]}>
+<Base title="Privacidade" description="O Lagsmith roda localmente, sem conta, e seu tráfego nunca sai do Mac. As estatísticas de uso anônimas que o app envia e o que coletamos quando você compra o Pro ou visita lagsmith.com." breadcrumbs={[{ name: 'Privacidade', href: '/pt-br/privacy' }]}>
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Privacy</h1>
-      <p class="muted">Last updated {updated}</p>
-      <p class="lead">Lagsmith runs on your Mac with no account, and the network traffic it shows you never leaves your Mac. The app sends anonymous usage statistics so we know which features to improve, and your email address only if you ask for a trial reminder.</p>
-      <p>This policy explains what {legal.name} (“we”), based in {legal.location}, collects and why.</p>
+      <p class="muted legal-note">{tr.legalTranslationNote} <a href={'/privacy'} hreflang="en">{tr.legalTranslationLink}</a></p>
+      <h1>Privacidade</h1>
+      <p class="muted">Última atualização: {updated}</p>
+      <p class="lead">O Lagsmith roda no seu Mac sem conta, e o tráfego de rede que ele mostra nunca sai do seu Mac. O app envia estatísticas de uso anônimas para sabermos quais recursos melhorar, e o seu endereço de email só se você pedir um lembrete do fim do período de teste.</p>
+      <p>Esta política explica o que {legal.name} (“nós”), com sede em {legal.location}, coleta e por quê.</p>
 
-      <h2>The app</h2>
+      <h2>O app</h2>
       <ul>
-        <li><strong>No account.</strong> You don’t sign up or sign in to use Lagsmith.</li>
-        <li><strong>Anonymous usage statistics.</strong> The app tells us which features are used (for example adding an app, turning on Airplane Mode, mocking an endpoint or opening the Pro window), with the app version, macOS version, plan and your Mac’s language. To help us fix setup problems it also sends whether the app is running from the Applications folder, a disk image or Downloads, and the error code when installing the network extension fails. For Mac apps you add, it sends their bundle ID (such as com.google.Chrome). For commands run with <code>lagsmith run</code>, it sends only the program’s name (such as python3), never the script, its arguments or its output. For iOS Simulator apps it only says whether the app is one of Apple’s built-in apps or your own, never your app’s bundle ID. Each install is identified only by a random ID kept on your Mac. The statistics are processed by <a href="https://posthog.com" rel="noopener">PostHog</a> in the United States. To turn them off, run <code>defaults write com.shabbirv.Lagsmith ShareUsageStatistics -bool NO</code> in Terminal and restart Lagsmith.</li>
-        <li><strong>Your traffic stays on your Mac.</strong> Requests, connections, hosts, URLs, headers and bodies that Lagsmith shows, slows down or mocks are processed locally and are never sent to us or included in the usage statistics.</li>
-        <li><strong>Trial reminder, if you ask for one.</strong> During the trial, Lagsmith offers once to email you a reminder before the trial ends. If you enter your email address, the app sends it to us with the date your trial ends, and nothing else. We use it only to send that one reminder, through our email delivery provider, and delete it a week after the reminder goes out, or straight away if you buy Pro first. To have it deleted sooner, email us.</li>
-        <li><strong>Licence keys are checked offline.</strong> Activating Pro doesn’t contact our servers.</li>
-        <li><strong>Price check.</strong> The app may download a small file from lagsmith.com with the current Pro price. Like any web request, this reaches our web server (see below), but it doesn’t include anything that identifies you.</li>
+        <li><strong>Sem conta.</strong> Você não precisa se cadastrar nem fazer login para usar o Lagsmith.</li>
+        <li><strong>Estatísticas de uso anônimas.</strong> O app nos informa quais recursos são usados (por exemplo, adicionar um app, ativar o Modo Avião, simular um endpoint ou abrir a janela do Pro), junto com a versão do app, a versão do macOS, o plano e o idioma do seu Mac. Para nos ajudar a resolver problemas de configuração, ele também envia se o app está rodando da pasta Aplicativos, de uma imagem de disco ou de Downloads, e o código de erro quando a instalação da extensão de rede falha. Para os apps do Mac que você adiciona, ele envia o bundle ID deles (como com.google.Chrome). Para comandos executados com <code>lagsmith run</code>, ele envia só o nome do programa (como python3), nunca o script, os argumentos nem a saída. Para apps do Simulador do iOS, ele só informa se o app é um dos apps integrados da Apple ou um app seu, nunca o bundle ID do seu app. Cada instalação é identificada apenas por um ID aleatório guardado no seu Mac. As estatísticas são processadas pela <a href="https://posthog.com" rel="noopener">PostHog</a> nos Estados Unidos. Para desativá-las, execute <code>defaults write com.shabbirv.Lagsmith ShareUsageStatistics -bool NO</code> no Terminal e reinicie o Lagsmith.</li>
+        <li><strong>Seu tráfego fica no seu Mac.</strong> As requisições, conexões, hosts, URLs, cabeçalhos e corpos que o Lagsmith mostra, deixa lentos ou simula são processados localmente e nunca são enviados para nós nem incluídos nas estatísticas de uso.</li>
+        <li><strong>Lembrete do período de teste, se você pedir.</strong> Durante o teste, o Lagsmith oferece uma vez enviar por email um lembrete antes do fim do teste. Se você informar o seu endereço de email, o app o envia para nós com a data de término do seu teste, e nada mais. Nós o usamos só para enviar esse único lembrete, por meio do nosso provedor de envio de emails, e o apagamos uma semana depois do envio do lembrete, ou imediatamente se você comprar o Pro antes. Para que ele seja apagado antes, mande um email para nós.</li>
+        <li><strong>As chaves de licença são verificadas offline.</strong> Ativar o Pro não entra em contato com os nossos servidores.</li>
+        <li><strong>Consulta de preço.</strong> O app pode baixar de lagsmith.com um pequeno arquivo com o preço atual do Pro. Como qualquer requisição web, isso chega ao nosso servidor web (veja abaixo), mas não inclui nada que identifique você.</li>
       </ul>
-      <p>If you connect an AI agent or other tool to Lagsmith, what that tool does with the information it reads is governed by its own privacy policy.</p>
+      <p>Se você conectar um agente de IA ou outra ferramenta ao Lagsmith, o que essa ferramenta faz com as informações que lê é regido pela política de privacidade dela.</p>
 
-      <h2>Buying Lagsmith Pro</h2>
-      <p>Purchases are handled by {seller.name}, our reseller and merchant of record. {seller.name} collects your payment details, billing address and tax information under its own <a href={seller.privacyUrl} rel="noopener">privacy policy</a>. We never see your full card details.</p>
-      <p>{seller.name} shares with us your name, email address, country, and order details (what you bought, when, and the amount). We use them to:</p>
+      <h2>Compra do Lagsmith Pro</h2>
+      <p>As compras são processadas pela {seller.name}, nossa revendedora e comerciante registrada (merchant of record). A {seller.name} coleta os seus dados de pagamento, endereço de cobrança e informações fiscais conforme a sua própria <a href={seller.privacyUrl} rel="noopener">política de privacidade</a>. Nós nunca vemos os dados completos do seu cartão.</p>
+      <p>A {seller.name} compartilha conosco o seu nome, endereço de email, país e detalhes do pedido (o que você comprou, quando e o valor). Nós os usamos para:</p>
       <ul>
-        <li>create your licence key and email it to you,</li>
-        <li>send your key again if you lose it,</li>
-        <li>handle refunds and answer support requests,</li>
-        <li>meet our legal and accounting obligations.</li>
+        <li>criar a sua chave de licença e enviá-la por email,</li>
+        <li>reenviar a sua chave se você a perder,</li>
+        <li>processar reembolsos e responder a pedidos de suporte,</li>
+        <li>cumprir as nossas obrigações legais e contábeis.</li>
       </ul>
-      <p>We send licence emails through an email delivery provider, which processes your email address only to deliver them. We don’t send marketing emails unless you ask for them, and we never sell your information.</p>
+      <p>Enviamos os emails de licença por meio de um provedor de envio de emails, que processa o seu endereço de email apenas para entregá-los. Não enviamos emails de marketing a menos que você peça, e nunca vendemos as suas informações.</p>
 
-      <h2>This website</h2>
-      <p>Our web server keeps standard access logs (IP address, the page requested, date and time, browser and referring page) to keep the site secure and working. Logs are kept for no more than 30 days. The website uses <a href="https://umami.is">Umami</a> to count visits: which pages are viewed, the referring site, browser, operating system, device type and country. Umami doesn’t use cookies, doesn’t collect personal information and doesn’t track you across sites. There are no advertising trackers. The thank-you page shows your licence key from the link you’re given; the key isn’t sent to our server when you open it.</p>
+      <h2>Este site</h2>
+      <p>O nosso servidor web mantém logs de acesso padrão (endereço IP, página solicitada, data e hora, navegador e página de origem) para manter o site seguro e funcionando. Os logs são guardados por no máximo 30 dias. O site usa o <a href="https://umami.is">Umami</a> para contar visitas: quais páginas são vistas, o site de origem, o navegador, o sistema operacional, o tipo de dispositivo e o país. O Umami não usa cookies, não coleta informações pessoais e não rastreia você entre sites. Não há rastreadores de publicidade. A página de agradecimento mostra a sua chave de licença a partir do link que você recebe; a chave não é enviada ao nosso servidor quando você a abre.</p>
 
-      <h2>Support emails</h2>
-      <p>If you email us, we keep the conversation so we can help you and refer back to it later.</p>
+      <h2>Emails de suporte</h2>
+      <p>Se você nos mandar um email, guardamos a conversa para podermos ajudar e consultá-la depois.</p>
 
-      <h2>How long we keep information</h2>
-      <p>We keep order and licence information for as long as your licence exists and as long as tax and accounting laws require, usually up to 7 years. You can ask us to delete other information at any time.</p>
+      <h2>Por quanto tempo guardamos as informações</h2>
+      <p>Guardamos as informações de pedidos e licenças enquanto a sua licença existir e pelo tempo exigido pelas leis fiscais e contábeis, normalmente até 7 anos. Você pode pedir que apaguemos outras informações a qualquer momento.</p>
 
-      <h2>Your rights</h2>
-      <p>Depending on where you live, including the EU, the UK and California, you have the right to access, correct, delete or get a copy of your personal information, and to object to how we use it. Email us to make a request; we will reply within 30 days. We don’t sell or share personal information for advertising. You can also complain to your local data protection authority.</p>
+      <h2>Os seus direitos</h2>
+      <p>Dependendo de onde você mora, incluindo a UE, o Reino Unido e a Califórnia, você tem o direito de acessar, corrigir, apagar ou obter uma cópia das suas informações pessoais, e de se opor à forma como as usamos. Mande um email para fazer uma solicitação; responderemos em até 30 dias. Não vendemos nem compartilhamos informações pessoais para publicidade. Você também pode reclamar à autoridade de proteção de dados do seu país.</p>
 
-      <h2>Changes</h2>
-      <p>If we change this policy, we will post the new version here with a new date. If Lagsmith ever adds anything that sends data from the app, we will say so here before it ships.</p>
+      <h2>Alterações</h2>
+      <p>Se alterarmos esta política, publicaremos a nova versão aqui com uma nova data. Se o Lagsmith passar a incluir algo que envie dados a partir do app, informaremos aqui antes do lançamento.</p>
 
-      <h2>Contact</h2>
+      <h2>Contato</h2>
       <p>{legal.name}<br /><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
     </div>
   </section>

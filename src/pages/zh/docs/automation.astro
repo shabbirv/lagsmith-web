@@ -4,19 +4,19 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'zh';
 const tr = ui(lang);
 ---
-<Docs title="Automation" description="Control Lagsmith from XCTest UI tests, the lagsmith command line tool, lagsmith:// links and a local HTTP API.">
-  <p>Everything you can do from the menu bar you can also do from tests and scripts, so slow-network and offline tests can run in CI.</p>
-  <h2>XCTest UI test helper</h2>
-  <p>Set an app’s network from a UI test before launching the app, so each test starts on the conditions it needs.</p>
-  <h2>Command line: <code>lagsmith</code></h2>
-  <p>The <code>lagsmith</code> command line tool controls Lagsmith from the terminal and from CI scripts.</p>
-  <p><code>lagsmith run</code> runs one command with its own network: only that command and the processes it starts are affected, and its rule is removed when it ends. It takes the same options as <code>lagsmith set</code>, without <code>--app</code>. <a href="/zh/throttle-python-script-mac">Slowing down a Python script</a>.</p>
+<Docs title="自动化" description="通过 XCTest UI 测试、lagsmith 命令行工具、lagsmith:// 链接和本地 HTTP API 控制 Lagsmith。">
+  <p>你在菜单栏中能做的一切，也都可以通过测试和脚本完成，因此慢速网络和离线测试也能在 CI 中运行。</p>
+  <h2>XCTest UI 测试辅助工具</h2>
+  <p>在启动 App 之前通过 UI 测试设置它的网络，让每个测试都从所需的网络条件开始。</p>
+  <h2>命令行：<code>lagsmith</code></h2>
+  <p><code>lagsmith</code> 命令行工具可以从终端和 CI 脚本控制 Lagsmith。</p>
+  <p><code>lagsmith run</code> 以单独的网络条件运行一条命令：只有该命令及其启动的进程会受到影响，命令结束后它的规则就会被移除。它接受与 <code>lagsmith set</code> 相同的选项，只是不需要 <code>--app</code>。<a href="/zh/throttle-python-script-mac">为 Python 脚本限速</a>。</p>
   <pre><code>lagsmith run --preset 3G -- python3 fetch.py
 lagsmith run --failure timeout --hosts api.example.com -- pytest</code></pre>
-  <h2>URL scheme: <code>lagsmith://</code></h2>
-  <p>Open <code>lagsmith://</code> links to control Lagsmith from anywhere that can open a URL.</p>
+  <h2>URL scheme：<code>lagsmith://</code></h2>
+  <p>打开 <code>lagsmith://</code> 链接，即可在任何能打开 URL 的地方控制 Lagsmith。</p>
   <h2>HTTP API</h2>
-  <p>Lagsmith serves a local HTTP API on <code>127.0.0.1</code>, only reachable from your Mac.</p>
-  <h2>AI agents</h2>
-  <p>AI coding agents can use the built-in MCP server. <a href="/zh/docs/mcp">MCP setup</a>.</p>
+  <p>Lagsmith 在 <code>127.0.0.1</code> 上提供本地 HTTP API，只能从你的 Mac 访问。</p>
+  <h2>AI 智能体</h2>
+  <p>AI 编程智能体可以使用内置的 MCP 服务器。<a href="/zh/docs/mcp">MCP 设置</a>。</p>
 </Docs>

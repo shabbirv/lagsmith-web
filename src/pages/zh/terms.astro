@@ -7,75 +7,76 @@ const tr = ui(lang);
 const seller = reseller(lang);
 
 const { legal } = SITE;
-const updated = 'October 14, 2026';
+const updated = '2026年10月14日';
 ---
-<Base title="Terms" description={`Terms of use and licence for Lagsmith, made by ${legal.name}.`} breadcrumbs={[{ name: 'Terms', href: '/zh/terms' }]}>
+<Base title="条款" description={`由 ${legal.name} 开发的 Lagsmith 的使用条款和许可协议。`} breadcrumbs={[{ name: '条款', href: '/zh/terms' }]}>
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Terms</h1>
-      <p class="muted">Last updated {updated}</p>
+      <p class="muted legal-note">{tr.legalTranslationNote} <a href={'/terms'} hreflang="en">{tr.legalTranslationLink}</a></p>
+      <h1>条款</h1>
+      <p class="muted">最后更新：{updated}</p>
 
-      <p>These terms cover your use of the Lagsmith app and the lagsmith.com website. Lagsmith is made by {legal.name}, a company based in {legal.location} (“we”, “us”). By downloading or using Lagsmith, you agree to these terms.</p>
+      <p>本条款适用于你对 Lagsmith App 和 lagsmith.com 网站的使用。Lagsmith 由位于 {legal.location} 的公司 {legal.name}（“我们”）开发。下载或使用 Lagsmith，即表示你同意本条款。</p>
 
-      <h2>1. The free version and the trial</h2>
-      <p>Lagsmith is free to download. The first time you open it, a 14-day trial of Lagsmith Pro starts, with no account or payment needed. When the trial ends, Lagsmith keeps working as the free version, with fewer features. You may use the free version for as long as you like, subject to these terms.</p>
+      <h2>1. 免费版与试用</h2>
+      <p>Lagsmith 可免费下载。首次打开时，Lagsmith Pro 的 14 天试用即会开始，无需账户或付款。试用结束后，Lagsmith 会以功能较少的免费版继续工作。在遵守本条款的前提下，你可以无限期使用免费版。</p>
 
-      <h2>2. Your Lagsmith Pro licence</h2>
-      <p>Lagsmith Pro is a one-time purchase. When you buy it, we grant you a personal, non-exclusive, non-transferable licence to use Lagsmith Pro, subject to these terms.</p>
+      <h2>2. 你的 Lagsmith Pro 许可证</h2>
+      <p>Lagsmith Pro 为一次性购买。你购买后，我们将根据本条款授予你一项个人的、非独占的、不可转让的 Lagsmith Pro 使用许可。</p>
       <ul>
-        <li><strong>One person, all their Macs.</strong> A licence is for one person. You may use it on any Macs you personally use, at work and at home.</li>
-        <li><strong>Teams.</strong> Each person who uses Lagsmith Pro needs their own licence. A company may buy licences for its employees; each licence is then assigned to one person.</li>
-        <li><strong>CI machines.</strong> You may use your licence on build or test machines that run your own automated tests.</li>
-        <li><strong>Keep your key to yourself.</strong> Don’t share, publish, resell or transfer your licence key.</li>
+        <li><strong>一人一证，所有 Mac 通用。</strong>一个许可证供一个人使用。你可以在自己使用的任何 Mac 上使用它，无论是在工作中还是在家里。</li>
+        <li><strong>团队。</strong>每位使用 Lagsmith Pro 的人都需要各自的许可证。公司可以为员工购买许可证；每个许可证随后分配给一个人。</li>
+        <li><strong>CI 机器。</strong>你可以在运行你自己自动化测试的构建或测试机器上使用你的许可证。</li>
+        <li><strong>妥善保管你的密钥。</strong>请勿共享、公开、转售或转让你的许可证密钥。</li>
       </ul>
 
-      <h2>3. Updates</h2>
-      <p>Your purchase includes all Lagsmith updates released within one year of the purchase date. After that year, the last version released within it keeps working with Pro unlocked, for as long as it runs on your Mac. Buying again gives you another year of updates. We may change, add or remove features in updates.</p>
-      <p>Lagsmith depends on macOS, Xcode and the iOS Simulator, which Apple changes regularly. We work to keep Lagsmith compatible, but we can’t promise that every version will work with every future version of Apple’s software.</p>
+      <h2>3. 更新</h2>
+      <p>你的购买包含自购买之日起一年内发布的所有 Lagsmith 更新。一年期满后，这一年内发布的最后一个版本将继续保持 Pro 解锁，只要它还能在你的 Mac 上运行。再次购买可再获得一年更新。我们可能会在更新中更改、添加或移除功能。</p>
+      <p>Lagsmith 依赖于 macOS、Xcode 和 iOS 模拟器，而 Apple 会定期更改它们。我们会努力保持 Lagsmith 的兼容性，但无法保证每个版本都能与 Apple 软件的每个未来版本兼容。</p>
 
-      <h2>4. Buying</h2>
-      <p>{seller.intro} See their <a href={seller.termsUrl} rel="noopener">terms</a>.</p>
-      <p>{seller.handles} Prices are set in US dollars and may be shown in your local currency at checkout. If we change our prices, the change doesn’t affect licences you have already bought. The charge appears on your statement as {seller.statement}.</p>
+      <h2>4. 购买</h2>
+      <p>{seller.intro}请参阅其<a href={seller.termsUrl} rel="noopener">条款</a>。</p>
+      <p>{seller.handles}价格以美元设定，结账时可能会以你所在地区的货币显示。如果我们调整价格，不会影响你已购买的许可证。该笔费用在你的账单上显示为 {seller.statement}。</p>
 
-      <h2>5. Refunds</h2>
-      <p>If Lagsmith Pro isn’t right for you, you can get a full refund within {legal.refundDays} days of purchase, for any reason. See our <a href="/zh/refunds">refund policy</a>. When a purchase is refunded, its licence ends.</p>
+      <h2>5. 退款</h2>
+      <p>如果 Lagsmith Pro 不适合你，你可以在购买后 {legal.refundDays} 天内以任何理由获得全额退款。请参阅我们的<a href="/zh/refunds">退款政策</a>。购买一经退款，其许可证即告终止。</p>
 
-      <h2>6. Using Lagsmith responsibly</h2>
-      <p>Lagsmith changes and inspects the network traffic of apps you choose on your Mac. You agree to:</p>
+      <h2>6. 负责任地使用 Lagsmith</h2>
+      <p>Lagsmith 会更改和检查你在 Mac 上所选 App 的网络流量。你同意：</p>
       <ul>
-        <li>use Lagsmith only on Macs you own or are allowed to configure, and on apps you are allowed to test,</li>
-        <li>use the request monitoring features in line with the law and any obligations you have to the people whose data your apps handle,</li>
-        <li>not use Lagsmith to disrupt networks or services you don’t own or have permission to test,</li>
-        <li>not remove, bypass or tamper with Lagsmith’s licence checks, or reverse-engineer the app except where the law allows it.</li>
+        <li>仅在你拥有或有权配置的 Mac 上、对你有权测试的 App 使用 Lagsmith；</li>
+        <li>在使用请求监控功能时遵守法律，并履行你对那些数据由你的 App 处理的人所负有的任何义务；</li>
+        <li>不使用 Lagsmith 干扰你并不拥有或无权测试的网络或服务；</li>
+        <li>不移除、绕过或篡改 Lagsmith 的许可证验证，也不对 App 进行逆向工程，法律允许的情况除外。</li>
       </ul>
-      <p>When you slow down or break an app’s network, that app may behave unexpectedly, fail requests, or lose unsaved data. That is the purpose of the tool; please don’t use it on apps where that would cause harm.</p>
+      <p>当你为某个 App 限速或破坏其网络时，该 App 可能会出现异常行为、请求失败或丢失未存储的数据。这正是本工具的用途；请勿将其用于可能因此造成损害的 App。</p>
 
-      <h2>7. AI agents and automation</h2>
-      <p>Lagsmith can be controlled by tests, scripts and AI coding agents through its command line tool, URL scheme, local HTTP API and MCP server. You are responsible for the tools and agents you connect to Lagsmith and the actions they take with it. Third-party agents and services are governed by their own terms.</p>
+      <h2>7. AI 智能体与自动化</h2>
+      <p>测试、脚本和 AI 编程智能体可以通过 Lagsmith 的命令行工具、URL scheme、本地 HTTP API 和 MCP 服务器来控制它。你需要对连接到 Lagsmith 的工具和智能体及其通过 Lagsmith 执行的操作负责。第三方智能体和服务受其自身条款约束。</p>
 
-      <h2>8. Privacy</h2>
-      <p>Lagsmith runs locally on your Mac and has no account. It sends anonymous usage statistics, which you can turn off. See our <a href="/zh/privacy">privacy policy</a> for what the app sends and what we collect when you buy Pro or visit this website.</p>
+      <h2>8. 隐私</h2>
+      <p>Lagsmith 在你的 Mac 上本地运行，没有账户。它会发送匿名使用统计信息，你可以将其关闭。关于 App 发送的内容，以及你购买 Pro 或访问本网站时我们收集的信息，请参阅我们的<a href="/zh/privacy">隐私政策</a>。</p>
 
-      <h2>9. Ownership</h2>
-      <p>Lagsmith, its code and its design, and the Lagsmith name and icon, belong to {legal.name}. Your licence lets you use the app; it doesn’t transfer any ownership. Apple, Mac, macOS, Xcode and iOS are trademarks of Apple Inc. Lagsmith is not affiliated with or endorsed by Apple.</p>
+      <h2>9. 所有权</h2>
+      <p>Lagsmith 及其代码和设计，以及 Lagsmith 名称和图标，均归 {legal.name} 所有。你的许可证允许你使用该 App，但不转让任何所有权。Apple、Mac、macOS、Xcode 和 iOS 是 Apple Inc. 的商标。Lagsmith 与 Apple 无关联，也未获得 Apple 的认可。</p>
 
-      <h2>10. No warranty</h2>
-      <p>Lagsmith is provided “as is” and “as available”, without warranties of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose and non-infringement, to the fullest extent the law allows. We don’t promise that Lagsmith will be error-free or uninterrupted, or that its simulated network conditions will exactly match any real network.</p>
+      <h2>10. 免责声明</h2>
+      <p>在法律允许的最大范围内，Lagsmith 按“原样”和“现有”基础提供，不提供任何明示或默示的保证，包括适销性、特定用途适用性和不侵权的保证。我们不保证 Lagsmith 没有错误或不会中断，也不保证其模拟的网络条件与任何真实网络完全一致。</p>
 
-      <h2>11. Limitation of liability</h2>
-      <p>To the fullest extent the law allows, {legal.name} will not be liable for any indirect, incidental, special, consequential or punitive damages, or for lost profits, revenue or data, arising from your use of Lagsmith. Our total liability for any claim relating to Lagsmith is limited to the amount you paid us for Lagsmith in the 12 months before the claim, or US$50 if you haven’t paid anything.</p>
-      <p>Some places don’t allow these exclusions or limits, so they may not apply to you. Nothing in these terms limits rights you have under consumer protection laws that can’t be waived.</p>
+      <h2>11. 责任限制</h2>
+      <p>在法律允许的最大范围内，{legal.name} 不对因你使用 Lagsmith 而产生的任何间接、附带、特殊、后果性或惩罚性损害，或利润、收入或数据的损失承担责任。对于与 Lagsmith 相关的任何索赔，我们的总责任以你在索赔前 12 个月内为 Lagsmith 向我们支付的金额为限；如果你未支付任何费用，则以 50 美元为限。</p>
+      <p>某些地区不允许上述排除或限制，因此它们可能不适用于你。本条款中的任何内容均不限制你根据不可放弃的消费者保护法律所享有的权利。</p>
 
-      <h2>12. Ending these terms</h2>
-      <p>You can stop using Lagsmith at any time by deleting it. If you seriously or repeatedly break these terms, we may end your licence; we will tell you by email first where we reasonably can. Sections 9 to 13 continue to apply after these terms end.</p>
+      <h2>12. 条款的终止</h2>
+      <p>你可以随时删除 Lagsmith 以停止使用。如果你严重或屡次违反本条款，我们可能会终止你的许可证；在合理可行的情况下，我们会先通过电子邮件通知你。第 9 至 13 条在本条款终止后继续有效。</p>
 
-      <h2>13. Governing law</h2>
-      <p>These terms are governed by the laws of {legal.governingLaw}, United States, without regard to its conflict-of-law rules. Any dispute will be handled by the state or federal courts located in California, unless the consumer protection laws of your country give you the right to bring a claim where you live.</p>
+      <h2>13. 适用法律</h2>
+      <p>本条款受美国 {legal.governingLaw} 法律管辖，不考虑其法律冲突规则。任何争议将由位于加利福尼亚州的州法院或联邦法院处理，除非你所在国家或地区的消费者保护法律赋予你在居住地提起诉讼的权利。</p>
 
-      <h2>14. Changes to these terms</h2>
-      <p>We may update these terms, for example when we add features or change how we sell Lagsmith. We will post the new terms here with a new date. Changes won’t take away rights you already have under a licence you have bought.</p>
+      <h2>14. 条款的变更</h2>
+      <p>我们可能会更新本条款，例如在新增功能或改变 Lagsmith 的销售方式时。我们会在此处发布新条款并更新日期。变更不会剥夺你根据已购买的许可证所享有的权利。</p>
 
-      <h2>Contact</h2>
+      <h2>联系方式</h2>
       <p>{legal.name}<br /><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
     </div>
   </section>

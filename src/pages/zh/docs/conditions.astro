@@ -4,18 +4,18 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'zh';
 const tr = ui(lang);
 ---
-<Docs title="Presets and custom conditions" description="Lagsmith’s network presets (Edge, 3G, DSL, LTE, WiFi, Very Bad Network, 100% Loss), custom bandwidth, latency, jitter and packet loss, profiles and host rules.">
-  <h2>Presets</h2>
-  <p>Lagsmith includes the same presets as Apple’s Network Link Conditioner, by the same names:</p>
+<Docs title="预设与自定条件" description="Lagsmith 的网络预设（Edge、3G、DSL、LTE、WiFi、Very Bad Network、100% Loss），自定带宽、延迟、抖动和丢包率，配置和主机规则。">
+  <h2>预设</h2>
+  <p>Lagsmith 内置与 Apple 的 Network Link Conditioner 相同的预设，名称也相同：</p>
   <ul>
-    <li>Edge</li><li>3G (780 kbps down, 200 ms latency)</li><li>DSL</li><li>LTE</li><li>WiFi</li><li>Very Bad Network</li><li>100% Loss</li>
-    <li>No Throttling: watch the app without changing its network</li>
+    <li>Edge</li><li>3G（下行 780 kbps，延迟 200 ms）</li><li>DSL</li><li>LTE</li><li>WiFi</li><li>Very Bad Network</li><li>100% Loss</li>
+    <li>No Throttling：监视 App，但不改变它的网络</li>
   </ul>
-  <p>Each app has its own setting. In the iOS Simulator, you can even set the same app differently on different simulator devices.</p>
-  <h2>Custom conditions</h2>
-  <p>Set download and upload bandwidth, latency, jitter and packet loss, and save them as your own presets.</p>
-  <h2>Profiles</h2>
-  <p>Profiles change conditions over time instead of holding one fixed speed, so you can test a connection that gets worse and recovers.</p>
-  <h2>Host rules</h2>
-  <p>Limit a rule to some hosts, such as only <code>api.example.com</code>, or everything except a CDN.</p>
+  <p>每个 App 都有各自的设置。在 iOS 模拟器中，你甚至可以为不同模拟器设备上的同一个 App 设置不同的条件。</p>
+  <h2>自定条件</h2>
+  <p>设置下载和上传带宽、延迟、抖动和丢包率，并将其存储为你自己的预设。</p>
+  <h2>配置</h2>
+  <p>配置会让网络条件随时间变化，而不是保持一个固定速度，因此你可以测试先变差再恢复的连接。</p>
+  <h2>主机规则</h2>
+  <p>将规则限定于某些主机，例如只限 <code>api.example.com</code>，或除 CDN 以外的所有主机。</p>
 </Docs>

@@ -8,24 +8,24 @@ const lang: Lang = 'zh';
 const tr = ui(lang);
 
 const rows = [
-  ['How it works', 'HTTP proxy: traffic is routed through Charles', 'Per-app network control, no proxy'],
-  ['Throttling', 'Throttles everything going through the proxy', 'Throttles only the apps you choose'],
-  ['HTTPS', 'Install and trust Charles’s root certificate to see HTTPS', 'Sees simulator requests with no certificate or proxy settings'],
-  ['Failures', 'Rewrite, map and breakpoint requests', 'Airplane Mode, refused connections, time-outs, dropped connections, outages that come and go, fail or mock one endpoint'],
-  ['Offline in the simulator', 'Not a device-like offline state', 'NWPathMonitor and SCNetworkReachability report no network'],
-  ['Physical devices', 'Yes, by pointing the device at the proxy', 'Mac apps and iOS Simulator apps'],
+  ['工作方式', 'HTTP 代理：流量经由 Charles 转发', '按 App 控制网络，无需代理'],
+  ['限速', '为经过代理的所有流量限速', '只为你选择的 App 限速'],
+  ['HTTPS', '需要安装并信任 Charles 的根证书才能看到 HTTPS', '无需证书或代理设置即可看到模拟器请求'],
+  ['故障', '重写、映射请求和设置断点', '飞行模式、拒绝连接、超时、断开连接、时断时续的中断、让单个端点失败或模拟它'],
+  ['模拟器中的离线状态', '不是与真机一致的离线状态', 'NWPathMonitor 和 SCNetworkReachability 报告没有网络'],
+  ['真机', '支持，需将设备指向代理', 'Mac App 和 iOS 模拟器 App'],
 ];
 ---
 <Base
-  title="Charles Proxy throttling alternative for iOS Simulator and Mac"
-  description="Lagsmith vs. Charles Proxy for network throttling: throttle one app instead of everything through a proxy, without installing certificates, with Airplane Mode and failure modes."
-  breadcrumbs={[{ name: 'Compare', href: '/zh/network-link-conditioner-alternative' }, { name: 'Lagsmith vs. Charles Proxy', href: '/zh/vs/charles-proxy' }]}
+  title="Charles Proxy 限速替代品：iOS 模拟器与 Mac"
+  description="Lagsmith 与 Charles Proxy 的网络限速对比：只为单个 App 限速而非代理全部流量，无需安装证书，还支持飞行模式和故障模式。"
+  breadcrumbs={[{ name: '对比', href: '/zh/network-link-conditioner-alternative' }, { name: 'Lagsmith 对比 Charles Proxy', href: '/zh/vs/charles-proxy' }]}
   jsonLd={[appSchema(lang)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Lagsmith vs. Charles Proxy for throttling</h1>
-      <p class="lead">Charles Proxy is a long-standing HTTP debugging proxy, and its throttling is popular with iOS developers. If throttling is what you mostly use Charles for, Lagsmith is a simpler Charles Proxy throttling alternative: per app, no proxy and no certificates.</p>
+      <h1>Lagsmith 与 Charles Proxy 限速对比</h1>
+      <p class="lead">Charles Proxy 是一款历史悠久的 HTTP 调试代理，它的限速功能深受 iOS 开发者欢迎。如果你用 Charles 主要是为了限速，Lagsmith 是更简单的替代方案：按 App 生效，无需代理，也无需证书。</p>
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
@@ -39,16 +39,16 @@ const rows = [
       </div>
     </div>
     <div class="wrap narrow">
-      <h2>When Charles is the better fit</h2>
-      <p>Charles is great for deep HTTP debugging: breakpoints, rewriting, mapping requests to local files, and inspecting traffic from physical devices. Many developers use both.</p>
-      <h2>When to use Lagsmith</h2>
+      <h2>什么时候 Charles 更合适</h2>
+      <p>Charles 非常适合深入的 HTTP 调试：断点、重写、将请求映射到本地文件，以及检查来自真机的流量。很多开发者两者都用。</p>
+      <h2>什么时候用 Lagsmith</h2>
       <ul>
-        <li>You want to slow down one app, not everything going through a proxy.</li>
-        <li>You don’t want to install and trust a root certificate in each simulator.</li>
-        <li>You need real offline behaviour, time-outs and dropped connections, not only slow responses.</li>
-        <li>You want an AI agent or UI test to control the network.</li>
+        <li>你想只为一个 App 限速，而不是为经过代理的所有流量限速。</li>
+        <li>你不想在每台模拟器中安装并信任根证书。</li>
+        <li>你需要真实的离线表现、超时和断开连接，而不只是缓慢的响应。</li>
+        <li>你想让 AI 智能体或 UI 测试来控制网络。</li>
       </ul>
-      <p>Lagsmith exports requests as HAR, which opens in Charles. See also <a href="/zh/network-link-conditioner-alternative">Lagsmith vs. Network Link Conditioner</a> and <a href="/zh/vs/proxyman">Lagsmith vs. Proxyman</a>.</p>
+      <p>Lagsmith 可以将请求导出为 HAR，在 Charles 中打开。另请参阅 <a href="/zh/network-link-conditioner-alternative">Lagsmith 对比 Network Link Conditioner</a> 和 <a href="/zh/vs/proxyman">Lagsmith 对比 Proxyman</a>。</p>
     </div>
   </section>
   <Cta />

@@ -17,43 +17,43 @@ const lang: Lang = 'zh';
 const tr = ui(lang);
 
 const faq = [
-  { q: 'How is Lagsmith different from Apple’s Network Link Conditioner?', a: 'Network Link Conditioner slows down the whole Mac. Lagsmith slows down only the apps you pick, including individual apps in the iOS Simulator, and adds failure modes, request monitoring and automation. <a href="/zh/network-link-conditioner-alternative">See the full comparison</a>.' },
-  { q: 'Does it work with the iOS Simulator?', a: 'Yes. Pick an app in a booted simulator and Lagsmith slows down or breaks only that app, even on one simulator device while another runs normally.' },
-  { q: 'Do I need to install a certificate or change proxy settings?', a: 'No. Lagsmith sees the requests of simulator apps without certificates or proxy settings, and everything stays on your Mac.' },
-  { q: 'What does Lagsmith install?', a: 'A network extension. macOS asks you to allow it once in System Settings. <a href="/zh/docs/getting-started">See getting started</a>.' },
-  { q: 'Which Macs does it run on?', a: `${tr.site.minMacOS}, on Apple silicon and Intel.` },
+  { q: 'Lagsmith 和 Apple 的 Network Link Conditioner 有什么区别？', a: 'Network Link Conditioner 会拖慢整台 Mac。Lagsmith 只为你选择的 App 限速，包括 iOS 模拟器中的单个 App，还提供故障模式、请求监控和自动化。<a href="/zh/network-link-conditioner-alternative">查看完整对比</a>。' },
+  { q: '它支持 iOS 模拟器吗？', a: '支持。在已启动的模拟器中选择一个 App，Lagsmith 就只会为这个 App 限速或制造故障，甚至可以只作用于一台模拟器设备，而另一台照常运行。' },
+  { q: '需要安装证书或更改代理设置吗？', a: '不需要。Lagsmith 无需证书或代理设置就能看到模拟器 App 的请求，而且所有数据都留在你的 Mac 上。' },
+  { q: 'Lagsmith 会安装什么？', a: '一个网络扩展。macOS 会请你在“系统设置”中允许一次。<a href="/zh/docs/getting-started">查看快速入门</a>。' },
+  { q: '它可以在哪些 Mac 上运行？', a: `${tr.site.minMacOS}，支持 Apple 芯片和 Intel 处理器。` },
   SITE.beta
-    ? { q: 'Is Lagsmith free?', a: `Yes, during the beta, with everything unlocked and no account or card. ${tr.site.betaPromise} <a href="/zh/pricing">About the beta</a>.` }
-    : { q: 'Is there a free version?', a: 'Yes. Every install starts with a 14-day Pro trial with no account or card. After that, the free version keeps working: watch any app, see its last 50 requests and its connections, and slow it down with the Edge preset.' },
-  { q: 'Does Lagsmith collect any data?', a: 'Your traffic never leaves your Mac: throttling, request monitoring and automation all run locally, with no account. The app sends anonymous usage statistics, such as which features are used, and never hosts, URLs or request contents. <a href="/zh/privacy">Privacy</a>.' },
+    ? { q: 'Lagsmith 免费吗？', a: `测试版期间免费，所有功能均已解锁，无需账户或银行卡。${tr.site.betaPromise}<a href="/zh/pricing">关于测试版</a>。` }
+    : { q: '有免费版吗？', a: '有。每次安装都会先开始 14 天 Pro 试用，无需账户或银行卡。试用结束后，免费版仍可继续使用：监视任意 App，查看它最近的 50 个请求和连接，并用 Edge 预设为它限速。' },
+  { q: 'Lagsmith 会收集数据吗？', a: '你的流量永远不会离开你的 Mac：限速、请求监控和自动化全部在本地运行，无需账户。App 会发送匿名使用统计信息，例如使用了哪些功能，但绝不会发送主机、URL 或请求内容。<a href="/zh/privacy">隐私</a>。' },
 ];
 
 // The rest of what it does, one line each, linking to the detail.
 const features = [
-  { title: 'Throttle one app', text: '3G, Edge, LTE, or your own bandwidth, latency and packet loss.', href: '/zh/throttle-ios-simulator' },
-  { title: 'Airplane Mode for one app', text: 'Plus time-outs, refused and dropped connections.', href: '/zh/simulate-airplane-mode-ios-simulator' },
-  { title: 'Fail or mock one endpoint', text: 'Make /v1/payments return a 503 and leave the rest of the API alone.', href: '/zh/mock-api-ios-simulator' },
-  { title: 'Automation', text: 'Set the network from XCUITest, the command line or a lagsmith:// link.', href: '/zh/docs/automation' },
-  { title: 'MCP server', text: 'For Claude Code, Cursor, Codex and anything else that speaks MCP.', href: '/zh/ai-agents-network-testing' },
-  { title: 'HAR export', text: 'Hand a recording of the bad session to whoever owns the backend.', href: '/zh/docs/monitoring' },
+  { title: '为单个 App 限速', text: '3G、Edge、LTE，或自定带宽、延迟和丢包率。', href: '/zh/throttle-ios-simulator' },
+  { title: '为单个 App 开启飞行模式', text: '还有超时、拒绝连接和断开连接。', href: '/zh/simulate-airplane-mode-ios-simulator' },
+  { title: '让单个端点失败或模拟它', text: '让 /v1/payments 返回 503，API 的其余部分不受影响。', href: '/zh/mock-api-ios-simulator' },
+  { title: '自动化', text: '通过 XCUITest、命令行或 lagsmith:// 链接设置网络。', href: '/zh/docs/automation' },
+  { title: 'MCP 服务器', text: '适用于 Claude Code、Cursor、Codex 以及其他支持 MCP 的工具。', href: '/zh/ai-agents-network-testing' },
+  { title: 'HAR 导出', text: '把出问题的会话记录交给负责后端的同事。', href: '/zh/docs/monitoring' },
 ];
 ---
 <Base
-  title="Lagsmith: slow down one app, not your whole Mac"
-  description="Lagsmith throttles and breaks the network for one app at a time on your Mac, including iOS Simulator apps. A per-app alternative to Network Link Conditioner."
+  title="Lagsmith：Mac 上按 App 限速与模拟弱网"
+  description="Lagsmith 在 Mac 上一次只为一个 App 限速或模拟网络故障，包括 iOS 模拟器 App。按 App 生效的 Network Link Conditioner 替代品。"
   jsonLd={[...siteSchemas(lang), appSchema(lang), faqSchema(faq)]}
 >
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow">Network testing for iOS and macOS developers</p>
-        <h1>Network Link Conditioner for a single app</h1>
-        <p class="lead">Network Link Conditioner slows down your whole Mac: Xcode, Slack, and the agent writing your code. Lagsmith puts only the app you pick on 3G, even one app on one simulator.</p>
+        <p class="eyebrow">面向 iOS 和 macOS 开发者的网络测试工具</p>
+        <h1>只作用于单个 App 的 Network Link Conditioner</h1>
+        <p class="lead">Network Link Conditioner 会拖慢你的整台 Mac：Xcode、Slack，还有正在帮你写代码的智能体。Lagsmith 只让你选中的 App 跑在 3G 上，甚至可以只限一台模拟器上的一个 App。</p>
         <div class="actions">
           <DownloadButton />
-          <a class="btn btn-secondary" href="/zh/network-link-conditioner-alternative">How it compares</a>
+          <a class="btn btn-secondary" href="/zh/network-link-conditioner-alternative">看看有何不同</a>
         </div>
-        <p class="hero-note">{SITE.beta ? <><strong>Free during the beta.</strong> Everything unlocked, no account.</> : <><strong>Free download.</strong> 14-day Pro trial, no account.</>} {tr.site.minMacOS}.</p>
+        <p class="hero-note">{SITE.beta ? <><strong>测试版期间免费。</strong>所有功能均已解锁，无需账户。</> : <><strong>免费下载。</strong>14 天 Pro 试用，无需账户。</>}{tr.site.minMacOS}。</p>
       </div>
       <div class="mock-wide"><AppMock /></div>
     </div>
@@ -62,9 +62,9 @@ const features = [
   <section class="section">
     <div class="wrap split">
       <div>
-        <h2 style="margin-top: 0">Your agent can test on 3G without crawling along with the app</h2>
-        <p>Lagsmith has an MCP server. Ask Claude Code to test checkout on a bad network and it puts just your app on 3G, runs the UI tests, and reads the requests that failed.</p>
-        <p><a href="/zh/docs/mcp">Set up the MCP server</a></p>
+        <h2 style="margin-top: 0">你的智能体可以在 3G 下测试，自己却不会跟着变慢</h2>
+        <p>Lagsmith 内置 MCP 服务器。让 Claude Code 在糟糕的网络下测试结账流程，它就会只把你的 App 切到 3G，运行 UI 测试，并读取失败的请求。</p>
+        <p><a href="/zh/docs/mcp">设置 MCP 服务器</a></p>
       </div>
       <AgentTerminal variant="short" />
     </div>
@@ -74,24 +74,24 @@ const features = [
     <div class="wrap split split-reverse">
       <MiniMonitor />
       <div>
-        <h2 style="margin-top: 0">A small window next to the simulator</h2>
-        <p>The mini monitor floats beside the app you’re testing and lists its requests as they happen, so you can see the time-out while you tap around. Click it to open the inspector.</p>
-        <p><a href="/zh/docs/monitoring">Request monitoring</a></p>
+        <h2 style="margin-top: 0">模拟器旁边的小窗口</h2>
+        <p>迷你监视器浮在你正在测试的 App 旁边，实时列出它的请求，让你一边点按一边看到超时的发生。点按它即可打开检查器。</p>
+        <p><a href="/zh/docs/monitoring">请求监控</a></p>
       </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2 style="margin-top: 0">See every request, down to the photo</h2>
-      <p class="lead">Headers, bodies and timing for every request a simulator app makes, with no certificate to install. JSON opens as a tree, and hovering an image URL shows the image.</p>
+      <h2 style="margin-top: 0">看清每个请求，连图片都能预览</h2>
+      <p class="lead">模拟器 App 发出的每个请求的标头、正文和耗时一目了然，无需安装证书。JSON 以树形展开，鼠标悬停在图片 URL 上即可显示图片。</p>
       <InspectorMock />
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2 style="margin-top: 0">What else it does</h2>
+      <h2 style="margin-top: 0">它还能做什么</h2>
       <dl class="features">
         {features.map((f) => (
           <div>
@@ -105,50 +105,50 @@ const features = [
 
   <section class="section">
     <div class="wrap">
-      <h2 style="margin-top: 0">Compared with Network Link Conditioner</h2>
+      <h2 style="margin-top: 0">与 Network Link Conditioner 对比</h2>
       <NlcTable short />
-      <p><a href="/zh/network-link-conditioner-alternative">Read the full comparison</a></p>
+      <p><a href="/zh/network-link-conditioner-alternative">阅读完整对比</a></p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
       {SITE.beta ? <>
-      <h2 style="margin-top: 0">Free during the beta</h2>
-      <p>Every feature is unlocked: every preset, Airplane Mode and failure modes, failing and mocking endpoints, UI tests, the command line and MCP for AI agents. No account, no trial, no licence key.</p>
+      <h2 style="margin-top: 0">测试版期间免费</h2>
+      <p>所有功能均已解锁：所有预设、飞行模式和故障模式、让端点失败和模拟端点、UI 测试、命令行以及面向 AI 智能体的 MCP。无需账户，没有试用期，也不需要许可证密钥。</p>
       <p><strong>{tr.site.betaPromise}</strong></p>
-      <p><a href="/zh/pricing">About the beta</a></p>
+      <p><a href="/zh/pricing">关于测试版</a></p>
       </> : <>
-      <h2 style="margin-top: 0">Pricing</h2>
+      <h2 style="margin-top: 0">价格</h2>
       <div class="plans">
         <div class="plan">
-          <h3>Free</h3>
+          <h3>免费版</h3>
           <ul>
-            <li>Watch any app</li>
-            <li>See its last 50 requests and its connections</li>
-            <li>Slow it down with the Edge preset</li>
+            <li>监视任意 App</li>
+            <li>查看它最近的 50 个请求和连接</li>
+            <li>用 Edge 预设为它限速</li>
           </ul>
         </div>
         <div class="plan pro">
           <h3>Pro</h3>
           <PriceTag />
           <ul>
-            <li>Every preset per app, custom presets and profiles</li>
-            <li>Airplane Mode and failure modes</li>
-            <li>Fail and mock endpoints</li>
-            <li>UI tests, command line and MCP for AI agents</li>
-            <li>Unlimited history, search filters, HAR export, mini monitor</li>
+            <li>按 App 使用所有预设、自定预设和配置文件</li>
+            <li>飞行模式和故障模式</li>
+            <li>让端点失败和模拟端点</li>
+            <li>UI 测试、命令行和面向 AI 智能体的 MCP</li>
+            <li>无限历史记录、搜索过滤器、HAR 导出、迷你监视器</li>
           </ul>
         </div>
       </div>
-      <p><a href="/zh/pricing">See pricing</a></p>
+      <p><a href="/zh/pricing">查看价格</a></p>
       </>}
     </div>
   </section>
 
   <section class="section">
     <div class="wrap narrow">
-      <Faq items={faq} title="Questions" />
+      <Faq items={faq} title="常见问题" />
     </div>
   </section>
 

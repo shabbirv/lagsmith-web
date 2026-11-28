@@ -7,54 +7,55 @@ const tr = ui(lang);
 const seller = reseller(lang);
 
 const { legal } = SITE;
-const updated = 'November 23, 2026';
+const updated = '2026年11月23日';
 ---
-<Base title="Privacy" description="Lagsmith runs locally with no account, and your traffic never leaves your Mac. The anonymous usage statistics the app sends, and what we collect when you buy Pro or visit lagsmith.com." breadcrumbs={[{ name: 'Privacy', href: '/zh/privacy' }]}>
+<Base title="隐私政策" description="Lagsmith 在本地运行，无需账户，你的流量永远不会离开你的 Mac。本页说明 App 发送的匿名使用统计信息，以及你购买 Pro 或访问 lagsmith.com 时我们收集的信息。" breadcrumbs={[{ name: '隐私', href: '/zh/privacy' }]}>
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Privacy</h1>
-      <p class="muted">Last updated {updated}</p>
-      <p class="lead">Lagsmith runs on your Mac with no account, and the network traffic it shows you never leaves your Mac. The app sends anonymous usage statistics so we know which features to improve, and your email address only if you ask for a trial reminder.</p>
-      <p>This policy explains what {legal.name} (“we”), based in {legal.location}, collects and why.</p>
+      <p class="muted legal-note">{tr.legalTranslationNote} <a href={'/privacy'} hreflang="en">{tr.legalTranslationLink}</a></p>
+      <h1>隐私政策</h1>
+      <p class="muted">最后更新：{updated}</p>
+      <p class="lead">Lagsmith 在你的 Mac 上运行，无需账户，它向你显示的网络流量永远不会离开你的 Mac。App 会发送匿名使用统计信息，让我们知道该改进哪些功能；只有当你要求接收试用提醒时，它才会发送你的电子邮件地址。</p>
+      <p>本政策说明位于 {legal.location} 的 {legal.name}（“我们”）收集哪些信息以及收集的原因。</p>
 
-      <h2>The app</h2>
+      <h2>App</h2>
       <ul>
-        <li><strong>No account.</strong> You don’t sign up or sign in to use Lagsmith.</li>
-        <li><strong>Anonymous usage statistics.</strong> The app tells us which features are used (for example adding an app, turning on Airplane Mode, mocking an endpoint or opening the Pro window), with the app version, macOS version, plan and your Mac’s language. To help us fix setup problems it also sends whether the app is running from the Applications folder, a disk image or Downloads, and the error code when installing the network extension fails. For Mac apps you add, it sends their bundle ID (such as com.google.Chrome). For commands run with <code>lagsmith run</code>, it sends only the program’s name (such as python3), never the script, its arguments or its output. For iOS Simulator apps it only says whether the app is one of Apple’s built-in apps or your own, never your app’s bundle ID. Each install is identified only by a random ID kept on your Mac. The statistics are processed by <a href="https://posthog.com" rel="noopener">PostHog</a> in the United States. To turn them off, run <code>defaults write com.shabbirv.Lagsmith ShareUsageStatistics -bool NO</code> in Terminal and restart Lagsmith.</li>
-        <li><strong>Your traffic stays on your Mac.</strong> Requests, connections, hosts, URLs, headers and bodies that Lagsmith shows, slows down or mocks are processed locally and are never sent to us or included in the usage statistics.</li>
-        <li><strong>Trial reminder, if you ask for one.</strong> During the trial, Lagsmith offers once to email you a reminder before the trial ends. If you enter your email address, the app sends it to us with the date your trial ends, and nothing else. We use it only to send that one reminder, through our email delivery provider, and delete it a week after the reminder goes out, or straight away if you buy Pro first. To have it deleted sooner, email us.</li>
-        <li><strong>Licence keys are checked offline.</strong> Activating Pro doesn’t contact our servers.</li>
-        <li><strong>Price check.</strong> The app may download a small file from lagsmith.com with the current Pro price. Like any web request, this reaches our web server (see below), but it doesn’t include anything that identifies you.</li>
+        <li><strong>无需账户。</strong>使用 Lagsmith 无需注册或登录。</li>
+        <li><strong>匿名使用统计信息。</strong>App 会告诉我们使用了哪些功能（例如添加 App、打开飞行模式、模拟端点或打开 Pro 窗口），并附带 App 版本、macOS 版本、方案以及你的 Mac 所用的语言。为了帮助我们解决设置问题，它还会发送 App 是从“应用程序”文件夹、磁盘映像还是“下载”文件夹运行的，以及网络扩展安装失败时的错误代码。对于你添加的 Mac App，它会发送其 bundle ID（例如 com.google.Chrome）。对于用 <code>lagsmith run</code> 运行的命令，它只发送程序名称（例如 python3），绝不发送脚本、参数或输出。对于 iOS 模拟器 App，它只说明该 App 是 Apple 的内置 App 还是你自己的 App，绝不发送你的 App 的 bundle ID。每次安装仅由保存在你 Mac 上的随机 ID 标识。统计信息由位于美国的 <a href="https://posthog.com" rel="noopener">PostHog</a> 处理。要关闭统计，请在终端中运行 <code>defaults write com.shabbirv.Lagsmith ShareUsageStatistics -bool NO</code>，然后重新启动 Lagsmith。</li>
+        <li><strong>你的流量留在你的 Mac 上。</strong>Lagsmith 显示、限速或模拟的请求、连接、主机、URL、标头和正文都在本地处理，绝不会发送给我们，也不会包含在使用统计信息中。</li>
+        <li><strong>试用提醒（仅在你要求时）。</strong>试用期间，Lagsmith 会询问一次是否要在试用结束前通过电子邮件提醒你。如果你输入电子邮件地址，App 会把它连同你的试用结束日期发送给我们，此外不发送任何内容。我们只会通过电子邮件发送服务商发送这一封提醒，并在提醒发出一周后删除该地址；如果你提前购买了 Pro，则会立即删除。如需更早删除，请给我们发送电子邮件。</li>
+        <li><strong>许可证密钥离线验证。</strong>激活 Pro 不会连接我们的服务器。</li>
+        <li><strong>价格查询。</strong>App 可能会从 lagsmith.com 下载一个包含当前 Pro 价格的小文件。与任何网络请求一样，它会到达我们的网页服务器（见下文），但不包含任何可识别你身份的信息。</li>
       </ul>
-      <p>If you connect an AI agent or other tool to Lagsmith, what that tool does with the information it reads is governed by its own privacy policy.</p>
+      <p>如果你将 AI 智能体或其他工具连接到 Lagsmith，该工具如何处理它读取的信息受其自身隐私政策约束。</p>
 
-      <h2>Buying Lagsmith Pro</h2>
-      <p>Purchases are handled by {seller.name}, our reseller and merchant of record. {seller.name} collects your payment details, billing address and tax information under its own <a href={seller.privacyUrl} rel="noopener">privacy policy</a>. We never see your full card details.</p>
-      <p>{seller.name} shares with us your name, email address, country, and order details (what you bought, when, and the amount). We use them to:</p>
+      <h2>购买 Lagsmith Pro</h2>
+      <p>购买由我们的经销商兼记录商家 {seller.name} 处理。{seller.name} 根据其自身的<a href={seller.privacyUrl} rel="noopener">隐私政策</a>收集你的付款信息、账单地址和税务信息。我们永远不会看到你完整的银行卡信息。</p>
+      <p>{seller.name} 会与我们共享你的姓名、电子邮件地址、国家或地区以及订单详情（购买了什么、购买时间和金额）。我们使用这些信息来：</p>
       <ul>
-        <li>create your licence key and email it to you,</li>
-        <li>send your key again if you lose it,</li>
-        <li>handle refunds and answer support requests,</li>
-        <li>meet our legal and accounting obligations.</li>
+        <li>生成你的许可证密钥并通过电子邮件发送给你；</li>
+        <li>在你丢失密钥时重新发送；</li>
+        <li>处理退款并回复支持请求；</li>
+        <li>履行我们的法律和会计义务。</li>
       </ul>
-      <p>We send licence emails through an email delivery provider, which processes your email address only to deliver them. We don’t send marketing emails unless you ask for them, and we never sell your information.</p>
+      <p>我们通过电子邮件发送服务商发送许可证邮件，该服务商仅为投递邮件而处理你的电子邮件地址。除非你要求，否则我们不会发送营销邮件，并且我们绝不出售你的信息。</p>
 
-      <h2>This website</h2>
-      <p>Our web server keeps standard access logs (IP address, the page requested, date and time, browser and referring page) to keep the site secure and working. Logs are kept for no more than 30 days. The website uses <a href="https://umami.is">Umami</a> to count visits: which pages are viewed, the referring site, browser, operating system, device type and country. Umami doesn’t use cookies, doesn’t collect personal information and doesn’t track you across sites. There are no advertising trackers. The thank-you page shows your licence key from the link you’re given; the key isn’t sent to our server when you open it.</p>
+      <h2>本网站</h2>
+      <p>我们的网页服务器会保留标准访问日志（IP 地址、请求的页面、日期和时间、浏览器以及来源页面），以确保网站安全并正常运行。日志最多保留 30 天。本网站使用 <a href="https://umami.is">Umami</a> 统计访问量：浏览了哪些页面、来源网站、浏览器、操作系统、设备类型以及国家或地区。Umami 不使用 Cookie，不收集个人信息，也不会跨网站跟踪你。本网站没有任何广告跟踪器。感谢页面会根据你收到的链接显示你的许可证密钥；打开该页面时，密钥不会发送到我们的服务器。</p>
 
-      <h2>Support emails</h2>
-      <p>If you email us, we keep the conversation so we can help you and refer back to it later.</p>
+      <h2>支持邮件</h2>
+      <p>如果你给我们发送电子邮件，我们会保留往来记录，以便为你提供帮助并在日后查阅。</p>
 
-      <h2>How long we keep information</h2>
-      <p>We keep order and licence information for as long as your licence exists and as long as tax and accounting laws require, usually up to 7 years. You can ask us to delete other information at any time.</p>
+      <h2>信息保留期限</h2>
+      <p>只要你的许可证存在，并在税务和会计法律要求的期限内（通常最长 7 年），我们都会保留订单和许可证信息。你可以随时要求我们删除其他信息。</p>
 
-      <h2>Your rights</h2>
-      <p>Depending on where you live, including the EU, the UK and California, you have the right to access, correct, delete or get a copy of your personal information, and to object to how we use it. Email us to make a request; we will reply within 30 days. We don’t sell or share personal information for advertising. You can also complain to your local data protection authority.</p>
+      <h2>你的权利</h2>
+      <p>根据你所在的地区（包括欧盟、英国和加利福尼亚州），你有权访问、更正、删除你的个人信息或获取其副本，并有权反对我们使用这些信息的方式。如需提出请求，请给我们发送电子邮件；我们会在 30 天内回复。我们不会为广告目的出售或共享个人信息。你也可以向当地的数据保护机构投诉。</p>
 
-      <h2>Changes</h2>
-      <p>If we change this policy, we will post the new version here with a new date. If Lagsmith ever adds anything that sends data from the app, we will say so here before it ships.</p>
+      <h2>变更</h2>
+      <p>如果我们更改本政策，会在此处发布新版本并更新日期。如果 Lagsmith 将来新增任何从 App 发送数据的功能，我们会在发布前在此说明。</p>
 
-      <h2>Contact</h2>
+      <h2>联系方式</h2>
       <p>{legal.name}<br /><a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
     </div>
   </section>

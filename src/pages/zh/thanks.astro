@@ -10,41 +10,41 @@ import { ui, type Lang } from '../../i18n';
 const lang: Lang = 'zh';
 const tr = ui(lang);
 ---
-<Base title="Thank you for buying Lagsmith Pro" description="Your Lagsmith Pro licence key." noindex>
+<Base title="感谢你购买 Lagsmith Pro" description="你的 Lagsmith Pro 许可证密钥。" noindex>
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Thank you for buying Lagsmith Pro</h1>
+      <h1>感谢你购买 Lagsmith Pro</h1>
 
       <div id="waiting" hidden>
-        <p class="lead">Getting your licence key…</p>
+        <p class="lead">正在获取你的许可证密钥…</p>
       </div>
 
       <div id="has-key" hidden>
-        <p class="lead" id="licence-for">Your licence key is below. We’ve also emailed it to you.</p>
+        <p class="lead" id="licence-for">你的许可证密钥如下。我们也已通过电子邮件发送给你。</p>
 
-        <h2>1. Get Lagsmith</h2>
-        <p>Already installed? Skip to step 2.</p>
+        <h2>1. 获取 Lagsmith</h2>
+        <p>已经安装了？请直接跳到第 2 步。</p>
         <div class="actions"><DownloadButton secondary /></div>
 
-        <h2>2. Activate</h2>
-        <div class="actions"><a class="btn btn-primary" id="activate" href="#" data-umami-event="Activate click">Activate Lagsmith</a></div>
-        <p class="muted">This opens Lagsmith with your key filled in. Click Activate in Lagsmith to unlock Pro.</p>
+        <h2>2. 激活</h2>
+        <div class="actions"><a class="btn btn-primary" id="activate" href="#" data-umami-event="Activate click">激活 Lagsmith</a></div>
+        <p class="muted">这会打开 Lagsmith 并自动填入你的密钥。在 Lagsmith 中点按“激活”即可解锁 Pro。</p>
 
-        <h3>Or activate by hand</h3>
+        <h3>或者手动激活</h3>
         <div class="keybox">
           <code id="key"></code>
-          <button class="btn btn-secondary" id="copy" type="button">Copy</button>
+          <button class="btn btn-secondary" id="copy" type="button">拷贝</button>
         </div>
         <ol>
-          <li>Open Lagsmith.</li>
-          <li>Click the menu bar icon › <strong>Lagsmith Pro…</strong> › <strong>Enter Licence Key…</strong></li>
-          <li>Paste the key (Lagsmith fills it in from the clipboard if you copied it) and click <strong>Activate</strong>.</li>
+          <li>打开 Lagsmith。</li>
+          <li>点按菜单栏图标 › <strong>Lagsmith Pro…</strong> › <strong>输入许可证密钥…</strong></li>
+          <li>粘贴密钥（如果你已拷贝，Lagsmith 会自动从剪贴板填入），然后点按<strong>激活</strong>。</li>
         </ol>
       </div>
 
       <div id="no-key">
-        <p class="lead" id="no-key-text">Your licence key is on its way to your email. If it doesn’t arrive in a few minutes, check your spam folder or <a href="/zh/lost-key">get it again</a>.</p>
-        <p>Need help? <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
+        <p class="lead" id="no-key-text">你的许可证密钥正在发往你的电子邮箱。如果几分钟后仍未收到，请检查垃圾邮件文件夹，或<a href="/zh/lost-key">重新获取</a>。</p>
+        <p>需要帮助？<a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a></p>
       </div>
     </div>
   </section>
@@ -63,13 +63,13 @@ const tr = ui(lang);
           email = JSON.parse(atob(b64)).email;
         } catch {}
       }
-      if (email) $('licence-for').textContent = `Your licence for ${email} is below. We’ve also emailed it to you.`;
+      if (email) $('licence-for').textContent = `你授权给 ${email} 的许可证如下。我们也已通过电子邮件发送给你。`;
       const copy = $('copy');
       copy.addEventListener('click', async () => {
         await navigator.clipboard.writeText(key);
         (window as any).umami?.track('Copy licence key');
-        copy.textContent = 'Copied';
-        setTimeout(() => (copy.textContent = 'Copy'), 2000);
+        copy.textContent = '已拷贝';
+        setTimeout(() => (copy.textContent = '拷贝'), 2000);
       });
     }
 
@@ -88,7 +88,7 @@ const tr = ui(lang);
           if (body.status === 'refunded') {
             $('waiting').hidden = true;
             $('no-key').hidden = false;
-            $('no-key-text').textContent = 'This purchase has been refunded, so its licence is no longer active.';
+            $('no-key-text').textContent = '此笔购买已退款，因此其许可证已失效。';
             return;
           }
           if (res.status === 404 || res.status === 400) break;

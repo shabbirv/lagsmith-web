@@ -6,29 +6,29 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'zh';
 const tr = ui(lang);
 const steps = [
-  { name: 'Download and install', text: 'Download Lagsmith, move it to Applications and open it. Its icon appears in the menu bar.' },
-  { name: 'Allow the network extension', text: 'macOS asks you to allow Lagsmith’s network extension. Open System Settings when prompted and allow it. You only do this once.' },
-  { name: 'Pick an app', text: 'Click the menu bar icon and pick a running Mac app or an app in a booted iOS Simulator.' },
-  { name: 'Choose conditions', text: 'Choose a preset such as 3G, or a failure mode such as Airplane Mode. Only that app is affected.' },
+  { name: '下载并安装', text: '下载 Lagsmith，将它移到“应用程序”文件夹并打开。它的图标会出现在菜单栏中。' },
+  { name: '允许网络扩展', text: 'macOS 会请你允许 Lagsmith 的网络扩展。出现提示时打开“系统设置”并允许它。只需操作一次。' },
+  { name: '选择一个 App', text: '点按菜单栏图标，选择一个正在运行的 Mac App 或已启动的 iOS 模拟器中的 App。' },
+  { name: '选取网络条件', text: '选取 3G 等预设，或飞行模式等故障模式。只有这个 App 会受到影响。' },
 ];
 ---
-<Docs title="Getting started" description="Install Lagsmith, allow its network extension in System Settings, and slow down your first app." jsonLd={[howToSchema('Get started with Lagsmith', 'Install Lagsmith and slow down one app.', steps)]}>
-  <p>Lagsmith needs {tr.site.minMacOS}, on Apple silicon or Intel.</p>
+<Docs title="快速入门" description="安装 Lagsmith，在“系统设置”中允许它的网络扩展，然后为你的第一个 App 限速。" jsonLd={[howToSchema('Lagsmith 快速入门', '安装 Lagsmith 并为一个 App 限速。', steps)]}>
+  <p>Lagsmith 需要 {tr.site.minMacOS}，支持 Apple 芯片或 Intel 处理器。</p>
   <ol class="steps">{steps.map((s) => <li><strong>{s.name}.</strong> {s.text}</li>)}</ol>
-  <h2>About the network extension</h2>
-  <p>To control one app’s network without touching the rest of the Mac, Lagsmith installs a network extension. This is the standard way macOS lets apps work with network traffic, and macOS always asks you to approve it. Lagsmith can’t throttle anything until it is allowed.</p>
-  <p>If you missed the prompt, see <a href="/zh/docs/troubleshooting">troubleshooting</a>.</p>
+  <h2>关于网络扩展</h2>
+  <p>为了只控制单个 App 的网络而不影响 Mac 的其他部分，Lagsmith 会安装一个网络扩展。这是 macOS 允许 App 处理网络流量的标准方式，macOS 总会请你批准。在获得允许之前，Lagsmith 无法为任何东西限速。</p>
+  <p>如果你错过了提示，请参阅<a href="/zh/docs/troubleshooting">疑难解答</a>。</p>
   {SITE.beta ? <>
-  <h2>The beta</h2>
-  <p>Lagsmith is free during the beta, with everything unlocked. {tr.site.betaPromise} <a href="/zh/pricing">About the beta</a>.</p>
+  <h2>测试版</h2>
+  <p>Lagsmith 在测试版期间免费，所有功能均已解锁。{tr.site.betaPromise}<a href="/zh/pricing">关于测试版</a>。</p>
   </> : <>
-  <h2>Your trial</h2>
-  <p>Every install starts with a 14-day Pro trial with everything unlocked. After that, the free version keeps working. <a href="/zh/pricing">Pricing</a>.</p>
+  <h2>你的试用</h2>
+  <p>每次安装都会先开始 14 天 Pro 试用，所有功能均已解锁。试用结束后，免费版仍可继续使用。<a href="/zh/pricing">价格</a>。</p>
   </>}
-  <h2>Next</h2>
+  <h2>下一步</h2>
   <ul>
-    <li><a href="/zh/docs/conditions">Presets and custom conditions</a></li>
-    <li><a href="/zh/docs/failures">Failure modes</a></li>
-    <li><a href="/zh/docs/monitoring">Request monitoring</a></li>
+    <li><a href="/zh/docs/conditions">预设与自定条件</a></li>
+    <li><a href="/zh/docs/failures">故障模式</a></li>
+    <li><a href="/zh/docs/monitoring">请求监控</a></li>
   </ul>
 </Docs>

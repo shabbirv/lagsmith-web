@@ -5,19 +5,19 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'zh';
 const tr = ui(lang);
 ---
-<Docs title="Troubleshooting" description="Fix common Lagsmith problems: allowing the network extension, an app not slowing down, and missing simulator requests.">
-  <h2>I missed the network extension prompt</h2>
-  <p>Open System Settings › Privacy &amp; Security and look for a message about Lagsmith’s extension, then click Allow. On newer versions of macOS, also check System Settings › General › Login Items &amp; Extensions. Then quit and reopen Lagsmith.</p>
-  <h2>The app isn’t slowing down</h2>
+<Docs title="疑难解答" description="解决 Lagsmith 的常见问题：允许网络扩展、App 没有变慢，以及看不到模拟器请求。">
+  <h2>我错过了网络扩展的提示</h2>
+  <p>打开“系统设置”›“隐私与安全性”，找到关于 Lagsmith 扩展的信息，然后点按“允许”。在较新版本的 macOS 上，还要检查“系统设置”›“通用”›“登录项与扩展”。然后退出并重新打开 Lagsmith。</p>
+  <h2>App 没有变慢</h2>
   <ul>
-    <li>Check the network extension is allowed (above).</li>
-    <li>Conditions apply to new connections. Restart the app, or relaunch it from Lagsmith.</li>
-    <li>If you use a host rule, check the app’s requests go to a host the rule covers.</li>
+    <li>确认网络扩展已获允许（见上文）。</li>
+    <li>网络条件只对新连接生效。请重新启动 App，或从 Lagsmith 中重新启动它。</li>
+    <li>如果你使用了主机规则，请确认 App 的请求发往了规则所涵盖的主机。</li>
   </ul>
-  <h2>Everything is slow, not just one app</h2>
-  <p>Check that Apple’s Network Link Conditioner is switched off in System Settings. It slows down the whole Mac.</p>
-  <h2>I don’t see a simulator app’s requests, or Airplane Mode doesn’t change NWPathMonitor</h2>
-  <p>Relaunch the app with request monitoring from Lagsmith.</p>
-  <h2>Still stuck?</h2>
-  <p>Email <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> with your macOS and Lagsmith versions.</p>
+  <h2>所有东西都变慢了，而不只是一个 App</h2>
+  <p>请确认 Apple 的 Network Link Conditioner 已在“系统设置”中关闭。它会拖慢整台 Mac。</p>
+  <h2>看不到模拟器 App 的请求，或者飞行模式没有改变 NWPathMonitor</h2>
+  <p>从 Lagsmith 中在启用请求监控的情况下重新启动该 App。</p>
+  <h2>仍然无法解决？</h2>
+  <p>请发送电子邮件至 <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>，并附上你的 macOS 和 Lagsmith 版本。</p>
 </Docs>

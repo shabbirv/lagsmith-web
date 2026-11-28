@@ -8,24 +8,24 @@ const lang: Lang = 'ja';
 const tr = ui(lang);
 
 const rows = [
-  ['How it works', 'HTTP proxy: traffic is routed through Charles', 'Per-app network control, no proxy'],
-  ['Throttling', 'Throttles everything going through the proxy', 'Throttles only the apps you choose'],
-  ['HTTPS', 'Install and trust Charles’s root certificate to see HTTPS', 'Sees simulator requests with no certificate or proxy settings'],
-  ['Failures', 'Rewrite, map and breakpoint requests', 'Airplane Mode, refused connections, time-outs, dropped connections, outages that come and go, fail or mock one endpoint'],
-  ['Offline in the simulator', 'Not a device-like offline state', 'NWPathMonitor and SCNetworkReachability report no network'],
-  ['Physical devices', 'Yes, by pointing the device at the proxy', 'Mac apps and iOS Simulator apps'],
+  ['仕組み', 'HTTPプロキシ: 通信はCharlesを経由する', 'アプリ単位のネットワーク制御、プロキシ不要'],
+  ['通信制限', 'プロキシを経由するすべてを制限', '選んだアプリだけを制限'],
+  ['HTTPS', 'HTTPSを見るにはCharlesのルート証明書をインストールして信頼する必要がある', '証明書やプロキシ設定なしでシミュレータのリクエストを確認'],
+  ['失敗', 'リクエストの書き換え、マップ、ブレークポイント', '機内モード、接続の拒否、タイムアウト、接続の切断、断続的な切断、1つのエンドポイントの失敗・モック'],
+  ['シミュレータでのオフライン', '実機のようなオフライン状態にはならない', 'NWPathMonitorとSCNetworkReachabilityがネットワークなしと報告'],
+  ['実機', '対応（デバイスをプロキシに向ける）', 'MacアプリとiOSシミュレータアプリ'],
 ];
 ---
 <Base
-  title="Charles Proxy throttling alternative for iOS Simulator and Mac"
-  description="Lagsmith vs. Charles Proxy for network throttling: throttle one app instead of everything through a proxy, without installing certificates, with Airplane Mode and failure modes."
-  breadcrumbs={[{ name: 'Compare', href: '/ja/network-link-conditioner-alternative' }, { name: 'Lagsmith vs. Charles Proxy', href: '/ja/vs/charles-proxy' }]}
+  title="Charles Proxyの通信制限の代替（iOSシミュレータ・Mac）"
+  description="通信制限でLagsmithとCharles Proxyを比較。プロキシ経由の全通信ではなく1つのアプリだけを、証明書なしで制限。機内モードと失敗モードにも対応。"
+  breadcrumbs={[{ name: '比較', href: '/ja/network-link-conditioner-alternative' }, { name: 'LagsmithとCharles Proxyの比較', href: '/ja/vs/charles-proxy' }]}
   jsonLd={[appSchema(lang)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Lagsmith vs. Charles Proxy for throttling</h1>
-      <p class="lead">Charles Proxy is a long-standing HTTP debugging proxy, and its throttling is popular with iOS developers. If throttling is what you mostly use Charles for, Lagsmith is a simpler Charles Proxy throttling alternative: per app, no proxy and no certificates.</p>
+      <h1>通信制限ならLagsmithとCharles Proxyのどちらか</h1>
+      <p class="lead">Charles Proxyは歴史のあるHTTPデバッグプロキシで、その通信制限機能はiOSデベロッパに人気があります。Charlesを主に通信制限に使っているなら、Lagsmithはよりシンプルな代替になります。アプリ単位で、プロキシも証明書も不要です。</p>
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
@@ -39,16 +39,16 @@ const rows = [
       </div>
     </div>
     <div class="wrap narrow">
-      <h2>When Charles is the better fit</h2>
-      <p>Charles is great for deep HTTP debugging: breakpoints, rewriting, mapping requests to local files, and inspecting traffic from physical devices. Many developers use both.</p>
-      <h2>When to use Lagsmith</h2>
+      <h2>Charlesのほうが適している場合</h2>
+      <p>Charlesは、ブレークポイント、書き換え、リクエストのローカルファイルへのマッピング、実機からの通信の確認など、HTTPの詳細なデバッグに優れています。両方を使うデベロッパも多くいます。</p>
+      <h2>Lagsmithを使うべき場合</h2>
       <ul>
-        <li>You want to slow down one app, not everything going through a proxy.</li>
-        <li>You don’t want to install and trust a root certificate in each simulator.</li>
-        <li>You need real offline behaviour, time-outs and dropped connections, not only slow responses.</li>
-        <li>You want an AI agent or UI test to control the network.</li>
+        <li>プロキシを経由するすべてではなく、1つのアプリだけを遅くしたい。</li>
+        <li>シミュレータごとにルート証明書をインストールして信頼させたくない。</li>
+        <li>遅い応答だけでなく、実際のオフライン動作、タイムアウト、接続の切断が必要。</li>
+        <li>AIエージェントやUIテストからネットワークを操作したい。</li>
       </ul>
-      <p>Lagsmith exports requests as HAR, which opens in Charles. See also <a href="/ja/network-link-conditioner-alternative">Lagsmith vs. Network Link Conditioner</a> and <a href="/ja/vs/proxyman">Lagsmith vs. Proxyman</a>.</p>
+      <p>LagsmithはリクエストをHARとして書き出せ、Charlesで開けます。<a href="/ja/network-link-conditioner-alternative">LagsmithとNetwork Link Conditionerの比較</a>、<a href="/ja/vs/proxyman">LagsmithとProxymanの比較</a>もご覧ください。</p>
     </div>
   </section>
   <Cta />

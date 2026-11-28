@@ -5,22 +5,22 @@ import { ui, type Lang } from '../../i18n';
 const lang: Lang = 'ja';
 const tr = ui(lang);
 ---
-<Base title="Lost your licence key?" description="Get your Lagsmith Pro licence key emailed to you again." breadcrumbs={[{ name: 'Lost your key?', href: '/ja/lost-key' }]}>
+<Base title="ライセンスキーを紛失した場合" description="Lagsmith Proのライセンスキーをメールで再送します。" breadcrumbs={[{ name: 'キーを紛失した場合', href: '/ja/lost-key' }]}>
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Lost your licence key?</h1>
-      <p class="lead">Enter the email address you bought Lagsmith Pro with, and we’ll send your key again.</p>
+      <h1>ライセンスキーを紛失した場合</h1>
+      <p class="lead">Lagsmith Proの購入時に使ったメールアドレスを入力してください。キーを再送します。</p>
 
       <form id="lost-key" class="lost-key-form">
-        <label for="email">Email address</label>
+        <label for="email">メールアドレス</label>
         <div class="lost-key-row">
           <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
-          <button class="btn btn-primary" type="submit">Send my key</button>
+          <button class="btn btn-primary" type="submit">キーを送信</button>
         </div>
       </form>
       <p id="lost-key-result" role="status"></p>
 
-      <p class="muted">Bought with a different address, or nothing arrives? Email <a href={`mailto:${SITE.supportEmail}?subject=Lost%20licence%20key`}>{SITE.supportEmail}</a> with your order number from your receipt.</p>
+      <p class="muted">別のアドレスで購入した場合や、メールが届かない場合は、領収書に記載の注文番号を添えて<a href={`mailto:${SITE.supportEmail}?subject=Lost%20licence%20key`}>{SITE.supportEmail}</a>までメールでお問い合わせください。</p>
     </div>
   </section>
 
@@ -40,11 +40,11 @@ const tr = ui(lang);
           body: JSON.stringify({ email }),
         });
         result.textContent =
-          res.status === 429 ? 'Too many requests. Please try again in an hour.'
-          : res.ok ? `If ${email} has bought Lagsmith Pro, its licence key is on its way. Check your spam folder if it doesn’t arrive in a few minutes.`
-          : 'That doesn’t look like a valid email address.';
+          res.status === 429 ? 'リクエストが多すぎます。1時間後にもう一度お試しください。'
+          : res.ok ? `${email}でLagsmith Proを購入されている場合、ライセンスキーを送信しました。数分たっても届かない場合は、迷惑メールフォルダをご確認ください。`
+          : '有効なメールアドレスではないようです。';
       } catch {
-        result.textContent = 'Something went wrong. Please try again, or email us.';
+        result.textContent = '問題が発生しました。もう一度お試しいただくか、メールでお問い合わせください。';
       } finally {
         button.disabled = false;
       }

@@ -10,23 +10,23 @@ const lang: Lang = 'ja';
 const tr = ui(lang);
 
 const faq = [
-  { q: 'Can I throttle the iOS Simulator without slowing down my Mac?', a: 'Yes. Lagsmith throttles only the simulator app you pick. Your browser, Xcode and everything else on the Mac stay at full speed.' },
-  { q: 'Can I throttle one simulator device but not another?', a: 'Yes. Lagsmith can apply conditions per simulator device, so the same app can run on 3G on one device and at full speed on another.' },
-  { q: 'Which presets are available?', a: 'Edge, 3G, DSL, LTE, WiFi, Very Bad Network, 100% Loss and No Throttling, plus custom bandwidth, latency, jitter and packet loss.' },
-  { q: 'Does throttling the simulator need a proxy or certificate?', a: 'No. Lagsmith works without proxy settings or certificates.' },
+  { q: 'Macを遅くせずにiOSシミュレータを通信制限できますか？', a: 'はい。Lagsmithは選んだシミュレータアプリだけを通信制限します。ブラウザ、Xcode、Mac上のほかのすべてはフルスピードのままです。' },
+  { q: 'あるシミュレータデバイスだけを通信制限し、別のデバイスはそのままにできますか？', a: 'はい。Lagsmithはシミュレータデバイスごとに条件を適用できるので、同じアプリをあるデバイスでは3Gで、別のデバイスではフルスピードで動かせます。' },
+  { q: 'どのプリセットが使えますか？', a: 'Edge、3G、DSL、LTE、WiFi、Very Bad Network、100% Loss、No Throttlingに加え、帯域幅、レイテンシ、ジッタ、パケットロスを独自に設定できます。' },
+  { q: 'シミュレータの通信制限にプロキシや証明書は必要ですか？', a: 'いいえ。Lagsmithはプロキシ設定や証明書なしで動作します。' },
 ];
 ---
 <Base
-  title="Throttle the iOS Simulator per app"
-  description="Throttle the iOS Simulator one app at a time. Simulate 3G, Edge, high latency and packet loss for a single simulator app while the rest of your Mac stays fast."
-  breadcrumbs={[{ name: 'Throttle the iOS Simulator', href: '/ja/throttle-ios-simulator' }]}
+  title="iOSシミュレータをアプリごとに通信制限"
+  description="iOSシミュレータをアプリごとに通信速度制限。Macは速いまま、1つのシミュレータアプリで3G、Edge、高レイテンシ、パケットロスをシミュレート。"
+  breadcrumbs={[{ name: 'iOSシミュレータの通信制限', href: '/ja/throttle-ios-simulator' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap">
       <div>
-        <h1>Throttle the iOS Simulator, one app at a time</h1>
-        <p class="lead">The iOS Simulator uses your Mac’s network, so the usual way to throttle the iOS Simulator slows down the whole Mac. Lagsmith throttles one simulator app, or one app on one simulator device, and leaves everything else alone.</p>
+        <h1>iOSシミュレータを、アプリごとに通信制限</h1>
+        <p class="lead">iOSシミュレータはMacのネットワークを使うため、iOSシミュレータを通信制限する一般的な方法ではMac全体が遅くなります。Lagsmithは1つのシミュレータアプリ、あるいは1台のシミュレータデバイス上の1つのアプリだけを通信制限し、ほかには影響を与えません。</p>
         <div class="actions"><DownloadButton /></div>
       </div>
       <div class="mock-wide"><AppMock variant="simulator" /></div>
@@ -34,23 +34,23 @@ const faq = [
   </section>
   <section class="section">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">How to simulate a slow network in the iOS Simulator</h2>
+      <h2 style="margin-top: 0">iOSシミュレータで低速ネットワークをシミュレートする方法</h2>
       <ol class="steps">
-        <li>Boot a simulator and run your app from Xcode.</li>
-        <li>Click the Lagsmith menu bar icon and pick your app under the simulator device.</li>
-        <li>Choose a preset such as 3G (780 kbps down, 200 ms latency) or Edge, or set your own bandwidth, latency, jitter and packet loss.</li>
+        <li>シミュレータを起動し、Xcodeからアプリを実行します。</li>
+        <li>Lagsmithのメニューバーアイコンをクリックし、シミュレータデバイスの下にあるアプリを選びます。</li>
+        <li>3G（下り780 kbps、レイテンシ200 ms）やEdgeなどのプリセットを選ぶか、帯域幅、レイテンシ、ジッタ、パケットロスを独自に設定します。</li>
       </ol>
-      <p>Only that app slows down. Other simulator apps, other simulator devices and every Mac app keep their full connection.</p>
+      <p>遅くなるのはそのアプリだけです。ほかのシミュレータアプリ、ほかのシミュレータデバイス、すべてのMacアプリは、本来の速度の接続を保ちます。</p>
 
-      <h2>More than a fixed speed</h2>
+      <h2>固定の速度だけではない</h2>
       <ul>
-        <li><strong>Profiles</strong> that change conditions over time, like a train going through a tunnel.</li>
-        <li><strong>Host rules</strong> to slow down only <code>api.example.com</code>, or everything except your CDN.</li>
-        <li><strong>Failures</strong>: <a href="/ja/simulate-airplane-mode-ios-simulator">Airplane Mode</a>, refused connections, time-outs and dropped connections.</li>
-        <li><strong>Request monitoring</strong> to see which requests were slow and why.</li>
-        <li><strong>UI tests</strong>: set the network from an XCTest before launching the app. <a href="/ja/docs/automation">Automation docs</a>.</li>
+        <li>トンネルを通過する電車のように、時間とともに条件を変化させる<strong>プロファイル</strong>。</li>
+        <li><code>api.example.com</code>だけ、あるいはCDN以外のすべてを遅くする<strong>ホストのルール</strong>。</li>
+        <li><strong>失敗</strong>: <a href="/ja/simulate-airplane-mode-ios-simulator">機内モード</a>、接続の拒否、タイムアウト、接続の切断。</li>
+        <li>どのリクエストがなぜ遅かったかを確認できる<strong>リクエストモニタリング</strong>。</li>
+        <li><strong>UIテスト</strong>: アプリを起動する前にXCTestからネットワークを設定。<a href="/ja/docs/automation">自動化のドキュメント</a>。</li>
       </ul>
-      <p>Coming from Apple’s tool? See <a href="/ja/network-link-conditioner-alternative">Lagsmith as a Network Link Conditioner alternative</a>.</p>
+      <p>Appleのツールから乗り換える場合は、<a href="/ja/network-link-conditioner-alternative">Network Link Conditionerの代替としてのLagsmith</a>をご覧ください。</p>
       <Faq items={faq} />
     </div>
   </section>

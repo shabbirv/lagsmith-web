@@ -10,67 +10,67 @@ const lang: Lang = 'de';
 const tr = ui(lang);
 
 const faq = [
-  { q: 'Is Lagsmith a replacement for Network Link Conditioner?', a: 'For per-app testing, yes. Lagsmith has the same presets by the same names, applied to one app instead of the whole Mac. If you want to slow down the entire Mac on purpose, Network Link Conditioner still does that well.' },
-  { q: 'Can I keep Network Link Conditioner installed?', a: 'Yes. They are separate tools. Just remember that if Network Link Conditioner is on, it slows down everything, including apps Lagsmith leaves alone.' },
-  { q: 'Can Network Link Conditioner throttle only the iOS Simulator?', a: 'No. Network Link Conditioner on the Mac applies to the whole Mac, so it slows down every simulator app and every other app at the same time. Lagsmith can throttle a single app in a single simulator device.' },
-  { q: 'Does Lagsmith work on a real iPhone?', a: 'Lagsmith works on Mac apps and apps in the iOS Simulator. On a physical iPhone, use Network Link Conditioner in Settings › Developer.' },
+  { q: 'Ersetzt Lagsmith den Network Link Conditioner?', a: 'Für Tests pro App, ja. Lagsmith hat dieselben Voreinstellungen unter denselben Namen, angewendet auf eine App statt auf den ganzen Mac. Wenn Sie absichtlich den ganzen Mac ausbremsen möchten, leistet der Network Link Conditioner das weiterhin gut.' },
+  { q: 'Kann ich den Network Link Conditioner installiert lassen?', a: 'Ja. Es sind getrennte Werkzeuge. Denken Sie nur daran: Ist der Network Link Conditioner eingeschaltet, bremst er alles aus, auch Apps, die Lagsmith unberührt lässt.' },
+  { q: 'Kann der Network Link Conditioner nur den iOS-Simulator drosseln?', a: 'Nein. Der Network Link Conditioner auf dem Mac gilt für den ganzen Mac und bremst daher jede Simulator-App und jede andere App gleichzeitig aus. Lagsmith kann eine einzelne App auf einem einzelnen Simulator-Gerät drosseln.' },
+  { q: 'Funktioniert Lagsmith auf einem echten iPhone?', a: 'Lagsmith funktioniert mit Mac-Apps und Apps im iOS-Simulator. Auf einem physischen iPhone verwenden Sie den Network Link Conditioner unter Einstellungen › Entwickler.' },
 ];
 ---
 <Base
-  title="Network Link Conditioner alternative for Mac and iOS Simulator"
-  description="Looking for a Network Link Conditioner alternative? Lagsmith throttles one app at a time, including iOS Simulator apps, with Airplane Mode, failures, request monitoring and automation."
-  breadcrumbs={[{ name: 'Network Link Conditioner alternative', href: '/de/network-link-conditioner-alternative' }]}
+  title="Alternative zum Network Link Conditioner für Mac und Simulator"
+  description="Sie suchen eine Alternative zum Network Link Conditioner? Lagsmith drosselt einzelne Apps, auch im iOS-Simulator, mit Flugmodus, Fehlern und Anfragenüberwachung."
+  breadcrumbs={[{ name: 'Alternative zum Network Link Conditioner', href: '/de/network-link-conditioner-alternative' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>A Network Link Conditioner alternative that works per app</h1>
-      <p class="lead">Apple’s Network Link Conditioner slows down your whole Mac. Lagsmith is a Network Link Conditioner alternative that slows down only the app you are testing, including a single app in the iOS Simulator, and adds the failures and visibility that bad-network testing needs.</p>
+      <h1>Eine Alternative zum Network Link Conditioner, die pro App arbeitet</h1>
+      <p class="lead">Apples Network Link Conditioner bremst Ihren ganzen Mac aus. Lagsmith ist eine Alternative zum Network Link Conditioner, die nur die App drosselt, die Sie testen, auch eine einzelne App im iOS-Simulator, und dazu die Fehler und den Einblick bietet, die Tests in schlechten Netzen brauchen.</p>
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2 style="margin-top: 0">Side by side</h2>
+      <h2 style="margin-top: 0">Im direkten Vergleich</h2>
       <NlcTable />
     </div>
   </section>
 
   <section class="section section-soft">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">When Network Link Conditioner is enough</h2>
-      <p>Network Link Conditioner is a good, free tool from Apple. It is the right choice when:</p>
+      <h2 style="margin-top: 0">Wann der Network Link Conditioner genügt</h2>
+      <p>Der Network Link Conditioner ist ein gutes, kostenloses Werkzeug von Apple. Er ist die richtige Wahl, wenn:</p>
       <ul>
-        <li>You want the whole Mac to be slow, for example to feel how a website loads on 3G.</li>
-        <li>You are testing on a physical iPhone or iPad, where it is built into Settings › Developer.</li>
-        <li>Bandwidth, latency and packet loss are all you need, and you don’t mind everything else slowing down while you test.</li>
+        <li>Sie den ganzen Mac verlangsamen möchten, etwa um zu erleben, wie eine Website mit 3G lädt.</li>
+        <li>Sie auf einem physischen iPhone oder iPad testen, wo er unter Einstellungen › Entwickler integriert ist.</li>
+        <li>Bandbreite, Latenz und Paketverlust alles sind, was Sie brauchen, und es Sie nicht stört, dass beim Testen alles andere ebenfalls langsamer wird.</li>
       </ul>
 
-      <h2>When you need Lagsmith</h2>
-      <h3>You want to keep working while you test</h3>
-      <p>With Network Link Conditioner on, your browser, Slack, Xcode downloads and your AI coding agent all crawl. Lagsmith throttles only the app you pick, so everything else stays at full speed.</p>
-      <h3>You test in the iOS Simulator</h3>
-      <p>Lagsmith throttles one simulator app, or even one app on one simulator device while the same app on another device runs normally. <a href="/de/throttle-ios-simulator">How to throttle the iOS Simulator</a>.</p>
-      <h3>You need failures, not just slowness</h3>
-      <p>Airplane Mode for one app, refused connections, time-outs, dropped connections and outages that come and go. In the simulator, Airplane Mode behaves like a real device: requests fail with “The Internet connection appears to be offline” and NWPathMonitor reports no network. <a href="/de/simulate-airplane-mode-ios-simulator">Airplane Mode in the iOS Simulator</a>.</p>
-      <h3>You need to break one endpoint</h3>
-      <p>Fail, delay or mock a single API endpoint while the rest of the app works. <a href="/de/mock-api-ios-simulator">Mock an API in the iOS Simulator</a>.</p>
-      <h3>You want to see what the app is doing</h3>
-      <p>Lagsmith shows every request of a simulator app with headers, bodies, timing, a JSON tree and image previews, with no certificates or proxy settings.</p>
-      <h3>You want it in tests and CI</h3>
-      <p>Set the network from an XCTest UI test, the <code>lagsmith</code> command line tool, <code>lagsmith://</code> links, a local HTTP API or the MCP server for AI agents. <a href="/de/docs/automation">Automation docs</a>.</p>
+      <h2>Wann Sie Lagsmith brauchen</h2>
+      <h3>Sie möchten weiterarbeiten, während Sie testen</h3>
+      <p>Ist der Network Link Conditioner eingeschaltet, kriechen Ihr Browser, Slack, Xcode-Downloads und Ihr KI-Coding-Agent nur noch dahin. Lagsmith drosselt nur die App, die Sie auswählen, alles andere läuft mit voller Geschwindigkeit.</p>
+      <h3>Sie testen im iOS-Simulator</h3>
+      <p>Lagsmith drosselt eine einzelne Simulator-App oder sogar eine App auf einem einzigen Simulator-Gerät, während dieselbe App auf einem anderen Gerät normal läuft. <a href="/de/throttle-ios-simulator">So drosseln Sie den iOS-Simulator</a>.</p>
+      <h3>Sie brauchen Fehler, nicht nur Langsamkeit</h3>
+      <p>Flugmodus für eine App, abgelehnte Verbindungen, Timeouts, getrennte Verbindungen und zeitweilige Ausfälle. Im Simulator verhält sich der Flugmodus wie auf einem echten Gerät: Anfragen schlagen mit „Die Internetverbindung scheint offline zu sein.“ fehl, und NWPathMonitor meldet kein Netzwerk. <a href="/de/simulate-airplane-mode-ios-simulator">Flugmodus im iOS-Simulator</a>.</p>
+      <h3>Sie müssen einen einzelnen Endpunkt stören</h3>
+      <p>Lassen Sie einen einzelnen API-Endpunkt fehlschlagen, verzögern oder mocken Sie ihn, während der Rest der App funktioniert. <a href="/de/mock-api-ios-simulator">API im iOS-Simulator mocken</a>.</p>
+      <h3>Sie möchten sehen, was die App tut</h3>
+      <p>Lagsmith zeigt jede Anfrage einer Simulator-App mit Headern, Bodys, Timing, JSON-Baum und Bildvorschau, ohne Zertifikate oder Proxy-Einstellungen.</p>
+      <h3>Sie möchten es in Tests und CI nutzen</h3>
+      <p>Stellen Sie das Netzwerk aus einem XCTest-UI-Test ein, mit dem Kommandozeilenwerkzeug <code>lagsmith</code>, über <code>lagsmith://</code>-Links, eine lokale HTTP-API oder den MCP-Server für KI-Agenten. <a href="/de/docs/automation">Dokumentation zur Automatisierung</a>.</p>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap narrow">
-      <h2 style="margin-top: 0">Moving from Network Link Conditioner</h2>
-      <p>Your Network Link Conditioner presets are all here, by the same names: Edge, 3G, DSL, LTE, WiFi, Very Bad Network and 100% Loss. Pick one for an app, or start from one and save your own custom preset with different bandwidth, latency, jitter or packet loss.</p>
+      <h2 style="margin-top: 0">Umstieg vom Network Link Conditioner</h2>
+      <p>Ihre Voreinstellungen aus dem Network Link Conditioner sind alle vorhanden, unter denselben Namen: Edge, 3G, DSL, LTE, WiFi, Very Bad Network und 100% Loss. Wählen Sie eine für eine App, oder gehen Sie von einer aus und sichern Sie eine eigene Voreinstellung mit anderer Bandbreite, Latenz, Jitter oder Paketverlust.</p>
       <ol class="steps">
-        <li>Turn Network Link Conditioner off in System Settings so it doesn’t slow down the whole Mac.</li>
-        <li><a href="/de/download">Download Lagsmith</a> and allow its network extension when macOS asks. <a href="/de/docs/getting-started">Getting started</a>.</li>
-        <li>Click the Lagsmith menu bar icon, pick the app you are testing, and choose the same preset you used before.</li>
+        <li>Schalten Sie den Network Link Conditioner in den Systemeinstellungen aus, damit er nicht den ganzen Mac ausbremst.</li>
+        <li><a href="/de/download">Laden Sie Lagsmith herunter</a> und erlauben Sie seine Netzwerkerweiterung, wenn macOS danach fragt. <a href="/de/docs/getting-started">Erste Schritte</a>.</li>
+        <li>Klicken Sie auf das Lagsmith-Symbol in der Menüleiste, wählen Sie die App, die Sie testen, und wählen Sie dieselbe Voreinstellung wie bisher.</li>
       </ol>
       <Faq items={faq} />
     </div>

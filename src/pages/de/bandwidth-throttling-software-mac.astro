@@ -10,11 +10,11 @@ const lang: Lang = 'de';
 const tr = ui(lang);
 
 const rows = [
-  ['Network Link Conditioner', 'The whole Mac', 'No', 'Free, from Apple'],
-  ['dnctl and pfctl', 'Traffic matching a rule (ports, addresses)', 'No', 'Free, built into macOS'],
-  ['Charles or Proxyman', 'Everything going through the proxy', 'No', 'Paid, with trials'],
-  ['Lagsmith', 'One Mac app, or one iOS Simulator app', 'Yes', 'Free version; Pro is a one-time purchase'],
-  ['Your router', 'A whole device on your network', 'No', 'Depends on the router'],
+  ['Network Link Conditioner', 'Den ganzen Mac', 'Nein', 'Kostenlos, von Apple'],
+  ['dnctl und pfctl', 'Datenverkehr, der einer Regel entspricht (Ports, Adressen)', 'Nein', 'Kostenlos, in macOS integriert'],
+  ['Charles oder Proxyman', 'Alles, was über den Proxy läuft', 'Nein', 'Kostenpflichtig, mit Testversion'],
+  ['Lagsmith', 'Eine Mac-App oder eine App im iOS-Simulator', 'Ja', 'Kostenlose Version; Pro als Einmalkauf'],
+  ['Ihr Router', 'Ein ganzes Gerät in Ihrem Netzwerk', 'Nein', 'Je nach Router'],
 ];
 
 const dnctl = `# A pipe limited to 1 Mbit/s with 100 ms of delay
@@ -29,66 +29,66 @@ sudo pfctl -f /etc/pf.conf
 sudo dnctl -q flush`;
 
 const faq = [
-  { q: 'Can I limit bandwidth for one app on a Mac?', a: 'Not with Apple’s tools: Network Link Conditioner slows down the whole Mac, and dnctl and pfctl match ports and addresses, not apps. Lagsmith limits bandwidth per app. See <a href="/de/throttle-app-bandwidth-mac">throttle one Mac app</a>.' },
-  { q: 'Is there a NetLimiter for Mac?', a: 'NetLimiter is Windows only. On a Mac, Lagsmith sets download and upload limits per app.' },
-  { q: 'Does throttling also slow down the iOS Simulator?', a: 'Network Link Conditioner and dnctl slow down the simulator along with the rest of the Mac. Lagsmith can slow down one simulator app, or one app on one simulator device.' },
-  { q: 'How do I stop throttling?', a: 'In Network Link Conditioner, switch it off in System Settings. With dnctl, run <code>sudo pfctl -f /etc/pf.conf</code> and <code>sudo dnctl -q flush</code>. In Lagsmith, remove the app or choose No Throttling.' },
+  { q: 'Kann ich auf dem Mac die Bandbreite für eine einzelne App begrenzen?', a: 'Nicht mit Apples Werkzeugen: Network Link Conditioner bremst den ganzen Mac aus, und dnctl und pfctl filtern nach Ports und Adressen, nicht nach Apps. Lagsmith begrenzt die Bandbreite pro App. Siehe <a href="/de/throttle-app-bandwidth-mac">eine Mac-App drosseln</a>.' },
+  { q: 'Gibt es NetLimiter für den Mac?', a: 'NetLimiter gibt es nur für Windows. Auf dem Mac legt Lagsmith Download- und Upload-Limits pro App fest.' },
+  { q: 'Wird beim Drosseln auch der iOS-Simulator langsamer?', a: 'Network Link Conditioner und dnctl bremsen den Simulator zusammen mit dem restlichen Mac aus. Lagsmith kann eine einzelne Simulator-App drosseln oder eine App auf einem einzigen Simulator-Gerät.' },
+  { q: 'Wie beende ich die Drosselung?', a: 'Den Network Link Conditioner schalten Sie in den Systemeinstellungen aus. Bei dnctl führen Sie <code>sudo pfctl -f /etc/pf.conf</code> und <code>sudo dnctl -q flush</code> aus. In Lagsmith entfernen Sie die App oder wählen No Throttling.' },
 ];
 ---
 <Base
-  title="Bandwidth throttling software for Mac: 5 ways to limit speed"
-  description="How to throttle bandwidth on a Mac: Network Link Conditioner, the built-in dnctl and pfctl, Charles and Proxyman, per-app throttling with Lagsmith, and your router. What each one limits."
-  breadcrumbs={[{ name: 'Bandwidth throttling software for Mac', href: '/de/bandwidth-throttling-software-mac' }]}
+  title="Bandbreite begrenzen auf dem Mac: 5 Wege zur Drosselung"
+  description="Bandbreite auf dem Mac drosseln: Network Link Conditioner, dnctl und pfctl, Charles und Proxyman, Drosselung pro App mit Lagsmith und Ihr Router im Vergleich."
+  breadcrumbs={[{ name: 'Software zur Bandbreitendrosselung für den Mac', href: '/de/bandwidth-throttling-software-mac' }]}
   jsonLd={[appSchema(lang), faqSchema(faq)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Bandwidth throttling software for Mac</h1>
-      <p class="lead">People throttle bandwidth on a Mac for two reasons: to test how an app behaves on a slow connection, or to stop one app from taking the whole connection. Most tools can only slow down the whole Mac. Here’s what’s available, and what each one actually limits.</p>
+      <h1>Software zur Bandbreitendrosselung für den Mac</h1>
+      <p class="lead">Es gibt zwei Gründe, die Bandbreite auf einem Mac zu drosseln: um zu testen, wie sich eine App bei einer langsamen Verbindung verhält, oder um zu verhindern, dass eine App die ganze Leitung belegt. Die meisten Werkzeuge können nur den ganzen Mac ausbremsen. Hier sehen Sie, was es gibt und was die einzelnen Werkzeuge tatsächlich begrenzen.</p>
     </div>
   </section>
   <section class="section" style="padding-top: 24px">
     <div class="wrap">
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Tool</th><th>What it slows down</th><th>Per app</th><th>Price</th></tr></thead>
+          <thead><tr><th>Werkzeug</th><th>Was gedrosselt wird</th><th>Pro App</th><th>Preis</th></tr></thead>
           <tbody>{rows.map((r) => <tr>{r.map((c) => <td>{c}</td>)}</tr>)}</tbody>
         </table>
       </div>
     </div>
     <div class="wrap narrow">
       <h2>1. Network Link Conditioner</h2>
-      <p>Apple’s free tool, a System Settings pane that comes in the Additional Tools for Xcode download. Pick a profile (3G, Edge, LTE, Very Bad Network) or make your own with download and upload bandwidth, delay and packet loss. It slows down everything on the Mac at once. See <a href="/de/network-link-conditioner">how to download and use it</a>.</p>
+      <p>Apples kostenloses Werkzeug, ein Bereich in den Systemeinstellungen, der im Download „Additional Tools for Xcode“ enthalten ist. Wählen Sie ein Profil (3G, Edge, LTE, Very Bad Network) oder erstellen Sie ein eigenes mit Download- und Upload-Bandbreite, Verzögerung und Paketverlust. Er bremst alles auf dem Mac gleichzeitig aus. Siehe <a href="/de/network-link-conditioner">Download und Verwendung</a>.</p>
 
-      <h2>2. dnctl and pfctl, built into macOS</h2>
-      <p>macOS includes the dummynet traffic shaper. You create a pipe with a bandwidth and delay, then send traffic to it with a packet filter rule:</p>
+      <h2>2. dnctl und pfctl, in macOS integriert</h2>
+      <p>macOS enthält den Traffic-Shaper dummynet. Sie legen eine Pipe mit Bandbreite und Verzögerung an und leiten den Datenverkehr dann mit einer Paketfilterregel hindurch:</p>
       <CodeBlock code={dnctl} />
-      <p>It’s free and precise, and you can narrow the rule to some ports or addresses. But it can’t pick an app, it’s easy to leave running by mistake, and every change means editing rules by hand.</p>
+      <p>Das ist kostenlos und präzise, und Sie können die Regel auf bestimmte Ports oder Adressen eingrenzen. Eine App auswählen können Sie damit aber nicht, man vergisst leicht, die Regel wieder abzuschalten, und jede Änderung bedeutet, Regeln von Hand zu bearbeiten.</p>
 
-      <h2>3. Charles Proxy or Proxyman</h2>
-      <p>Both debugging proxies have a throttle setting. It applies to everything that goes through the proxy, which is usually every app that follows the system proxy settings, including simulator apps. Handy if you already use one, but you can’t slow down just one app, and apps that ignore the proxy settings aren’t slowed at all. See <a href="/de/charles-proxy-alternatives">Charles Proxy alternatives</a>.</p>
+      <h2>3. Charles Proxy oder Proxyman</h2>
+      <p>Beide Debugging-Proxys haben eine Drosselungsoption. Sie gilt für alles, was über den Proxy läuft, also meist für jede App, die den Proxy-Einstellungen des Systems folgt, auch für Simulator-Apps. Praktisch, wenn Sie einen davon ohnehin nutzen, aber Sie können nicht nur eine App drosseln, und Apps, die die Proxy-Einstellungen ignorieren, werden gar nicht ausgebremst. Siehe <a href="/de/charles-proxy-alternatives">Alternativen zu Charles Proxy</a>.</p>
 
-      <h2>4. Lagsmith: throttle one app</h2>
-      <p>Lagsmith slows down one app at a time: a Mac app like Safari or Slack, or a single app in a booted iOS Simulator. Everything else on the Mac stays at full speed.</p>
+      <h2>4. Lagsmith: eine App drosseln</h2>
+      <p>Lagsmith drosselt jeweils eine App: eine Mac-App wie Safari oder Slack oder eine einzelne App in einem gestarteten iOS-Simulator. Alles andere auf dem Mac läuft mit voller Geschwindigkeit.</p>
       <ul>
-        <li>Presets (Edge, 3G, DSL, LTE, Wi-Fi, Very Bad Network, 100% Loss) or your own download and upload bandwidth, latency, jitter and packet loss.</li>
-        <li>Conditions that change over time, like a train going through tunnels, instead of one fixed speed.</li>
-        <li>Limit a rule to some hosts: only <code>api.example.com</code>, or everything except a CDN.</li>
-        <li>Not just slow: <a href="/de/simulate-airplane-mode-ios-simulator">Airplane Mode</a>, refused connections and time-outs for one app.</li>
-        <li>A command line tool, a UI test helper and an MCP server, so tests and AI agents can set the network.</li>
+        <li>Voreinstellungen (Edge, 3G, DSL, LTE, WiFi, Very Bad Network, 100% Loss) oder eigene Werte für Download- und Upload-Bandbreite, Latenz, Jitter und Paketverlust.</li>
+        <li>Bedingungen, die sich mit der Zeit ändern, etwa wie bei einer Zugfahrt durch Tunnel, statt einer festen Geschwindigkeit.</li>
+        <li>Eine Regel auf bestimmte Hosts beschränken: nur <code>api.example.com</code> oder alles außer einem CDN.</li>
+        <li>Nicht nur langsam: <a href="/de/simulate-airplane-mode-ios-simulator">Flugmodus</a>, abgelehnte Verbindungen und Timeouts für eine App.</li>
+        <li>Ein Kommandozeilenwerkzeug, ein UI-Test-Helfer und ein MCP-Server, damit Tests und KI-Agenten das Netzwerk einstellen können.</li>
       </ul>
-      <p>It’s built for developers and testers, and it works just as well when you only want one app to stop hogging the connection.</p>
+      <p>Es ist für Entwickler und Tester gemacht und funktioniert genauso gut, wenn Sie nur verhindern möchten, dass eine App die Leitung blockiert.</p>
       <div class="actions"><DownloadButton /></div>
 
-      <h2>5. Your router</h2>
-      <p>Many routers have quality-of-service settings or per-device limits. That slows down a whole device, such as your Mac or a test iPhone, not an app, and changing it usually means a trip to the router’s admin page.</p>
+      <h2>5. Ihr Router</h2>
+      <p>Viele Router haben QoS-Einstellungen oder Limits pro Gerät. Damit wird ein ganzes Gerät ausgebremst, etwa Ihr Mac oder ein Test-iPhone, keine einzelne App, und für jede Änderung müssen Sie meist die Admin-Oberfläche des Routers aufrufen.</p>
 
-      <h2>Which should you use?</h2>
+      <h2>Was sollten Sie verwenden?</h2>
       <ul>
-        <li><strong>Test an app on a slow network without slowing down your Mac:</strong> Lagsmith.</li>
-        <li><strong>Quickly slow down the whole Mac:</strong> Network Link Conditioner.</li>
-        <li><strong>Free, scripted limits by port or address:</strong> dnctl and pfctl.</li>
-        <li><strong>Limit a whole device on your network:</strong> your router.</li>
+        <li><strong>Eine App in einem langsamen Netz testen, ohne den Mac auszubremsen:</strong> Lagsmith.</li>
+        <li><strong>Schnell den ganzen Mac drosseln:</strong> Network Link Conditioner.</li>
+        <li><strong>Kostenlose, geskriptete Limits nach Port oder Adresse:</strong> dnctl und pfctl.</li>
+        <li><strong>Ein ganzes Gerät in Ihrem Netzwerk begrenzen:</strong> Ihr Router.</li>
       </ul>
       <Faq items={faq} />
     </div>

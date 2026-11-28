@@ -5,19 +5,19 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'de';
 const tr = ui(lang);
 ---
-<Docs title="Troubleshooting" description="Fix common Lagsmith problems: allowing the network extension, an app not slowing down, and missing simulator requests.">
-  <h2>I missed the network extension prompt</h2>
-  <p>Open System Settings › Privacy &amp; Security and look for a message about Lagsmith’s extension, then click Allow. On newer versions of macOS, also check System Settings › General › Login Items &amp; Extensions. Then quit and reopen Lagsmith.</p>
-  <h2>The app isn’t slowing down</h2>
+<Docs title="Fehlerbehebung" description="Häufige Probleme mit Lagsmith lösen: die Netzwerkerweiterung erlauben, eine App, die nicht langsamer wird, und fehlende Simulator-Anfragen.">
+  <h2>Ich habe die Aufforderung für die Netzwerkerweiterung verpasst</h2>
+  <p>Öffnen Sie Systemeinstellungen › Datenschutz &amp; Sicherheit, suchen Sie nach einer Meldung zur Erweiterung von Lagsmith und klicken Sie auf „Erlauben“. Prüfen Sie bei neueren macOS-Versionen auch Systemeinstellungen › Allgemein › Anmeldeobjekte &amp; Erweiterungen. Beenden Sie Lagsmith dann und öffnen Sie es erneut.</p>
+  <h2>Die App wird nicht langsamer</h2>
   <ul>
-    <li>Check the network extension is allowed (above).</li>
-    <li>Conditions apply to new connections. Restart the app, or relaunch it from Lagsmith.</li>
-    <li>If you use a host rule, check the app’s requests go to a host the rule covers.</li>
+    <li>Prüfen Sie, ob die Netzwerkerweiterung erlaubt ist (siehe oben).</li>
+    <li>Bedingungen gelten für neue Verbindungen. Starten Sie die App neu, oder starten Sie sie aus Lagsmith neu.</li>
+    <li>Wenn Sie eine Host-Regel verwenden, prüfen Sie, ob die Anfragen der App an einen Host gehen, den die Regel abdeckt.</li>
   </ul>
-  <h2>Everything is slow, not just one app</h2>
-  <p>Check that Apple’s Network Link Conditioner is switched off in System Settings. It slows down the whole Mac.</p>
-  <h2>I don’t see a simulator app’s requests, or Airplane Mode doesn’t change NWPathMonitor</h2>
-  <p>Relaunch the app with request monitoring from Lagsmith.</p>
-  <h2>Still stuck?</h2>
-  <p>Email <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> with your macOS and Lagsmith versions.</p>
+  <h2>Alles ist langsam, nicht nur eine App</h2>
+  <p>Prüfen Sie, ob Apples Network Link Conditioner in den Systemeinstellungen ausgeschaltet ist. Er bremst den ganzen Mac aus.</p>
+  <h2>Ich sehe die Anfragen einer Simulator-App nicht, oder der Flugmodus ändert NWPathMonitor nicht</h2>
+  <p>Starten Sie die App aus Lagsmith mit Anfragenüberwachung neu.</p>
+  <h2>Kommen Sie nicht weiter?</h2>
+  <p>Schreiben Sie an <a href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a> und geben Sie Ihre macOS- und Lagsmith-Version an.</p>
 </Docs>

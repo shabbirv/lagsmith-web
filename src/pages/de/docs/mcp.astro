@@ -13,67 +13,67 @@ const json = JSON.stringify({ mcpServers: { lagsmith: { command: bin } } }, null
 const toml = `[mcp_servers.lagsmith]\ncommand = "${bin}"`;
 
 const tools = [
-  ['list_targets', 'Running simulators and their apps, running Mac apps, presets and current rules', 'none'],
-  ['status', 'Every rule, what it’s doing, and whether the proxy is running', 'none'],
-  ['set_network', 'Slow down or break one app’s network', 'app, simulator; preset, or down/up (kbps), latency/jitter (ms), loss (%); failure (airplane, refuse, timeout, drop, outages); hosts, hosts_mode'],
-  ['reset_network', 'Back to full speed; the app stays watched', 'app, simulator'],
-  ['stop_watching', 'Turn the app’s rule off entirely', 'app, simulator'],
-  ['relaunch_app', 'Relaunch a simulator app with request monitoring', 'app, simulator'],
-  ['get_requests', 'The app’s recent HTTP requests, newest first', 'app, simulator, limit, filter (e.g. is:failed, status:5xx), include_bodies'],
-  ['fail_endpoint', 'Make one endpoint fail while the rest works', 'app, simulator, pattern, kind (offline, timeout, status, delay), value'],
-  ['mock_endpoint', 'Answer one endpoint with a made-up response', 'app, simulator, pattern, status, body, content_type, delay'],
-  ['clear_endpoints', 'Remove endpoint failures and mocks', 'app, simulator, pattern'],
+  ['list_targets', 'Laufende Simulatoren und ihre Apps, laufende Mac-Apps, Voreinstellungen und aktuelle Regeln', 'keine'],
+  ['status', 'Alle Regeln, was sie bewirken und ob der Proxy läuft', 'keine'],
+  ['set_network', 'Das Netzwerk einer App drosseln oder stören', 'app, simulator; preset oder down/up (kbps), latency/jitter (ms), loss (%); failure (airplane, refuse, timeout, drop, outages); hosts, hosts_mode'],
+  ['reset_network', 'Zurück zur vollen Geschwindigkeit; die App wird weiter beobachtet', 'app, simulator'],
+  ['stop_watching', 'Die Regel der App vollständig ausschalten', 'app, simulator'],
+  ['relaunch_app', 'Eine Simulator-App mit Anfragenüberwachung neu starten', 'app, simulator'],
+  ['get_requests', 'Die letzten HTTP-Anfragen der App, neueste zuerst', 'app, simulator, limit, filter (z. B. is:failed, status:5xx), include_bodies'],
+  ['fail_endpoint', 'Einen Endpunkt fehlschlagen lassen, während der Rest funktioniert', 'app, simulator, pattern, kind (offline, timeout, status, delay), value'],
+  ['mock_endpoint', 'Einen Endpunkt mit einer erfundenen Antwort beantworten', 'app, simulator, pattern, status, body, content_type, delay'],
+  ['clear_endpoints', 'Endpunkt-Fehler und Mocks entfernen', 'app, simulator, pattern'],
 ];
 ---
-<Docs title="MCP for AI agents" description="Add Lagsmith’s MCP server to Claude Code with one command, or to Cursor, Codex, Claude Desktop and Windsurf, and test apps on slow and failing networks.">
-  <p>Lagsmith has an MCP server built in. AI coding agents that support MCP, including Claude Code, Cursor, Codex, Claude Desktop and Windsurf, can use it to:</p>
+<Docs title="MCP für KI-Agenten" description="Den MCP-Server von Lagsmith mit einem Befehl zu Claude Code hinzufügen, oder zu Cursor, Codex, Claude Desktop und Windsurf, und Apps in langsamen und fehlerhaften Netzen testen.">
+  <p>Lagsmith hat einen integrierten MCP-Server. KI-Coding-Agenten, die MCP unterstützen, darunter Claude Code, Cursor, Codex, Claude Desktop und Windsurf, können damit:</p>
   <ul>
-    <li>list simulators and apps,</li>
-    <li>set and reset an app’s network,</li>
-    <li>relaunch an app with request monitoring,</li>
-    <li>read its requests,</li>
-    <li>fail or mock endpoints.</li>
+    <li>Simulatoren und Apps auflisten,</li>
+    <li>das Netzwerk einer App setzen und zurücksetzen,</li>
+    <li>eine App mit Anfragenüberwachung neu starten,</li>
+    <li>ihre Anfragen lesen,</li>
+    <li>Endpunkte fehlschlagen lassen oder mocken.</li>
   </ul>
-  <p>Because Lagsmith only slows down the app under test, the agent’s own connection stays at full speed.</p>
-  <div class="callout"><p>The MCP server ships inside the app at <code>{bin}</code>, so Lagsmith needs to be in your Applications folder. {SITE.beta ? 'Automation, including MCP, is free during the beta.' : 'Automation, including MCP, is part of Pro and included in the 14-day trial.'}</p></div>
+  <p>Da Lagsmith nur die getestete App drosselt, bleibt die Verbindung des Agenten selbst bei voller Geschwindigkeit.</p>
+  <div class="callout"><p>Der MCP-Server wird in der App unter <code>{bin}</code> mitgeliefert, daher muss Lagsmith in Ihrem Ordner „Programme“ liegen. {SITE.beta ? 'Automatisierung, einschließlich MCP, ist während der Beta kostenlos.' : 'Automatisierung, einschließlich MCP, gehört zu Pro und ist in der 14-tägigen Testversion enthalten.'}</p></div>
 
   <h2>Claude Code</h2>
-  <p>Run this once in Terminal:</p>
+  <p>Führen Sie dies einmalig im Terminal aus:</p>
   <CodeBlock code={claudeCode} />
-  <p><code>--scope user</code> makes Lagsmith available in every project. Start a new Claude Code session and run <code>/mcp</code> to check it’s connected.</p>
+  <p>Mit <code>--scope user</code> ist Lagsmith in jedem Projekt verfügbar. Starten Sie eine neue Claude-Code-Sitzung und führen Sie <code>/mcp</code> aus, um zu prüfen, ob die Verbindung steht.</p>
 
   <h2>Cursor</h2>
-  <p>Add this to <code>~/.cursor/mcp.json</code> (or <code>.cursor/mcp.json</code> in a project):</p>
+  <p>Fügen Sie dies zu <code>~/.cursor/mcp.json</code> hinzu (oder zu <code>.cursor/mcp.json</code> in einem Projekt):</p>
   <CodeBlock code={json} label="~/.cursor/mcp.json" />
 
   <h2>Codex</h2>
-  <p>Add this to <code>~/.codex/config.toml</code>:</p>
+  <p>Fügen Sie dies zu <code>~/.codex/config.toml</code> hinzu:</p>
   <CodeBlock code={toml} label="~/.codex/config.toml" />
 
   <h2>Claude Desktop</h2>
-  <p>In Claude Desktop, open Settings › Developer › Edit Config and add:</p>
+  <p>Öffnen Sie in Claude Desktop Settings › Developer › Edit Config und fügen Sie Folgendes hinzu:</p>
   <CodeBlock code={json} label="~/Library/Application Support/Claude/claude_desktop_config.json" />
-  <p>Then restart Claude Desktop.</p>
+  <p>Starten Sie Claude Desktop dann neu.</p>
 
   <h2>Windsurf</h2>
-  <p>Add this to Windsurf’s MCP config:</p>
+  <p>Fügen Sie dies zur MCP-Konfiguration von Windsurf hinzu:</p>
   <CodeBlock code={json} label="~/.codeium/windsurf/mcp_config.json" />
-  <p>If your config file already has other servers, add the <code>lagsmith</code> entry inside the existing <code>mcpServers</code> section rather than replacing the file.</p>
+  <p>Wenn Ihre Konfigurationsdatei bereits andere Server enthält, fügen Sie den Eintrag <code>lagsmith</code> in den vorhandenen Abschnitt <code>mcpServers</code> ein, statt die Datei zu ersetzen.</p>
 
-  <h2>Tools</h2>
-  <p>Lagsmith’s MCP server gives agents {tools.length} tools:</p>
+  <h2>Werkzeuge</h2>
+  <p>Der MCP-Server von Lagsmith stellt Agenten {tools.length} Werkzeuge bereit:</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>Tool</th><th>What it does</th><th>Main parameters</th></tr></thead>
+    <thead><tr><th>Werkzeug</th><th>Was es tut</th><th>Wichtigste Parameter</th></tr></thead>
     <tbody>{tools.map(([t, d, p]) => <tr><td><code>{t}</code></td><td>{d}</td><td>{p}</td></tr>)}</tbody>
   </table></div>
 
-  <h2>What a session looks like</h2>
+  <h2>So sieht eine Sitzung aus</h2>
   <AgentTerminal />
 
-  <h2>Example prompts</h2>
+  <h2>Beispiel-Prompts</h2>
   <ul>
-    <li>“Relaunch the app on 3G with monitoring, sign in, and list requests slower than two seconds.”</li>
-    <li>“Put the app in Airplane Mode and check that the offline banner appears.”</li>
-    <li>“Make POST /v1/orders return 500 and check the app shows a retry button.”</li>
+    <li>„Starte die App mit 3G und Überwachung neu, melde dich an und liste die Anfragen auf, die länger als zwei Sekunden dauern.“</li>
+    <li>„Versetze die App in den Flugmodus und prüfe, ob das Offline-Banner erscheint.“</li>
+    <li>„Lass POST /v1/orders einen 500 zurückgeben und prüfe, ob die App eine Schaltfläche für einen neuen Versuch anzeigt.“</li>
   </ul>
 </Docs>

@@ -8,24 +8,24 @@ const lang: Lang = 'ru';
 const tr = ui(lang);
 
 const rows = [
-  ['How it works', 'HTTP proxy: traffic is routed through Proxyman', 'Per-app network control, no proxy'],
-  ['Throttling', 'Throttles traffic going through the proxy', 'Throttles only the apps you choose'],
-  ['HTTPS', 'Install and trust Proxyman’s certificate to see HTTPS', 'Sees simulator requests with no certificate or proxy settings'],
-  ['Failures', 'Breakpoints, map local and scripting', 'Airplane Mode, refused connections, time-outs, dropped connections, outages that come and go, fail or mock one endpoint'],
-  ['Offline in the simulator', 'Not a device-like offline state', 'NWPathMonitor and SCNetworkReachability report no network'],
-  ['Physical devices', 'Yes, through the proxy', 'Mac apps and iOS Simulator apps'],
+  ['Как работает', 'HTTP-прокси: трафик направляется через Proxyman', 'Управление сетью для отдельных приложений, без прокси'],
+  ['Замедление', 'Замедляет трафик, идущий через прокси', 'Замедляет только выбранные вами приложения'],
+  ['HTTPS', 'Чтобы видеть HTTPS, нужно установить сертификат Proxyman и доверять ему', 'Видит запросы симулятора без сертификата и настроек прокси'],
+  ['Сбои', 'Точки останова, map local и скрипты', 'Авиарежим, отклоненные соединения, тайм-ауты, обрывы соединений, периодические сбои сети, сбой или мок одного эндпоинта'],
+  ['Офлайн в симуляторе', 'Не похоже на офлайн реального устройства', 'NWPathMonitor и SCNetworkReachability сообщают об отсутствии сети'],
+  ['Физические устройства', 'Да, через прокси', 'Приложения для Mac и приложения в Симуляторе iOS'],
 ];
 ---
 <Base
-  title="Proxyman throttling alternative for iOS Simulator and Mac"
-  description="Lagsmith vs. Proxyman for network throttling: slow down one app without a proxy or certificates, with Airplane Mode, failure modes and MCP for AI agents."
-  breadcrumbs={[{ name: 'Compare', href: '/ru/network-link-conditioner-alternative' }, { name: 'Lagsmith vs. Proxyman', href: '/ru/vs/proxyman' }]}
+  title="Альтернатива замедлению в Proxyman для Симулятора iOS и Mac"
+  description="Lagsmith и Proxyman для замедления сети: замедляйте одно приложение без прокси и сертификатов, с авиарежимом, режимами сбоев и MCP для ИИ-агентов."
+  breadcrumbs={[{ name: 'Сравнение', href: '/ru/network-link-conditioner-alternative' }, { name: 'Lagsmith и Proxyman', href: '/ru/vs/proxyman' }]}
   jsonLd={[appSchema(lang)]}
 >
   <section class="page-head">
     <div class="wrap narrow">
-      <h1>Lagsmith vs. Proxyman for throttling</h1>
-      <p class="lead">Proxyman is a polished, modern HTTP debugging proxy for Mac. It can throttle, but through its proxy, and it needs a certificate to see HTTPS. Lagsmith focuses on network conditions: one app at a time, no proxy, no certificates.</p>
+      <h1>Lagsmith и Proxyman: замедление сети</h1>
+      <p class="lead">Proxyman — продуманный современный отладочный HTTP-прокси для Mac. Он умеет замедлять сеть, но через свой прокси, а для просмотра HTTPS ему нужен сертификат. Lagsmith сосредоточен на сетевых условиях: по одному приложению за раз, без прокси и без сертификатов.</p>
       <div class="actions"><DownloadButton /></div>
     </div>
   </section>
@@ -39,16 +39,16 @@ const rows = [
       </div>
     </div>
     <div class="wrap narrow">
-      <h2>When Proxyman is the better fit</h2>
-      <p>For full HTTP debugging, scripting and inspecting traffic from physical devices, Proxyman is excellent. Lagsmith exports HAR files that open in Proxyman, so the two work well together.</p>
-      <h2>When to use Lagsmith</h2>
+      <h2>Когда лучше подходит Proxyman</h2>
+      <p>Для полноценной отладки HTTP, скриптов и просмотра трафика с физических устройств Proxyman превосходен. Lagsmith экспортирует файлы HAR, которые открываются в Proxyman, так что инструменты хорошо дополняют друг друга.</p>
+      <h2>Когда использовать Lagsmith</h2>
       <ul>
-        <li>You want to throttle or break one app’s network while everything else stays fast.</li>
-        <li>You want to skip installing certificates in each simulator.</li>
-        <li>You need device-like offline behaviour in the simulator.</li>
-        <li>You want UI tests or an AI agent to set network conditions.</li>
+        <li>Вы хотите замедлить или сломать сеть одного приложения, пока всё остальное работает быстро.</li>
+        <li>Вы не хотите устанавливать сертификаты в каждый симулятор.</li>
+        <li>Вам нужен в симуляторе офлайн, как на реальном устройстве.</li>
+        <li>Вы хотите, чтобы сетевые условия задавали UI-тесты или ИИ-агент.</li>
       </ul>
-      <p>See also <a href="/ru/network-link-conditioner-alternative">Lagsmith vs. Network Link Conditioner</a> and <a href="/ru/vs/charles-proxy">Lagsmith vs. Charles Proxy</a>.</p>
+      <p>См. также <a href="/ru/network-link-conditioner-alternative">Lagsmith и Network Link Conditioner</a> и <a href="/ru/vs/charles-proxy">Lagsmith и Charles Proxy</a>.</p>
     </div>
   </section>
   <Cta />

@@ -4,19 +4,19 @@ import { ui, type Lang } from '../../../i18n';
 const lang: Lang = 'ru';
 const tr = ui(lang);
 ---
-<Docs title="Automation" description="Control Lagsmith from XCTest UI tests, the lagsmith command line tool, lagsmith:// links and a local HTTP API.">
-  <p>Everything you can do from the menu bar you can also do from tests and scripts, so slow-network and offline tests can run in CI.</p>
-  <h2>XCTest UI test helper</h2>
-  <p>Set an app’s network from a UI test before launching the app, so each test starts on the conditions it needs.</p>
-  <h2>Command line: <code>lagsmith</code></h2>
-  <p>The <code>lagsmith</code> command line tool controls Lagsmith from the terminal and from CI scripts.</p>
-  <p><code>lagsmith run</code> runs one command with its own network: only that command and the processes it starts are affected, and its rule is removed when it ends. It takes the same options as <code>lagsmith set</code>, without <code>--app</code>. <a href="/ru/throttle-python-script-mac">Slowing down a Python script</a>.</p>
+<Docs title="Автоматизация" description="Управляйте Lagsmith из UI-тестов XCTest, инструмента командной строки lagsmith, ссылок lagsmith:// и локального HTTP API.">
+  <p>Всё, что можно сделать из строки меню, можно сделать и из тестов и скриптов, поэтому тесты медленной сети и офлайна можно запускать в CI.</p>
+  <h2>Помощник для UI-тестов XCTest</h2>
+  <p>Задавайте сеть приложения из UI-теста перед его запуском, чтобы каждый тест начинался в нужных ему условиях.</p>
+  <h2>Командная строка: <code>lagsmith</code></h2>
+  <p>Инструмент командной строки <code>lagsmith</code> управляет Lagsmith из терминала и скриптов CI.</p>
+  <p><code>lagsmith run</code> запускает одну команду с собственной сетью: затрагиваются только эта команда и запущенные ею процессы, а ее правило удаляется по завершении. Принимает те же параметры, что и <code>lagsmith set</code>, но без <code>--app</code>. <a href="/ru/throttle-python-script-mac">Замедление скрипта на Python</a>.</p>
   <pre><code>lagsmith run --preset 3G -- python3 fetch.py
 lagsmith run --failure timeout --hosts api.example.com -- pytest</code></pre>
-  <h2>URL scheme: <code>lagsmith://</code></h2>
-  <p>Open <code>lagsmith://</code> links to control Lagsmith from anywhere that can open a URL.</p>
+  <h2>URL-схема: <code>lagsmith://</code></h2>
+  <p>Открывайте ссылки <code>lagsmith://</code>, чтобы управлять Lagsmith отовсюду, где можно открыть URL.</p>
   <h2>HTTP API</h2>
-  <p>Lagsmith serves a local HTTP API on <code>127.0.0.1</code>, only reachable from your Mac.</p>
-  <h2>AI agents</h2>
-  <p>AI coding agents can use the built-in MCP server. <a href="/ru/docs/mcp">MCP setup</a>.</p>
+  <p>Lagsmith предоставляет локальный HTTP API на <code>127.0.0.1</code>, доступный только с вашего Mac.</p>
+  <h2>ИИ-агенты</h2>
+  <p>ИИ-агенты для программирования могут использовать встроенный сервер MCP. <a href="/ru/docs/mcp">Настройка MCP</a>.</p>
 </Docs>

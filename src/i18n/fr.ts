@@ -33,7 +33,7 @@ const fr: UI = {
     betaOffer: 'Bêta de Lagsmith',
     betaOfferDescription: 'Gratuit pendant la bêta, avec tout débloqué',
     freeOffer: 'Gratuit',
-    freeOfferDescription: 'Version gratuite avec un essai de Pro de 14 jours',
+    freeOfferDescription: 'Version gratuite, et un essai de Pro de 14 jours qui démarre avec votre e-mail',
     proOfferDescription: 'Achat unique avec un an de mises à jour',
     operatingSystem: 'macOS 13 ou version ultérieure',
   },
@@ -112,7 +112,7 @@ const fr: UI = {
 
   cta: {
     beta: (minMacOS: string) => `Gratuit pendant la bêta, avec tout débloqué. Sans compte ni carte bancaire. ${minMacOS}.`,
-    paid: (minMacOS: string) => `Téléchargement gratuit avec un essai de Pro de 14 jours. Sans compte ni carte bancaire. ${minMacOS}.`,
+    paid: (minMacOS: string) => `Téléchargement gratuit. Essayez Pro gratuitement pendant 14 jours avec votre seule adresse e-mail : sans compte ni carte bancaire. ${minMacOS}.`,
   },
 
   priceTag: {

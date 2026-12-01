@@ -22,7 +22,7 @@ const paidFaq = [
   { q: 'Was passiert nach dem Jahr mit Updates?', a: 'Lagsmith funktioniert weiter mit freigeschaltetem Pro, und zwar mit der letzten Version, die in Ihrem Jahr erschienen ist, solange sie auf Ihrem Mac läuft. Kaufen Sie erneut, wann immer Sie ein weiteres Jahr Updates möchten.' },
   { q: 'Auf wie vielen Macs kann ich es nutzen?', a: 'Eine Lizenz gilt für eine Person, auf allen Macs, die diese Person selbst nutzt, einschließlich CI-Rechnern, auf denen ihre eigenen Tests laufen. Jede Person in einem Team braucht eine eigene Lizenz.' },
   { q: 'Kann ich mein Geld zurückbekommen?', a: `Ja. Volle Erstattung innerhalb von ${SITE.legal.refundDays} Tagen, ohne Rückfragen. Siehe <a href="/de/refunds">Erstattungsrichtlinie</a>.` },
-  { q: 'Wie funktioniert die Testversion?', a: 'Eine 14-tägige Pro-Testversion beginnt, wenn Sie Lagsmith zum ersten Mal öffnen. Kein Konto und keine Karte.' },
+  { q: 'Wie funktioniert die Testversion?', a: 'Geben Sie in Lagsmith Ihre E-Mail-Adresse ein, um eine 14-tägige Pro-Testversion mit allen Funktionen zu starten. Kein Konto und keine Karte. Jeder Mac erhält eine Testversion; bis Sie sie starten, funktioniert Lagsmith als kostenlose Version.' },
   { q: 'Was passiert, wenn die Testversion endet?', a: 'Lagsmith wechselt zur kostenlosen Version, die weiter funktioniert: Beobachten Sie jede App, sehen Sie ihre letzten 50 Anfragen und ihre Verbindungen, und drosseln Sie sie mit der Voreinstellung Edge.' },
   { q: 'Wie aktiviere ich Pro?', a: 'Klicken Sie nach dem Kauf auf der Dankesseite oder in der E-Mail auf „Activate Lagsmith“, oder setzen Sie Ihren Lizenzschlüssel unter Lagsmith › Lagsmith Pro… › Lizenzschlüssel eingeben… ein.' },
   { q: 'Ich habe meinen Lizenzschlüssel verloren.', a: 'Über die Seite <a href="/de/lost-key">Schlüssel verloren?</a> erhalten Sie ihn erneut.' },
@@ -42,7 +42,7 @@ const faq = SITE.beta ? betaFaq : paidFaq;
   <section class="page-head center">
     <div class="wrap">
       <h1>Preise</h1>
-      <p class="lead">{SITE.beta ? 'Lagsmith ist während der Beta kostenlos. Kein Konto, keine Karte.' : 'Starten Sie mit 14 Tagen Pro, kostenlos. Kein Konto, keine Karte.'}</p>
+      <p class="lead">{SITE.beta ? 'Lagsmith ist während der Beta kostenlos. Kein Konto, keine Karte.' : 'Starten Sie mit 14 Tagen Pro, kostenlos. Nur Ihre E-Mail-Adresse: kein Konto, keine Karte.'}</p>
     </div>
   </section>
   <section class="section" style="padding-top: 0">

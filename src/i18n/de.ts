@@ -33,7 +33,7 @@ const de: UI = {
     betaOffer: 'Lagsmith Beta',
     betaOfferDescription: 'Kostenlos während der Beta, mit allen Funktionen freigeschaltet',
     freeOffer: 'Kostenlos',
-    freeOfferDescription: 'Kostenlose Version mit 14-tägiger Pro-Testversion',
+    freeOfferDescription: 'Kostenlose Version und eine 14-tägige Pro-Testversion, die mit Ihrer E-Mail-Adresse beginnt',
     proOfferDescription: 'Einmalkauf mit einem Jahr Updates',
     operatingSystem: 'macOS 13 oder neuer',
   },
@@ -112,7 +112,7 @@ const de: UI = {
 
   cta: {
     beta: (minMacOS: string) => `Kostenlos während der Beta, mit allen Funktionen. Kein Konto, keine Karte. ${minMacOS}.`,
-    paid: (minMacOS: string) => `Kostenloser Download mit 14-tägiger Pro-Testversion. Kein Konto, keine Karte. ${minMacOS}.`,
+    paid: (minMacOS: string) => `Kostenloser Download. Pro 14 Tage kostenlos testen, nur mit Ihrer E-Mail-Adresse: kein Konto, keine Karte. ${minMacOS}.`,
   },
 
   priceTag: {

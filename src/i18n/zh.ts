@@ -33,7 +33,7 @@ const zh: UI = {
     betaOffer: 'Lagsmith 测试版',
     betaOfferDescription: '测试版期间免费，所有功能均已解锁',
     freeOffer: '免费',
-    freeOfferDescription: '免费版，含 14 天 Pro 试用',
+    freeOfferDescription: '免费版，另有只需电子邮件地址即可开始的 14 天 Pro 试用',
     proOfferDescription: '一次性购买，含一年更新',
     operatingSystem: 'macOS 13 或更高版本',
   },
@@ -112,7 +112,7 @@ const zh: UI = {
 
   cta: {
     beta: (minMacOS: string) => `测试版期间免费，所有功能均已解锁。无需账户，无需银行卡。${minMacOS}。`,
-    paid: (minMacOS: string) => `免费下载，含 14 天 Pro 试用。无需账户，无需银行卡。${minMacOS}。`,
+    paid: (minMacOS: string) => `免费下载。只需电子邮件地址即可免费试用 Pro 14 天：无需账户，无需银行卡。${minMacOS}。`,
   },
 
   priceTag: {

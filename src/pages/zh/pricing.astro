@@ -22,7 +22,7 @@ const paidFaq = [
   { q: '一年的更新期结束后会怎样？', a: 'Lagsmith 会继续保持 Pro 解锁，你可以一直使用这一年内发布的最后一个版本，只要它还能在你的 Mac 上运行。想要再获得一年更新时，随时可以再次购买。' },
   { q: '可以在几台 Mac 上使用？', a: '一个许可证供一个人使用，可用于此人自己使用的所有 Mac，包括运行其自己测试的 CI 机器。团队中的每个人都需要各自的许可证。' },
   { q: '可以退款吗？', a: `可以。${SITE.legal.refundDays} 天内全额退款，无需说明理由。请参阅<a href="/zh/refunds">退款政策</a>。` },
-  { q: '试用是怎么回事？', a: '首次打开 Lagsmith 时，14 天 Pro 试用就会开始。无需账户，无需银行卡。' },
+  { q: '试用是怎么回事？', a: '在 Lagsmith 中输入你的电子邮件地址，即可开始 14 天 Pro 试用，所有功能均已解锁。无需账户，无需银行卡。每台 Mac 可试用一次；在你开始试用之前，Lagsmith 以免费版运行。' },
   { q: '试用结束后会怎样？', a: 'Lagsmith 会切换到免费版，并且可以继续使用：监视任意 App，查看它最近的 50 个请求和连接，并用 Edge 预设为它限速。' },
   { q: '如何激活 Pro？', a: '购买后，在感谢页面或邮件中点按“激活 Lagsmith”，或在 Lagsmith ›“Lagsmith Pro…”›“输入许可证密钥…”中粘贴你的许可证密钥。' },
   { q: '我的许可证密钥丢了。', a: '请使用<a href="/zh/lost-key">找回密钥页面</a>重新获取。' },
@@ -42,7 +42,7 @@ const faq = SITE.beta ? betaFaq : paidFaq;
   <section class="page-head center">
     <div class="wrap">
       <h1>价格</h1>
-      <p class="lead">{SITE.beta ? 'Lagsmith 在测试版期间免费。无需账户，无需银行卡。' : '先免费使用 14 天 Pro。无需账户，无需银行卡。'}</p>
+      <p class="lead">{SITE.beta ? 'Lagsmith 在测试版期间免费。无需账户，无需银行卡。' : '先免费使用 14 天 Pro。只需电子邮件地址：无需账户，无需银行卡。'}</p>
     </div>
   </section>
   <section class="section" style="padding-top: 0">

@@ -33,7 +33,7 @@ const es: UI = {
     betaOffer: 'Beta de Lagsmith',
     betaOfferDescription: 'Gratis durante la beta, con todo desbloqueado',
     freeOffer: 'Gratis',
-    freeOfferDescription: 'Versión gratuita con 14 días de prueba de Pro',
+    freeOfferDescription: 'Versión gratuita y 14 días de prueba de Pro que empiezan con tu correo',
     proOfferDescription: 'Pago único con un año de actualizaciones',
     operatingSystem: 'macOS 13 o posterior',
   },
@@ -112,7 +112,7 @@ const es: UI = {
 
   cta: {
     beta: (minMacOS: string) => `Gratis durante la beta, con todo desbloqueado. Sin cuenta ni tarjeta. ${minMacOS}.`,
-    paid: (minMacOS: string) => `Descarga gratuita con 14 días de prueba de Pro. Sin cuenta ni tarjeta. ${minMacOS}.`,
+    paid: (minMacOS: string) => `Descarga gratuita. Prueba Pro gratis durante 14 días solo con tu correo: sin cuenta ni tarjeta. ${minMacOS}.`,
   },
 
   priceTag: {

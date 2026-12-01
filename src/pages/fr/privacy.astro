@@ -7,7 +7,7 @@ const tr = ui(lang);
 const seller = reseller(lang);
 
 const { legal } = SITE;
-const updated = '23 novembre 2026';
+const updated = '1er décembre 2026';
 ---
 <Base title="Confidentialité" description="Lagsmith fonctionne localement, sans compte, et votre trafic ne quitte jamais votre Mac. Les statistiques d’utilisation anonymes envoyées par l’app, et ce que nous collectons lors d’un achat ou d’une visite." breadcrumbs={[{ name: 'Confidentialité', href: '/fr/privacy' }]}>
   <section class="page-head">
@@ -15,7 +15,7 @@ const updated = '23 novembre 2026';
       <p class="muted legal-note">{tr.legalTranslationNote} <a href={'/privacy'} hreflang="en">{tr.legalTranslationLink}</a></p>
       <h1>Confidentialité</h1>
       <p class="muted">Dernière mise à jour : {updated}</p>
-      <p class="lead">Lagsmith fonctionne sur votre Mac sans compte, et le trafic réseau qu’il vous montre ne quitte jamais votre Mac. L’app envoie des statistiques d’utilisation anonymes pour que nous sachions quelles fonctionnalités améliorer, et votre adresse e-mail uniquement si vous demandez un rappel de fin d’essai.</p>
+      <p class="lead">Lagsmith fonctionne sur votre Mac sans compte, et le trafic réseau qu’il vous montre ne quitte jamais votre Mac. L’app envoie des statistiques d’utilisation anonymes pour que nous sachions quelles fonctionnalités améliorer, et votre adresse e-mail si vous démarrez l’essai de Pro.</p>
       <p>Cette politique explique ce que {legal.name} (« nous »), établi en Californie (États-Unis), collecte et pourquoi.</p>
 
       <h2>L’app</h2>
@@ -23,7 +23,8 @@ const updated = '23 novembre 2026';
         <li><strong>Aucun compte.</strong> Vous n’avez pas à vous inscrire ni à vous connecter pour utiliser Lagsmith.</li>
         <li><strong>Statistiques d’utilisation anonymes.</strong> L’app nous indique quelles fonctionnalités sont utilisées (par exemple l’ajout d’une app, l’activation du Mode Avion, la simulation d’un endpoint ou l’ouverture de la fenêtre Pro), avec la version de l’app, la version de macOS, l’offre et la langue de votre Mac. Pour nous aider à corriger les problèmes d’installation, elle indique aussi si l’app est lancée depuis le dossier Applications, une image disque ou Téléchargements, ainsi que le code d’erreur en cas d’échec de l’installation de l’extension réseau. Pour les apps Mac que vous ajoutez, elle envoie leur identifiant de bundle (par exemple com.google.Chrome). Pour les commandes lancées avec <code>lagsmith run</code>, elle n’envoie que le nom du programme (par exemple python3), jamais le script, ses arguments ni sa sortie. Pour les apps du Simulateur iOS, elle indique seulement s’il s’agit d’une app intégrée d’Apple ou de la vôtre, jamais l’identifiant de bundle de votre app. Chaque installation n’est identifiée que par un identifiant aléatoire conservé sur votre Mac. Les statistiques sont traitées par <a href="https://posthog.com" rel="noopener">PostHog</a> aux États-Unis. Pour les désactiver, exécutez <code>defaults write com.shabbirv.Lagsmith ShareUsageStatistics -bool NO</code> dans Terminal et relancez Lagsmith.</li>
         <li><strong>Votre trafic reste sur votre Mac.</strong> Les requêtes, connexions, hôtes, URL, en-têtes et corps que Lagsmith affiche, ralentit ou simule sont traités localement ; ils ne nous sont jamais envoyés et ne figurent pas dans les statistiques d’utilisation.</li>
-        <li><strong>Rappel de fin d’essai, si vous le demandez.</strong> Pendant l’essai, Lagsmith vous propose une fois de vous envoyer un rappel par e-mail avant la fin de l’essai. Si vous saisissez votre adresse e-mail, l’app nous l’envoie avec la date de fin de votre essai, et rien d’autre. Nous l’utilisons uniquement pour envoyer ce rappel, via notre prestataire d’envoi d’e-mails, et la supprimons une semaine après l’envoi du rappel, ou immédiatement si vous achetez Pro avant. Pour la faire supprimer plus tôt, écrivez-nous.</li>
+        <li><strong>Votre adresse e-mail, si vous démarrez l’essai de Pro.</strong> L’essai de Pro de 14 jours démarre lorsque vous saisissez votre adresse e-mail dans l’app. L’app nous l’envoie avec la date de fin de votre essai et la langue de l’app. Nous l’utilisons pour vous envoyer un e-mail de bienvenue et un rappel avant la fin de l’essai, via notre prestataire d’envoi d’e-mails, et il peut nous arriver de vous écrire nous-mêmes pour vous demander comment Lagsmith vous convient. Nous n’envoyons pas de newsletters, et nous ne vendons ni ne partageons jamais votre adresse. Pour la faire supprimer, écrivez-nous.</li>
+        <li><strong>Rappel de fin d’essai, dans les anciennes versions.</strong> Les versions de Lagsmith antérieures à l’essai démarré par e-mail proposent une fois de vous envoyer un rappel par e-mail avant la fin de l’essai. Si vous y saisissez votre adresse e-mail, nous l’utilisons uniquement pour envoyer ce rappel, et la supprimons une semaine après l’envoi du rappel, ou immédiatement si vous achetez Pro avant.</li>
         <li><strong>Les clés de licence sont vérifiées hors ligne.</strong> L’activation de Pro ne contacte pas nos serveurs.</li>
         <li><strong>Vérification du prix.</strong> L’app peut télécharger depuis lagsmith.com un petit fichier contenant le prix actuel de Pro. Comme toute requête web, elle atteint notre serveur web (voir ci-dessous), mais ne contient rien qui vous identifie.</li>
       </ul>
@@ -47,7 +48,7 @@ const updated = '23 novembre 2026';
       <p>Si vous nous écrivez, nous conservons l’échange afin de pouvoir vous aider et nous y référer plus tard.</p>
 
       <h2>Durée de conservation</h2>
-      <p>Nous conservons les informations de commande et de licence aussi longtemps que votre licence existe et que les lois fiscales et comptables l’exigent, généralement jusqu’à 7 ans. Vous pouvez à tout moment nous demander de supprimer d’autres informations.</p>
+      <p>Nous conservons les informations de commande et de licence aussi longtemps que votre licence existe et que les lois fiscales et comptables l’exigent, généralement jusqu’à 7 ans. Nous conservons l’adresse e-mail avec laquelle vous avez démarré l’essai jusqu’à ce que vous nous demandiez de la supprimer. Vous pouvez à tout moment nous demander de supprimer d’autres informations.</p>
 
       <h2>Vos droits</h2>
       <p>Selon votre lieu de résidence, notamment dans l’UE, au Royaume-Uni et en Californie, vous avez le droit d’accéder à vos informations personnelles, de les rectifier, de les supprimer ou d’en obtenir une copie, ainsi que de vous opposer à leur utilisation. Écrivez-nous pour faire une demande ; nous répondrons sous 30 jours. Nous ne vendons ni ne partageons d’informations personnelles à des fins publicitaires. Vous pouvez également adresser une réclamation à votre autorité locale de protection des données.</p>

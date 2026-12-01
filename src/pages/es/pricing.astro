@@ -22,7 +22,7 @@ const paidFaq = [
   { q: '¿Qué pasa después del año de actualizaciones?', a: 'Lagsmith sigue funcionando con Pro desbloqueado, en la última versión publicada durante tu año, mientras funcione en tu Mac. Vuelve a comprarlo cuando quieras otro año de actualizaciones.' },
   { q: '¿En cuántos Mac puedo usarlo?', a: 'Una licencia es para una persona, en todos los Mac que use personalmente, incluidas las máquinas de CI que ejecuten sus propias pruebas. Cada persona de un equipo necesita su propia licencia.' },
   { q: '¿Puedo pedir un reembolso?', a: `Sí. Reembolso completo en ${SITE.legal.refundDays} días, sin preguntas. Consulta la <a href="/es/refunds">política de reembolsos</a>.` },
-  { q: '¿Cómo funciona la prueba?', a: 'La primera vez que abres Lagsmith empieza una prueba de Pro de 14 días. Sin cuenta ni tarjeta.' },
+  { q: '¿Cómo funciona la prueba?', a: 'Introduce tu correo en Lagsmith para empezar una prueba de Pro de 14 días con todo desbloqueado. Sin cuenta ni tarjeta. Cada Mac tiene una sola prueba; hasta que la empieces, Lagsmith funciona como versión gratuita.' },
   { q: '¿Qué pasa cuando termina la prueba?', a: 'Lagsmith pasa a la versión gratuita, que sigue funcionando: observa cualquier app, ve sus últimas 50 solicitudes y sus conexiones, y ralentízala con el preajuste Edge.' },
   { q: '¿Cómo activo Pro?', a: 'Después de comprarlo, haz clic en Activar Lagsmith en la página de agradecimiento o en el correo, o pega tu clave de licencia en Lagsmith › Lagsmith Pro… › Introducir clave de licencia…' },
   { q: 'He perdido mi clave de licencia.', a: 'Usa la <a href="/es/lost-key">página de clave perdida</a> para recuperarla.' },
@@ -42,7 +42,7 @@ const faq = SITE.beta ? betaFaq : paidFaq;
   <section class="page-head center">
     <div class="wrap">
       <h1>Precios</h1>
-      <p class="lead">{SITE.beta ? 'Lagsmith es gratis durante la beta. Sin cuenta ni tarjeta.' : 'Empieza con 14 días de Pro, gratis. Sin cuenta ni tarjeta.'}</p>
+      <p class="lead">{SITE.beta ? 'Lagsmith es gratis durante la beta. Sin cuenta ni tarjeta.' : 'Empieza con 14 días de Pro, gratis. Solo tu correo: sin cuenta ni tarjeta.'}</p>
     </div>
   </section>
   <section class="section" style="padding-top: 0">

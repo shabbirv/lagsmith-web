@@ -33,7 +33,7 @@ const ja: UI = {
     betaOffer: 'Lagsmithベータ版',
     betaOfferDescription: 'ベータ期間中は無料、すべての機能をロック解除',
     freeOffer: '無料',
-    freeOfferDescription: '14日間のProトライアル付き無料版',
+    freeOfferDescription: '無料版。メールアドレスだけで始められる14日間のProトライアル付き',
     proOfferDescription: '1年間のアップデート付き買い切り',
     operatingSystem: 'macOS 13以降',
   },
@@ -112,7 +112,7 @@ const ja: UI = {
 
   cta: {
     beta: (minMacOS: string) => `ベータ期間中は無料で、すべての機能を使えます。アカウントもカードも不要です。${minMacOS}。`,
-    paid: (minMacOS: string) => `無料ダウンロード、14日間のProトライアル付き。アカウントもカードも不要です。${minMacOS}。`,
+    paid: (minMacOS: string) => `無料ダウンロード。メールアドレスだけでProを14日間無料でお試しいただけます。アカウントもカードも不要です。${minMacOS}。`,
   },
 
   priceTag: {

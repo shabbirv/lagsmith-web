@@ -7,7 +7,7 @@ const tr = ui(lang);
 const seller = reseller(lang);
 
 const { legal } = SITE;
-const updated = '23 de noviembre de 2026';
+const updated = '1 de diciembre de 2026';
 ---
 <Base title="Privacidad" description="Lagsmith funciona en local, sin cuenta, y tu tráfico nunca sale de tu Mac. Las estadísticas de uso anónimas que envía la app y lo que recopilamos al comprar Pro o visitar lagsmith.com." breadcrumbs={[{ name: 'Privacidad', href: '/es/privacy' }]}>
   <section class="page-head">
@@ -15,7 +15,7 @@ const updated = '23 de noviembre de 2026';
       <p class="muted legal-note">{tr.legalTranslationNote} <a href={'/privacy'} hreflang="en">{tr.legalTranslationLink}</a></p>
       <h1>Privacidad</h1>
       <p class="muted">Última actualización: {updated}</p>
-      <p class="lead">Lagsmith funciona en tu Mac sin cuenta, y el tráfico de red que te muestra nunca sale de tu Mac. La app envía estadísticas de uso anónimas para que sepamos qué funciones mejorar, y tu dirección de correo electrónico solo si pides un recordatorio de la prueba.</p>
+      <p class="lead">Lagsmith funciona en tu Mac sin cuenta, y el tráfico de red que te muestra nunca sale de tu Mac. La app envía estadísticas de uso anónimas para que sepamos qué funciones mejorar, y tu dirección de correo electrónico si empiezas la prueba de Pro.</p>
       <p>Esta política explica qué recopila {legal.name} («nosotros»), con sede en California (Estados Unidos), y por qué.</p>
 
       <h2>La app</h2>
@@ -23,7 +23,8 @@ const updated = '23 de noviembre de 2026';
         <li><strong>Sin cuenta.</strong> No tienes que registrarte ni iniciar sesión para usar Lagsmith.</li>
         <li><strong>Estadísticas de uso anónimas.</strong> La app nos indica qué funciones se usan (por ejemplo, añadir una app, activar el Modo Avión, simular un endpoint o abrir la ventana de Pro), junto con la versión de la app, la versión de macOS, el plan y el idioma de tu Mac. Para ayudarnos a resolver problemas de configuración, también envía si la app se ejecuta desde la carpeta Aplicaciones, desde una imagen de disco o desde Descargas, y el código de error cuando falla la instalación de la extensión de red. De las apps de Mac que añades, envía su ID de paquete (como com.google.Chrome). De los comandos que se ejecutan con <code>lagsmith run</code>, envía solo el nombre del programa (como python3), nunca el script, sus argumentos ni su salida. De las apps del Simulador de iOS, solo indica si la app es una de las integradas de Apple o una tuya, nunca el ID de paquete de tu app. Cada instalación se identifica únicamente con un ID aleatorio guardado en tu Mac. Las estadísticas las procesa <a href="https://posthog.com" rel="noopener">PostHog</a> en Estados Unidos. Para desactivarlas, ejecuta <code>defaults write com.shabbirv.Lagsmith ShareUsageStatistics -bool NO</code> en Terminal y reinicia Lagsmith.</li>
         <li><strong>Tu tráfico se queda en tu Mac.</strong> Las solicitudes, conexiones, hosts, URL, encabezados y cuerpos que Lagsmith muestra, ralentiza o simula se procesan localmente y nunca se nos envían ni se incluyen en las estadísticas de uso.</li>
-        <li><strong>Recordatorio de la prueba, si lo pides.</strong> Durante la prueba, Lagsmith te ofrece una vez enviarte por correo un recordatorio antes de que termine. Si introduces tu dirección de correo electrónico, la app nos la envía junto con la fecha en que termina tu prueba, y nada más. Solo la usamos para enviarte ese único recordatorio, a través de nuestro proveedor de envío de correo, y la eliminamos una semana después de enviarlo, o en el momento si compras Pro antes. Si quieres que se elimine antes, escríbenos.</li>
+        <li><strong>Tu correo, si empiezas la prueba de Pro.</strong> La prueba de Pro de 14 días empieza cuando introduces tu dirección de correo electrónico en la app. La app nos la envía junto con la fecha en que termina tu prueba y el idioma de la app. La usamos para enviarte un correo de bienvenida y un recordatorio antes de que termine la prueba, a través de nuestro proveedor de envío de correo, y puede que alguna vez te escribamos nosotros mismos para preguntarte qué tal te funciona Lagsmith. No enviamos boletines, y nunca vendemos ni compartimos tu dirección. Si quieres que se elimine, escríbenos.</li>
+        <li><strong>Recordatorio de la prueba, en versiones anteriores.</strong> Las versiones de Lagsmith anteriores a la prueba que empieza con tu correo te ofrecen una vez enviarte por correo un recordatorio antes de que termine la prueba. Si introduces ahí tu dirección de correo electrónico, solo la usamos para enviarte ese único recordatorio, y la eliminamos una semana después de enviarlo, o en el momento si compras Pro antes.</li>
         <li><strong>Las claves de licencia se comprueban sin conexión.</strong> Activar Pro no contacta con nuestros servidores.</li>
         <li><strong>Consulta del precio.</strong> La app puede descargar de lagsmith.com un pequeño archivo con el precio actual de Pro. Como cualquier solicitud web, llega a nuestro servidor web (ver más abajo), pero no incluye nada que te identifique.</li>
       </ul>
@@ -47,7 +48,7 @@ const updated = '23 de noviembre de 2026';
       <p>Si nos escribes, guardamos la conversación para poder ayudarte y consultarla más adelante.</p>
 
       <h2>Cuánto tiempo conservamos la información</h2>
-      <p>Conservamos la información de pedidos y licencias mientras exista tu licencia y durante el tiempo que exijan las leyes fiscales y contables, normalmente hasta 7 años. Puedes pedirnos que eliminemos el resto de la información en cualquier momento.</p>
+      <p>Conservamos la información de pedidos y licencias mientras exista tu licencia y durante el tiempo que exijan las leyes fiscales y contables, normalmente hasta 7 años. Conservamos la dirección de correo con la que empezaste la prueba hasta que nos pidas que la eliminemos. Puedes pedirnos que eliminemos el resto de la información en cualquier momento.</p>
 
       <h2>Tus derechos</h2>
       <p>Según dónde vivas, incluidos la UE, el Reino Unido y California, tienes derecho a acceder a tu información personal, corregirla, eliminarla u obtener una copia, y a oponerte a cómo la usamos. Escríbenos para hacer una solicitud; te responderemos en un plazo de 30 días. No vendemos ni compartimos información personal con fines publicitarios. También puedes presentar una reclamación ante tu autoridad local de protección de datos.</p>

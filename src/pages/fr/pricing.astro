@@ -22,7 +22,7 @@ const paidFaq = [
   { q: 'Que se passe-t-il après l’année de mises à jour ?', a: 'Lagsmith continue de fonctionner avec Pro débloqué, dans la dernière version publiée pendant votre année, aussi longtemps qu’elle tourne sur votre Mac. Rachetez-le quand vous souhaitez une nouvelle année de mises à jour.' },
   { q: 'Sur combien de Mac puis-je l’utiliser ?', a: 'Une licence est destinée à une personne, sur tous les Mac qu’elle utilise personnellement, y compris les machines de CI qui exécutent ses propres tests. Chaque membre d’une équipe a besoin de sa propre licence.' },
   { q: 'Puis-je être remboursé ?', a: `Oui. Remboursement intégral sous ${SITE.legal.refundDays} jours, sans justification. Consultez la <a href="/fr/refunds">politique de remboursement</a>.` },
-  { q: 'Comment fonctionne l’essai ?', a: 'Un essai de Pro de 14 jours démarre la première fois que vous ouvrez Lagsmith. Sans compte ni carte bancaire.' },
+  { q: 'Comment fonctionne l’essai ?', a: 'Saisissez votre adresse e-mail dans Lagsmith pour démarrer un essai de Pro de 14 jours avec tout débloqué. Sans compte ni carte bancaire. Chaque Mac a droit à un seul essai ; tant que vous ne l’avez pas démarré, Lagsmith fonctionne en version gratuite.' },
   { q: 'Que se passe-t-il à la fin de l’essai ?', a: 'Lagsmith passe à la version gratuite, qui continue de fonctionner : surveillez n’importe quelle app, consultez ses 50 dernières requêtes et ses connexions, et ralentissez-la avec le préréglage Edge.' },
   { q: 'Comment activer Pro ?', a: 'Après l’achat, cliquez sur Activer Lagsmith sur la page de remerciement ou dans l’e-mail, ou collez votre clé de licence dans Lagsmith › Lagsmith Pro… › Saisir la clé de licence…' },
   { q: 'J’ai perdu ma clé de licence.', a: 'Utilisez la <a href="/fr/lost-key">page Clé perdue</a> pour la recevoir à nouveau.' },
@@ -42,7 +42,7 @@ const faq = SITE.beta ? betaFaq : paidFaq;
   <section class="page-head center">
     <div class="wrap">
       <h1>Tarifs</h1>
-      <p class="lead">{SITE.beta ? 'Lagsmith est gratuit pendant la bêta. Sans compte ni carte bancaire.' : 'Commencez par 14 jours de Pro, gratuitement. Sans compte ni carte bancaire.'}</p>
+      <p class="lead">{SITE.beta ? 'Lagsmith est gratuit pendant la bêta. Sans compte ni carte bancaire.' : 'Commencez par 14 jours de Pro, gratuitement. Votre adresse e-mail suffit : sans compte ni carte bancaire.'}</p>
     </div>
   </section>
   <section class="section" style="padding-top: 0">

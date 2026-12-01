@@ -7,7 +7,7 @@ const tr = ui(lang);
 const seller = reseller(lang);
 
 const { legal } = SITE;
-const updated = '23. November 2026';
+const updated = '1. Dezember 2026';
 ---
 <Base title="Datenschutz" description="Lagsmith läuft lokal und ohne Konto, Ihr Datenverkehr verlässt nie Ihren Mac. Welche anonymen Statistiken die App sendet und was wir beim Kauf und auf lagsmith.com erheben." breadcrumbs={[{ name: 'Datenschutz', href: '/de/privacy' }]}>
   <section class="page-head">
@@ -15,7 +15,7 @@ const updated = '23. November 2026';
       <p class="muted legal-note">{tr.legalTranslationNote} <a href={'/privacy'} hreflang="en">{tr.legalTranslationLink}</a></p>
       <h1>Datenschutz</h1>
       <p class="muted">Zuletzt aktualisiert am {updated}</p>
-      <p class="lead">Lagsmith läuft ohne Konto auf Ihrem Mac, und der Netzwerkverkehr, den es Ihnen zeigt, verlässt nie Ihren Mac. Die App sendet anonyme Nutzungsstatistiken, damit wir wissen, welche Funktionen wir verbessern sollten, und Ihre E-Mail-Adresse nur, wenn Sie um eine Erinnerung vor Ablauf der Testversion bitten.</p>
+      <p class="lead">Lagsmith läuft ohne Konto auf Ihrem Mac, und der Netzwerkverkehr, den es Ihnen zeigt, verlässt nie Ihren Mac. Die App sendet anonyme Nutzungsstatistiken, damit wir wissen, welche Funktionen wir verbessern sollten, und Ihre E-Mail-Adresse, wenn Sie die Pro-Testversion starten.</p>
       <p>Diese Richtlinie erklärt, welche Daten {legal.name} („wir“) mit Sitz in Kalifornien, USA erhebt und warum.</p>
 
       <h2>Die App</h2>
@@ -23,7 +23,8 @@ const updated = '23. November 2026';
         <li><strong>Kein Konto.</strong> Sie müssen sich weder registrieren noch anmelden, um Lagsmith zu nutzen.</li>
         <li><strong>Anonyme Nutzungsstatistiken.</strong> Die App teilt uns mit, welche Funktionen genutzt werden (zum Beispiel eine App hinzufügen, den Flugmodus einschalten, einen Endpunkt mocken oder das Pro-Fenster öffnen), zusammen mit der App-Version, der macOS-Version, dem Tarif und der Sprache Ihres Macs. Damit wir Probleme bei der Einrichtung beheben können, sendet sie außerdem, ob die App aus dem Ordner „Programme“, aus einem Image oder aus „Downloads“ läuft, und den Fehlercode, wenn die Installation der Netzwerkerweiterung fehlschlägt. Für Mac-Apps, die Sie hinzufügen, sendet sie deren Bundle-ID (etwa com.google.Chrome). Für Befehle, die Sie mit <code>lagsmith run</code> ausführen, sendet sie nur den Namen des Programms (etwa python3), niemals das Skript, seine Argumente oder seine Ausgabe. Für Apps im iOS-Simulator teilt sie nur mit, ob es sich um eine integrierte App von Apple oder um Ihre eigene handelt, niemals die Bundle-ID Ihrer App. Jede Installation wird nur durch eine zufällige ID identifiziert, die auf Ihrem Mac gespeichert ist. Die Statistiken werden von <a href="https://posthog.com" rel="noopener">PostHog</a> in den USA verarbeitet. Um sie auszuschalten, führen Sie <code>defaults write com.shabbirv.Lagsmith ShareUsageStatistics -bool NO</code> im Terminal aus und starten Lagsmith neu.</li>
         <li><strong>Ihr Datenverkehr bleibt auf Ihrem Mac.</strong> Anfragen, Verbindungen, Hosts, URLs, Header und Bodys, die Lagsmith anzeigt, drosselt oder mockt, werden lokal verarbeitet und weder an uns gesendet noch in die Nutzungsstatistiken aufgenommen.</li>
-        <li><strong>Erinnerung an das Ende der Testversion, wenn Sie darum bitten.</strong> Während der Testversion bietet Lagsmith einmalig an, Ihnen vor deren Ende eine Erinnerung per E-Mail zu senden. Wenn Sie Ihre E-Mail-Adresse eingeben, sendet die App sie zusammen mit dem Enddatum Ihrer Testversion an uns, sonst nichts. Wir verwenden sie nur, um diese eine Erinnerung über unseren E-Mail-Versanddienstleister zu senden, und löschen sie eine Woche nach dem Versand der Erinnerung oder sofort, wenn Sie Pro vorher kaufen. Wenn Sie eine frühere Löschung wünschen, schreiben Sie uns.</li>
+        <li><strong>Ihre E-Mail-Adresse, wenn Sie die Pro-Testversion starten.</strong> Die 14-tägige Pro-Testversion beginnt, wenn Sie in der App Ihre E-Mail-Adresse eingeben. Die App sendet sie zusammen mit dem Enddatum Ihrer Testversion und der Sprache der App an uns. Wir verwenden sie, um Ihnen über unseren E-Mail-Versanddienstleister eine Willkommens-E-Mail und vor Ablauf der Testversion eine Erinnerung zu senden, und schreiben Ihnen gelegentlich vielleicht auch selbst, um zu fragen, wie Lagsmith für Sie funktioniert. Wir versenden keine Newsletter und verkaufen oder teilen Ihre Adresse nie. Wenn Sie die Löschung wünschen, schreiben Sie uns.</li>
+        <li><strong>Erinnerung an das Ende der Testversion, in älteren Versionen.</strong> Versionen von Lagsmith, in denen die Testversion noch nicht mit der E-Mail-Adresse beginnt, bieten einmalig an, Ihnen vor Ende der Testversion eine Erinnerung per E-Mail zu senden. Wenn Sie dort Ihre E-Mail-Adresse eingeben, verwenden wir sie nur, um diese eine Erinnerung zu senden, und löschen sie eine Woche nach dem Versand der Erinnerung oder sofort, wenn Sie Pro vorher kaufen.</li>
         <li><strong>Lizenzschlüssel werden offline geprüft.</strong> Beim Aktivieren von Pro werden unsere Server nicht kontaktiert.</li>
         <li><strong>Preisabfrage.</strong> Die App lädt möglicherweise eine kleine Datei mit dem aktuellen Pro-Preis von lagsmith.com. Wie jede Webanfrage erreicht diese unseren Webserver (siehe unten), enthält aber nichts, was Sie identifiziert.</li>
       </ul>
@@ -47,7 +48,7 @@ const updated = '23. November 2026';
       <p>Wenn Sie uns schreiben, bewahren wir die Korrespondenz auf, damit wir Ihnen helfen und später darauf zurückgreifen können.</p>
 
       <h2>Wie lange wir Daten aufbewahren</h2>
-      <p>Bestell- und Lizenzdaten bewahren wir so lange auf, wie Ihre Lizenz besteht und wie es steuer- und handelsrechtliche Vorschriften verlangen, in der Regel bis zu 7 Jahre. Sie können jederzeit verlangen, dass wir andere Daten löschen.</p>
+      <p>Bestell- und Lizenzdaten bewahren wir so lange auf, wie Ihre Lizenz besteht und wie es steuer- und handelsrechtliche Vorschriften verlangen, in der Regel bis zu 7 Jahre. Die E-Mail-Adresse, mit der Sie die Testversion gestartet haben, bewahren wir auf, bis Sie uns bitten, sie zu löschen. Sie können jederzeit verlangen, dass wir andere Daten löschen.</p>
 
       <h2>Ihre Rechte</h2>
       <p>Je nach Wohnort, unter anderem in der EU, im Vereinigten Königreich und in Kalifornien, haben Sie das Recht, Auskunft über Ihre personenbezogenen Daten zu erhalten, sie berichtigen oder löschen zu lassen, eine Kopie davon zu erhalten und der Verwendung zu widersprechen. Schreiben Sie uns, um eine Anfrage zu stellen; wir antworten innerhalb von 30 Tagen. Wir verkaufen oder teilen keine personenbezogenen Daten zu Werbezwecken. Sie können sich auch bei Ihrer zuständigen Datenschutzaufsichtsbehörde beschweren.</p>

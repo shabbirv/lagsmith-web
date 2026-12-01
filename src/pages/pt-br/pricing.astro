@@ -22,7 +22,7 @@ const paidFaq = [
   { q: 'O que acontece depois do ano de atualizações?', a: 'O Lagsmith continua funcionando com o Pro desbloqueado, na última versão lançada durante o seu ano, enquanto ele rodar no seu Mac. Compre de novo quando quiser mais um ano de atualizações.' },
   { q: 'Em quantos Macs posso usar?', a: 'Uma licença é para uma pessoa, em todos os Macs que ela usa pessoalmente, incluindo máquinas de CI que rodam os testes dela. Cada pessoa de uma equipe precisa da sua própria licença.' },
   { q: 'Posso pedir reembolso?', a: `Sim. Reembolso integral em até ${SITE.legal.refundDays} dias, sem perguntas. Veja a <a href="/pt-br/refunds">política de reembolso</a>.` },
-  { q: 'Como funciona o período de teste?', a: 'Um teste de 14 dias do Pro começa na primeira vez que você abre o Lagsmith. Sem conta e sem cartão.' },
+  { q: 'Como funciona o período de teste?', a: 'Informe o seu email no Lagsmith para começar um teste de 14 dias do Pro, com tudo desbloqueado. Sem conta e sem cartão. Cada Mac tem direito a um teste; até você começá-lo, o Lagsmith funciona como a versão gratuita.' },
   { q: 'O que acontece quando o teste termina?', a: 'O Lagsmith muda para a versão gratuita, que continua funcionando: observe qualquer app, veja as últimas 50 requisições e as conexões dele, e deixe-o lento com a predefinição Edge.' },
   { q: 'Como ativo o Pro?', a: 'Depois da compra, clique em Ativar o Lagsmith na página de agradecimento ou no email, ou cole a sua chave de licença em Lagsmith › Lagsmith Pro… › Inserir chave de licença…' },
   { q: 'Perdi minha chave de licença.', a: 'Use a <a href="/pt-br/lost-key">página de chave perdida</a> para receber de novo.' },
@@ -42,7 +42,7 @@ const faq = SITE.beta ? betaFaq : paidFaq;
   <section class="page-head center">
     <div class="wrap">
       <h1>Preços</h1>
-      <p class="lead">{SITE.beta ? 'O Lagsmith é grátis durante o beta. Sem conta, sem cartão.' : 'Comece com 14 dias de Pro, de graça. Sem conta, sem cartão.'}</p>
+      <p class="lead">{SITE.beta ? 'O Lagsmith é grátis durante o beta. Sem conta, sem cartão.' : 'Comece com 14 dias de Pro, de graça. Só o seu email: sem conta, sem cartão.'}</p>
     </div>
   </section>
   <section class="section" style="padding-top: 0">

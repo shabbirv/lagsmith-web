@@ -7,7 +7,7 @@ const tr = ui(lang);
 const seller = reseller(lang);
 
 const { legal } = SITE;
-const updated = '2026年11月23日';
+const updated = '2026年12月1日';
 ---
 <Base title="隐私政策" description="Lagsmith 在本地运行，无需账户，你的流量永远不会离开你的 Mac。本页说明 App 发送的匿名使用统计信息，以及你购买 Pro 或访问 lagsmith.com 时我们收集的信息。" breadcrumbs={[{ name: '隐私', href: '/zh/privacy' }]}>
   <section class="page-head">
@@ -15,7 +15,7 @@ const updated = '2026年11月23日';
       <p class="muted legal-note">{tr.legalTranslationNote} <a href={'/privacy'} hreflang="en">{tr.legalTranslationLink}</a></p>
       <h1>隐私政策</h1>
       <p class="muted">最后更新：{updated}</p>
-      <p class="lead">Lagsmith 在你的 Mac 上运行，无需账户，它向你显示的网络流量永远不会离开你的 Mac。App 会发送匿名使用统计信息，让我们知道该改进哪些功能；只有当你要求接收试用提醒时，它才会发送你的电子邮件地址。</p>
+      <p class="lead">Lagsmith 在你的 Mac 上运行，无需账户，它向你显示的网络流量永远不会离开你的 Mac。App 会发送匿名使用统计信息，让我们知道该改进哪些功能；如果你开始 Pro 试用，它还会发送你的电子邮件地址。</p>
       <p>本政策说明位于美国加利福尼亚州的 {legal.name}（“我们”）收集哪些信息以及收集的原因。</p>
 
       <h2>App</h2>
@@ -23,7 +23,8 @@ const updated = '2026年11月23日';
         <li><strong>无需账户。</strong>使用 Lagsmith 无需注册或登录。</li>
         <li><strong>匿名使用统计信息。</strong>App 会告诉我们使用了哪些功能（例如添加 App、打开飞行模式、模拟端点或打开 Pro 窗口），并附带 App 版本、macOS 版本、方案以及你的 Mac 所用的语言。为了帮助我们解决设置问题，它还会发送 App 是从“应用程序”文件夹、磁盘映像还是“下载”文件夹运行的，以及网络扩展安装失败时的错误代码。对于你添加的 Mac App，它会发送其 bundle ID（例如 com.google.Chrome）。对于用 <code>lagsmith run</code> 运行的命令，它只发送程序名称（例如 python3），绝不发送脚本、参数或输出。对于 iOS 模拟器 App，它只说明该 App 是 Apple 的内置 App 还是你自己的 App，绝不发送你的 App 的 bundle ID。每次安装仅由保存在你 Mac 上的随机 ID 标识。统计信息由位于美国的 <a href="https://posthog.com" rel="noopener">PostHog</a> 处理。要关闭统计，请在终端中运行 <code>defaults write com.shabbirv.Lagsmith ShareUsageStatistics -bool NO</code>，然后重新启动 Lagsmith。</li>
         <li><strong>你的流量留在你的 Mac 上。</strong>Lagsmith 显示、限速或模拟的请求、连接、主机、URL、标头和正文都在本地处理，绝不会发送给我们，也不会包含在使用统计信息中。</li>
-        <li><strong>试用提醒（仅在你要求时）。</strong>试用期间，Lagsmith 会询问一次是否要在试用结束前通过电子邮件提醒你。如果你输入电子邮件地址，App 会把它连同你的试用结束日期发送给我们，此外不发送任何内容。我们只会通过电子邮件发送服务商发送这一封提醒，并在提醒发出一周后删除该地址；如果你提前购买了 Pro，则会立即删除。如需更早删除，请给我们发送电子邮件。</li>
+        <li><strong>你的电子邮件地址（如果你开始 Pro 试用）。</strong>在 App 中输入电子邮件地址后，14 天 Pro 试用即会开始。App 会把该地址连同你的试用结束日期和 App 的语言发送给我们。我们会通过电子邮件发送服务商向你发送一封欢迎邮件，并在试用结束前发送一封提醒；偶尔也可能由我们亲自写信，问问 Lagsmith 用得怎么样。我们不发送新闻邮件，并且绝不出售或共享你的地址。如需删除，请给我们发送电子邮件。</li>
+        <li><strong>旧版本中的试用提醒。</strong>在改为输入电子邮件开始试用之前的 Lagsmith 版本中，App 会询问一次是否要在试用结束前通过电子邮件提醒你。如果你在那里输入了电子邮件地址，我们只会用它发送这一封提醒，并在提醒发出一周后删除该地址；如果你提前购买了 Pro，则会立即删除。</li>
         <li><strong>许可证密钥离线验证。</strong>激活 Pro 不会连接我们的服务器。</li>
         <li><strong>价格查询。</strong>App 可能会从 lagsmith.com 下载一个包含当前 Pro 价格的小文件。与任何网络请求一样，它会到达我们的网页服务器（见下文），但不包含任何可识别你身份的信息。</li>
       </ul>
@@ -47,7 +48,7 @@ const updated = '2026年11月23日';
       <p>如果你给我们发送电子邮件，我们会保留往来记录，以便为你提供帮助并在日后查阅。</p>
 
       <h2>信息保留期限</h2>
-      <p>只要你的许可证存在，并在税务和会计法律要求的期限内（通常最长 7 年），我们都会保留订单和许可证信息。你可以随时要求我们删除其他信息。</p>
+      <p>只要你的许可证存在，并在税务和会计法律要求的期限内（通常最长 7 年），我们都会保留订单和许可证信息。你开始试用时使用的电子邮件地址，我们会一直保留，直到你要求删除。你可以随时要求我们删除其他信息。</p>
 
       <h2>你的权利</h2>
       <p>根据你所在的地区（包括欧盟、英国和加利福尼亚州），你有权访问、更正、删除你的个人信息或获取其副本，并有权反对我们使用这些信息的方式。如需提出请求，请给我们发送电子邮件；我们会在 30 天内回复。我们不会为广告目的出售或共享个人信息。你也可以向当地的数据保护机构投诉。</p>

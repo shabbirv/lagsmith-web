@@ -45,7 +45,7 @@ const en = {
     betaOffer: 'Lagsmith beta',
     betaOfferDescription: 'Free during the beta, with everything unlocked',
     freeOffer: 'Free',
-    freeOfferDescription: 'Free version with a 14-day Pro trial',
+    freeOfferDescription: 'Free version, and a 14-day Pro trial that starts with your email',
     proOfferDescription: 'One-time purchase with a year of updates',
     operatingSystem: 'macOS 13 or later',
   },
@@ -126,7 +126,7 @@ const en = {
 
   cta: {
     beta: (minMacOS: string) => `Free during the beta, with everything unlocked. No account, no card. ${minMacOS}.`,
-    paid: (minMacOS: string) => `Free download with a 14-day Pro trial. No account, no card. ${minMacOS}.`,
+    paid: (minMacOS: string) => `Free download. Try Pro free for 14 days with just your email: no account, no card. ${minMacOS}.`,
   },
 
   priceTag: {

@@ -12,7 +12,7 @@ import { appSchema } from '../lib';
   <section class="page-head">
     <div class="wrap narrow">
       <h1>Download Lagsmith</h1>
-      <p class="lead">{SITE.beta ? <>Free during the beta, with everything unlocked. No account, no card. <a href="/pricing">About the beta</a>.</> : <>Free, with a 14-day Pro trial. No account, no card.</>}</p>
+      <p class="lead">{SITE.beta ? <>Free during the beta, with everything unlocked. No account, no card. <a href="/pricing">About the beta</a>.</> : <>Free, with a 14-day Pro trial that starts with just your email. No account, no card.</>}</p>
       <div class="actions">
         {SITE.downloadUrl
           ? <a class="btn btn-primary" href={SITE.downloadUrl} data-umami-event="Download" data-umami-event-page="/download">Download for Mac</a>

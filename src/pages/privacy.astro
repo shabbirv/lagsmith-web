@@ -4,14 +4,14 @@ import { SITE, reseller } from '../config';
 const seller = reseller();
 
 const { legal } = SITE;
-const updated = 'November 23, 2026';
+const updated = 'December 1, 2026';
 ---
 <Base title="Privacy" description="Lagsmith runs locally with no account, and your traffic never leaves your Mac. The anonymous usage statistics the app sends, and what we collect when you buy Pro or visit lagsmith.com." breadcrumbs={[{ name: 'Privacy', href: '/privacy' }]}>
   <section class="page-head">
     <div class="wrap narrow">
       <h1>Privacy</h1>
       <p class="muted">Last updated {updated}</p>
-      <p class="lead">Lagsmith runs on your Mac with no account, and the network traffic it shows you never leaves your Mac. The app sends anonymous usage statistics so we know which features to improve, and your email address only if you ask for a trial reminder.</p>
+      <p class="lead">Lagsmith runs on your Mac with no account, and the network traffic it shows you never leaves your Mac. The app sends anonymous usage statistics so we know which features to improve, and your email address if you start the Pro trial.</p>
       <p>This policy explains what {legal.name} (“we”), based in {legal.location}, collects and why.</p>
 
       <h2>The app</h2>
@@ -19,7 +19,8 @@ const updated = 'November 23, 2026';
         <li><strong>No account.</strong> You don’t sign up or sign in to use Lagsmith.</li>
         <li><strong>Anonymous usage statistics.</strong> The app tells us which features are used (for example adding an app, turning on Airplane Mode, mocking an endpoint or opening the Pro window), with the app version, macOS version, plan and your Mac’s language. To help us fix setup problems it also sends whether the app is running from the Applications folder, a disk image or Downloads, and the error code when installing the network extension fails. For Mac apps you add, it sends their bundle ID (such as com.google.Chrome). For commands run with <code>lagsmith run</code>, it sends only the program’s name (such as python3), never the script, its arguments or its output. For iOS Simulator apps it only says whether the app is one of Apple’s built-in apps or your own, never your app’s bundle ID. Each install is identified only by a random ID kept on your Mac. The statistics are processed by <a href="https://posthog.com" rel="noopener">PostHog</a> in the United States. To turn them off, run <code>defaults write com.shabbirv.Lagsmith ShareUsageStatistics -bool NO</code> in Terminal and restart Lagsmith.</li>
         <li><strong>Your traffic stays on your Mac.</strong> Requests, connections, hosts, URLs, headers and bodies that Lagsmith shows, slows down or mocks are processed locally and are never sent to us or included in the usage statistics.</li>
-        <li><strong>Trial reminder, if you ask for one.</strong> During the trial, Lagsmith offers once to email you a reminder before the trial ends. If you enter your email address, the app sends it to us with the date your trial ends, and nothing else. We use it only to send that one reminder, through our email delivery provider, and delete it a week after the reminder goes out, or straight away if you buy Pro first. To have it deleted sooner, email us.</li>
+        <li><strong>Your email, if you start the Pro trial.</strong> The 14-day Pro trial starts when you enter your email address in the app. The app sends it to us with the date your trial ends and the app’s language. We use it to send a welcome email and a reminder before the trial ends, through our email delivery provider, and may occasionally write to you ourselves to ask how Lagsmith is working for you. We don’t send newsletters, and we never sell or share your address. To have it deleted, email us.</li>
+        <li><strong>Trial reminder, in older versions.</strong> Versions of Lagsmith before the email-started trial offer once to email you a reminder before the trial ends. If you enter your email address there, we use it only to send that one reminder, and delete it a week after the reminder goes out, or straight away if you buy Pro first.</li>
         <li><strong>Licence keys are checked offline.</strong> Activating Pro doesn’t contact our servers.</li>
         <li><strong>Price check.</strong> The app may download a small file from lagsmith.com with the current Pro price. Like any web request, this reaches our web server (see below), but it doesn’t include anything that identifies you.</li>
       </ul>
@@ -43,7 +44,7 @@ const updated = 'November 23, 2026';
       <p>If you email us, we keep the conversation so we can help you and refer back to it later.</p>
 
       <h2>How long we keep information</h2>
-      <p>We keep order and licence information for as long as your licence exists and as long as tax and accounting laws require, usually up to 7 years. You can ask us to delete other information at any time.</p>
+      <p>We keep order and licence information for as long as your licence exists and as long as tax and accounting laws require, usually up to 7 years. We keep the email address you started the trial with until you ask us to delete it. You can ask us to delete other information at any time.</p>
 
       <h2>Your rights</h2>
       <p>Depending on where you live, including the EU, the UK and California, you have the right to access, correct, delete or get a copy of your personal information, and to object to how we use it. Email us to make a request; we will reply within 30 days. We don’t sell or share personal information for advertising. You can also complain to your local data protection authority.</p>

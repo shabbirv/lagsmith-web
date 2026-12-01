@@ -19,7 +19,7 @@ const paidFaq = [
   { q: 'What happens after the year of updates?', a: 'Lagsmith keeps working with Pro unlocked, on the last version released during your year, for as long as it runs on your Mac. Buy again whenever you want another year of updates.' },
   { q: 'How many Macs can I use it on?', a: 'A licence is for one person, on all the Macs they personally use, including CI machines running their own tests. Each person on a team needs their own licence.' },
   { q: 'Can I get a refund?', a: `Yes. Full refund within ${SITE.legal.refundDays} days, no questions asked. See the <a href="/refunds">refund policy</a>.` },
-  { q: 'How does the trial work?', a: 'A 14-day Pro trial starts the first time you open Lagsmith. No account and no card.' },
+  { q: 'How does the trial work?', a: 'Enter your email in Lagsmith to start a 14-day Pro trial with everything unlocked. No account and no card. Each Mac gets one trial; until you start it, Lagsmith works as the free version.' },
   { q: 'What happens when the trial ends?', a: 'Lagsmith switches to the free version, which keeps working: watch any app, see its last 50 requests and its connections, and slow it down with the Edge preset.' },
   { q: 'How do I activate Pro?', a: 'After buying, click Activate Lagsmith on the thank-you page or in the email, or paste your licence key in Lagsmith › Lagsmith Pro… › Enter Licence Key…' },
   { q: 'I lost my licence key.', a: 'Use the <a href="/lost-key">lost key page</a> to get it again.' },
@@ -39,7 +39,7 @@ const faq = SITE.beta ? betaFaq : paidFaq;
   <section class="page-head center">
     <div class="wrap">
       <h1>Pricing</h1>
-      <p class="lead">{SITE.beta ? 'Lagsmith is free during the beta. No account, no card.' : 'Start with 14 days of Pro, free. No account, no card.'}</p>
+      <p class="lead">{SITE.beta ? 'Lagsmith is free during the beta. No account, no card.' : 'Start with 14 days of Pro, free. Just your email: no account, no card.'}</p>
     </div>
   </section>
   <section class="section" style="padding-top: 0">

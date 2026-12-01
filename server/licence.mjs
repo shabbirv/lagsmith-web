@@ -9,7 +9,10 @@
 //   GET  /api/licence?txn=…    licence key for a completed checkout (thank-you page);
 //                              txn is a Stripe Checkout Session (cs_…) or Paddle transaction (txn_…)
 //   POST /api/lost-key         {email}: re-send keys for an address
-//   POST /api/trial-reminder   {email, trialEnds}: from the app, one email shortly before the trial ends
+//   POST /api/trial            {email, trialEnds, lang}: from the app when someone starts the Pro trial
+//                              (which needs an email): a welcome email now, and a reminder before it ends
+//   POST /api/trial-reminder   {email, trialEnds}: from older versions of the app, one email shortly
+//                              before a trial that started without an email ends
 //
 // Configuration comes from the environment (systemd EnvironmentFile=/etc/lagsmith/*.env):
 //   STRIPE_SECRET_KEY, STRIPE_PRICE_ID, STRIPE_WEBHOOK_SECRET, STRIPE_LAUNCH_COUPON
@@ -32,6 +35,7 @@ const PORT = Number(env.PORT ?? 8787);
 const DATA_DIR = env.DATA_DIR ?? '/var/lib/lagsmith';
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
 const REMINDERS_FILE = path.join(DATA_DIR, 'trial-reminders.json');
+const TRIALS_FILE = path.join(DATA_DIR, 'trials.json');
 const PADDLE_API = env.PADDLE_ENV === 'production' ? 'https://api.paddle.com' : 'https://sandbox-api.paddle.com';
 const SIGNATURE_TOLERANCE_S = 300;
 const SITE = 'https://lagsmith.com';
@@ -375,9 +379,10 @@ async function deliverPending() {
 
 // ---------- Trial reminders ----------
 //
-// The app offers, once during the trial, to email a reminder before the trial ends. That one email is
-// all the address is used for: it's deleted a week after the reminder goes out, or straight away if
-// the address buys Pro first.
+// Older versions of the app offer, once during the trial, to email a reminder before it ends. That one
+// email is all those addresses are used for: they're deleted a week after the reminder goes out, or
+// straight away if the address buys Pro first. Trials started with an email (see Trials below) get
+// the same reminder, and their address is kept in trials.json.
 
 const REMIND_BEFORE_MS = 2 * 86_400_000;
 const KEEP_AFTER_SENT_MS = 7 * 86_400_000;
@@ -401,7 +406,7 @@ function saveReminders() {
   return writingReminders;
 }
 
-function reminderEmail(trialEnds) {
+function reminderEmail(trialEnds, fromTrial = false) {
   const day = new Date(trialEnds).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
   const text = [
     `Your Lagsmith Pro trial ends on ${day}.`,
@@ -412,7 +417,9 @@ function reminderEmail(trialEnds) {
     ``,
     `Lagsmith Pro is a one-time purchase, with a year of updates: ${SITE}/buy`,
     ``,
-    `You asked for this reminder in Lagsmith. It's the only one we'll send, and we've now deleted your address from our reminder list. Questions: ${SUPPORT}`,
+    fromTrial
+      ? `This is the only reminder we'll send about your trial. Questions or feedback? Just reply.`
+      : `You asked for this reminder in Lagsmith. It's the only one we'll send, and we've now deleted your address from our reminder list. Questions: ${SUPPORT}`,
   ].join('\n');
   const html = `<!doctype html><html><body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#0f1a2b;max-width:560px;margin:0 auto;padding:24px">
 <p><img src="${SITE}/icon-256.png" width="56" height="56" alt="Lagsmith"></p>
@@ -421,7 +428,9 @@ function reminderEmail(trialEnds) {
 <p style="font-size:15px">The other presets, custom speeds, Airplane Mode and failures, failing and mocking endpoints, automation and the MCP server need Pro. Anything you set up with them is kept, and works again as soon as you upgrade.</p>
 <p><a href="${SITE}/buy" style="display:inline-block;background:#5ce6ff;color:#0f1a2b;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:10px">Get Lagsmith Pro</a></p>
 <p style="color:#4d5b70;font-size:14px">A one-time purchase, with a year of updates.</p>
-<p style="color:#4d5b70;font-size:13px">You asked for this reminder in Lagsmith. It’s the only one we’ll send, and we’ve now deleted your address from our reminder list. Questions: <a href="mailto:${SUPPORT}">${SUPPORT}</a></p>
+<p style="color:#4d5b70;font-size:13px">${fromTrial
+    ? `This is the only reminder we’ll send about your trial. Questions or feedback? Just reply.`
+    : `You asked for this reminder in Lagsmith. It’s the only one we’ll send, and we’ve now deleted your address from our reminder list. Questions: <a href="mailto:${SUPPORT}">${SUPPORT}</a>`}</p>
 </body></html>`;
   return { subject: `Your Lagsmith Pro trial ends on ${day}`, text, html };
 }
@@ -440,7 +449,7 @@ async function sendDueReminders() {
     }
     if (reminder.sentAt || now < reminder.trialEnds - REMIND_BEFORE_MS || now > reminder.trialEnds) continue;
     try {
-      if (await sendMail(reminder.email, reminderEmail(reminder.trialEnds))) {
+      if (await sendMail(reminder.email, reminderEmail(reminder.trialEnds, reminder.fromTrial))) {
         reminder.sentAt = new Date().toISOString();
         changed = true;
         log('trial reminder sent');
@@ -450,6 +459,67 @@ async function sendDueReminders() {
     }
   }
   if (changed) await saveReminders();
+}
+
+// ---------- Trials ----------
+//
+// The app's Pro trial starts when someone gives their email. Each address is kept in trials.json
+// (address, trial end, app language, when it started), gets a welcome email straight away, and is
+// added to the reminders above. Someone starting a trial on a second Mac updates their entry.
+
+let trials = {};
+let writingTrials = Promise.resolve();
+
+async function loadTrials() {
+  try {
+    trials = JSON.parse(await fs.readFile(TRIALS_FILE, 'utf8'));
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
+  }
+}
+
+function saveTrials() {
+  writingTrials = writingTrials.then(async () => {
+    const tmp = `${TRIALS_FILE}.tmp`;
+    await fs.writeFile(tmp, JSON.stringify(trials, null, 2), { mode: 0o600 });
+    await fs.rename(tmp, TRIALS_FILE);
+  });
+  return writingTrials;
+}
+
+function welcomeEmail(trialEnds) {
+  const day = new Date(trialEnds).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
+  const steps = [
+    ['Pick an app.', 'Click + in Lagsmith and choose a Mac app, or an app in the iOS Simulator. Nothing else on your Mac is touched.'],
+    ['Give it a bad network.', 'Choose 3G, Very Bad Network or your own speeds, or make it fail: Airplane Mode, time-outs, or one endpoint returning errors.'],
+    ['See what it sends.', 'Relaunch a simulator app from Lagsmith to see every request and response, with no certificates to install.'],
+  ];
+  const text = [
+    `Welcome to Lagsmith Pro. Everything is unlocked until ${day}.`,
+    ``,
+    ...steps.map(([title, detail], i) => `${i + 1}. ${title} ${detail}`),
+    ``,
+    `Using Claude Code, Cursor or Codex? Lagsmith has an MCP server, so your agent can set the network for one app, run your tests and read the failed requests: ${SITE}/docs/mcp`,
+    ``,
+    `Getting started guide: ${SITE}/docs/getting-started`,
+    ``,
+    `Stuck, or missing something? Reply to this email. It comes straight to the person who builds Lagsmith.`,
+    ``,
+    `We'll email you once more, two days before your trial ends.`,
+  ].join('\n');
+  const html = `<!doctype html><html><body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#0f1a2b;max-width:560px;margin:0 auto;padding:24px">
+<p><img src="${SITE}/icon-256.png" width="56" height="56" alt="Lagsmith"></p>
+<h1 style="font-size:22px">Welcome to Lagsmith Pro</h1>
+<p style="font-size:15px">Everything is unlocked until ${escape(day)}. Three steps to see it work:</p>
+<ol style="font-size:15px;padding-left:20px">
+${steps.map(([title, detail]) => `<li style="margin-bottom:8px"><b>${title}</b> ${detail}</li>`).join('\n')}
+</ol>
+<p style="font-size:15px">Using Claude Code, Cursor or Codex? Lagsmith has an <a href="${SITE}/docs/mcp">MCP server</a>, so your agent can set the network for one app, run your tests and read the failed requests.</p>
+<p><a href="${SITE}/docs/getting-started" style="display:inline-block;background:#5ce6ff;color:#0f1a2b;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:10px">Getting started guide</a></p>
+<p style="font-size:15px">Stuck, or missing something? Reply to this email. It comes straight to the person who builds Lagsmith.</p>
+<p style="color:#4d5b70;font-size:13px">We’ll email you once more, two days before your trial ends.</p>
+</body></html>`;
+  return { subject: 'Welcome to Lagsmith Pro', text, html };
 }
 
 // ---------- Rate limiting for lost-key requests ----------
@@ -560,6 +630,37 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, { ok: true });
     }
 
+    if (req.method === 'POST' && url.pathname === '/api/trial') {
+      const body = JSON.parse((await readBody(req, 10_000)) || '{}');
+      const address = String(body.email ?? '').trim().toLowerCase();
+      const trialEnds = Number(body.trialEnds) * 1000;
+      const lang = String(body.lang ?? 'en').slice(0, 16);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address) || address.length > 254) return json(res, 400, { error: 'invalid email' });
+      // The app sends the trial's end, at most 14 days away. A retry after a failed first try can
+      // come later, even after the trial has ended, so only a far-future end is refused.
+      if (!Number.isFinite(trialEnds) || trialEnds > Date.now() + 15 * 86_400_000) {
+        return json(res, 400, { error: 'invalid trial end' });
+      }
+      if (limited(`trial-ip:${clientIp(req)}`, 5, 3600_000)) return json(res, 429, { error: 'too many requests' });
+      const existing = trials[address];
+      trials[address] = { email: address, trialEnds, lang, startedAt: existing?.startedAt ?? new Date().toISOString(),
+                          welcomedAt: existing?.welcomedAt ?? null, macs: (existing?.macs ?? 0) + 1 };
+      await saveTrials();
+      if (trialEnds > Date.now() && !reminders[address]?.sentAt) {
+        reminders[address] = { email: address, trialEnds, createdAt: new Date().toISOString(), sentAt: null, fromTrial: true };
+        await saveReminders();
+      }
+      log('trial started');
+      if (!trials[address].welcomedAt && trialEnds > Date.now()) {
+        sendMail(address, welcomeEmail(trialEnds)).then(async (sent) => {
+          if (!sent) return;
+          trials[address].welcomedAt = new Date().toISOString();
+          await saveTrials();
+        }).catch((err) => log(`welcome email failed: ${err.message}`));
+      }
+      return json(res, 200, { ok: true });
+    }
+
     if (req.method === 'POST' && url.pathname === '/api/trial-reminder') {
       const body = JSON.parse((await readBody(req, 10_000)) || '{}');
       const address = String(body.email ?? '').trim().toLowerCase();
@@ -585,6 +686,7 @@ const server = http.createServer(async (req, res) => {
 
 await loadOrders();
 await loadReminders();
+await loadTrials();
 const stripeMode = env.STRIPE_SECRET_KEY?.startsWith('sk_live_') || env.STRIPE_SECRET_KEY?.startsWith('rk_live_') ? 'live' : 'test';
 server.listen(PORT, '127.0.0.1', () => log(`licence service on 127.0.0.1:${PORT} (stripe: ${stripeEnabled() ? stripeMode : 'off'}, paddle: ${env.PADDLE_API_KEY ? env.PADDLE_ENV ?? 'sandbox' : 'off'})`));
 deliverPending();

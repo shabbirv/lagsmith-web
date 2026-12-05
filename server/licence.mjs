@@ -196,6 +196,15 @@ async function stripe(method, pathname, params) {
 // built site's pricing.json (SITE.price.launchEnds in src/config.ts), so checkout and the pricing
 // page switch to the regular price on the same day. The coupon itself has no end date.
 const PRICING_FILE = env.PRICING_FILE ?? new URL('../dist/pricing.json', import.meta.url);
+/** Pro's price as the site shows it ("$39"), or null if the built site's pricing can't be read. */
+function priceLabel() {
+  try {
+    return JSON.parse(readFileSync(PRICING_FILE, 'utf8')).priceLabel || null;
+  } catch {
+    return null;
+  }
+}
+
 function launchOfferRunning(now = new Date()) {
   let launchEnds;
   try {
@@ -407,6 +416,8 @@ function saveReminders() {
 }
 
 function reminderEmail(trialEnds, fromTrial = false) {
+  const price = priceLabel();
+  const offer = price ? `${price} once, with a year of updates` : 'a one-time purchase, with a year of updates';
   const day = new Date(trialEnds).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' });
   const text = [
     `Your Lagsmith Pro trial ends on ${day}.`,
@@ -415,7 +426,7 @@ function reminderEmail(trialEnds, fromTrial = false) {
     ``,
     `The other presets, custom speeds, Airplane Mode and failures, failing and mocking endpoints, automation and the MCP server need Pro. Anything you set up with them is kept, and works again as soon as you upgrade.`,
     ``,
-    `Lagsmith Pro is a one-time purchase, with a year of updates: ${SITE}/buy`,
+    `Lagsmith Pro is ${offer}: ${SITE}/buy`,
     ``,
     fromTrial
       ? `This is the only reminder we'll send about your trial. Questions or feedback? Just reply.`
@@ -426,8 +437,8 @@ function reminderEmail(trialEnds, fromTrial = false) {
 <h1 style="font-size:22px">Your Lagsmith Pro trial ends on ${escape(day)}</h1>
 <p style="font-size:15px">After that, Lagsmith carries on as Free: you can still watch apps, see their last 50 requests and slow them down with the Edge preset.</p>
 <p style="font-size:15px">The other presets, custom speeds, Airplane Mode and failures, failing and mocking endpoints, automation and the MCP server need Pro. Anything you set up with them is kept, and works again as soon as you upgrade.</p>
-<p><a href="${SITE}/buy" style="display:inline-block;background:#5ce6ff;color:#0f1a2b;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:10px">Get Lagsmith Pro</a></p>
-<p style="color:#4d5b70;font-size:14px">A one-time purchase, with a year of updates.</p>
+<p><a href="${SITE}/buy" style="display:inline-block;background:#5ce6ff;color:#0f1a2b;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:10px">${price ? `Get Lagsmith Pro for ${escape(price)}` : 'Get Lagsmith Pro'}</a></p>
+<p style="color:#4d5b70;font-size:14px">${price ? `${escape(price)} once, with a year of updates.` : 'A one-time purchase, with a year of updates.'}</p>
 <p style="color:#4d5b70;font-size:13px">${fromTrial
     ? `This is the only reminder we’ll send about your trial. Questions or feedback? Just reply.`
     : `You asked for this reminder in Lagsmith. It’s the only one we’ll send, and we’ve now deleted your address from our reminder list. Questions: <a href="mailto:${SUPPORT}">${SUPPORT}</a>`}</p>

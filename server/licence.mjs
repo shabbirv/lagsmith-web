@@ -233,6 +233,8 @@ async function launchCouponValid() {
 
 // Site languages with their own pages (/de/thanks). Keep in step with src/i18n/locales.ts.
 const SITE_LANGS = ['de', 'es', 'fr', 'ja', 'ko', 'pt-br', 'ru', 'zh'];
+// Stripe Checkout's name for each site language, so checkout opens in the same language.
+const CHECKOUT_LOCALES = { de: 'de', es: 'es', fr: 'fr', ja: 'ja', ko: 'ko', 'pt-br': 'pt-BR', ru: 'ru', zh: 'zh' };
 
 /** Creates a Stripe Checkout Session that returns to the buyer's language's pages. */
 async function createCheckout(lang = '') {
@@ -240,6 +242,7 @@ async function createCheckout(lang = '') {
   const launch = launchOfferRunning() && (await launchCouponValid());
   const session = await stripe('POST', '/checkout/sessions', {
     mode: 'payment',
+    locale: CHECKOUT_LOCALES[lang] ?? 'auto',
     line_items: [{ price: env.STRIPE_PRICE_ID, quantity: 1 }],
     managed_payments: { enabled: true },
     ...(launch ? { discounts: [{ coupon: env.STRIPE_LAUNCH_COUPON }] } : { allow_promotion_codes: true }),

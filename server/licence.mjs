@@ -345,6 +345,9 @@ ${licences.map((key) => `
   return { subject: 'Your Lagsmith Pro licence', text, html };
 }
 
+/** Addresses Postmark won't send to (an earlier hard bounce or spam complaint), so they aren't retried. */
+const undeliverable = new Set();
+
 async function sendMail(to, { subject, text, html }) {
   if (!env.POSTMARK_TOKEN) {
     log(`email to ${to} not sent: no email provider configured`);
@@ -357,7 +360,10 @@ async function sendMail(to, { subject, text, html }) {
     signal: AbortSignal.timeout(10000),
   });
   if (!res.ok) {
-    log(`email to ${to} failed: HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
+    const body = await res.text();
+    log(`email to ${to} failed: HTTP ${res.status} ${body.slice(0, 200)}`);
+    // 406: Postmark has marked the address inactive, and will refuse it every time.
+    try { if (JSON.parse(body).ErrorCode === 406) undeliverable.add(to.toLowerCase()); } catch {}
     return false;
   }
   return true;
@@ -461,12 +467,16 @@ async function sendDueReminders() {
       changed = true;
       continue;
     }
-    if (reminder.sentAt || now < reminder.trialEnds - REMIND_BEFORE_MS || now > reminder.trialEnds) continue;
+    if (reminder.sentAt || reminder.undeliverableAt || now < reminder.trialEnds - REMIND_BEFORE_MS || now > reminder.trialEnds) continue;
     try {
       if (await sendMail(reminder.email, reminderEmail(reminder.trialEnds, reminder.fromTrial))) {
         reminder.sentAt = new Date().toISOString();
         changed = true;
         log('trial reminder sent');
+      } else if (undeliverable.has(reminder.email.toLowerCase())) {
+        reminder.undeliverableAt = new Date().toISOString();
+        changed = true;
+        log('trial reminder undeliverable: not retrying');
       }
     } catch (err) {
       log(`trial reminder failed: ${err.message}`);
